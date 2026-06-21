@@ -1,0 +1,14 @@
+# Local vector DB/cache artifacts
+chroma_db/
+
+# Python caches
+**/__pycache__/
+
+# Build/package leftovers
+cybersecurity_threat_intelligence_graphrag.egg-info/
+
+# Keep nested ATT&CK clone internals out of this repo
+data/raw/mitre-cti/.git/
+
+# Large resumable embedding cache shards (keep local)
+data/processed/embeddings_qwen3-embedding_4b_3816_8f9cbc539900de64_parts/
