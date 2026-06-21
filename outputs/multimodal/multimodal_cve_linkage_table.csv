@@ -1,0 +1,23 @@
+source_id,source_name,source_entity_type,cve_node_id,cve_id,relationship
+malware--0c242cc5-58d3-4fe3-a866-b00a4b6fb817,COATHANGER,Malware,cve::CVE-2022-42475,CVE-2022-42475,references-cve
+malware--325fa466-4a2a-45a0-acc6-f6bed9b45ebe,BOLDMOVE,Malware,cve::CVE-2022-42475,CVE-2022-42475,references-cve
+malware--2692bdd0-da52-44ff-88a3-9db28b948ea2,UPSTYLE,Malware,cve::CVE-2024-3400,CVE-2024-3400,references-cve
+campaign--455b011a-2510-49ab-a96f-2f84d6a80189,Operation MidnightEclipse,Campaign,cve::CVE-2024-3400,CVE-2024-3400,references-cve
+malware--f5352566-1a64-49ac-8f7f-97e1d1a03300,AutoIt backdoor,Malware,cve::CVE-2014-6352,CVE-2014-6352,references-cve
+attack-pattern--315f51f0-6b03-4c1e-bfb2-84740afb8e21,Password Managers,Technique,cve::CVE-2019-3610,CVE-2019-3610,references-cve
+attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c,Exploit Public-Facing Application,Technique,cve::CVE-2014-7169,CVE-2014-7169,references-cve
+attack-pattern--9db0cf3a-a3c9-4012-8268-123b9db6fd82,Exploitation of Remote Services,Technique,cve::CVE-2014-7169,CVE-2014-7169,references-cve
+attack-pattern--3f886f2a-874f-4333-b794-aa6075009b1c,Exploit Public-Facing Application,Technique,cve::CVE-2016-6662,CVE-2016-6662,references-cve
+attack-pattern--9db0cf3a-a3c9-4012-8268-123b9db6fd82,Exploitation of Remote Services,Technique,cve::CVE-2016-6662,CVE-2016-6662,references-cve
+attack-pattern--9db0cf3a-a3c9-4012-8268-123b9db6fd82,Exploitation of Remote Services,Technique,cve::CVE-2017-0176,CVE-2017-0176,references-cve
+attack-pattern--a0f84e1d-d25c-4dd1-bb26-3c0e68471530,Disable or Modify Network Device Firewall,Technique,cve::CVE-2024-55591,CVE-2024-55591,references-cve
+attack-pattern--a29aa77c-a88d-4f19-bab9-7751941b2e2d,Network Device Firewall,Technique,cve::CVE-2024-55591,CVE-2024-55591,references-cve
+attack-pattern--a6937325-9321-4e2e-bb2b-3ed2d40b2a9d,Compiled HTML File,Technique,cve::CVE-2017-8625,CVE-2017-8625,references-cve
+attack-pattern--d21a2069-23d5-4043-ad6d-64f6b644cb1a,Compiled HTML File,Technique,cve::CVE-2017-8625,CVE-2017-8625,references-cve
+campaign--af0ec65a-caa9-40ef-b1c7-21b71fbf3a10,Versa Director Zero Day Exploitation,Campaign,cve::CVE-2024-39717,CVE-2024-39717,references-cve
+campaign--a010610e-22cb-437e-bfde-b78861bdca7a,APT28 Nearest Neighbor Campaign,Campaign,cve::CVE-2022-38028,CVE-2022-38028,references-cve
+campaign--57899965-b171-48ed-bbb4-8faffa3d836a,ShadowRay,Campaign,cve::CVE-2023-48022,CVE-2023-48022,references-cve
+campaign--1a0576df-df21-4775-843e-844d8a58a94b,SharePoint ToolShell Exploitation,Campaign,cve::CVE-2025-49704,CVE-2025-49704,references-cve
+campaign--1a0576df-df21-4775-843e-844d8a58a94b,SharePoint ToolShell Exploitation,Campaign,cve::CVE-2025-49706,CVE-2025-49706,references-cve
+campaign--1a0576df-df21-4775-843e-844d8a58a94b,SharePoint ToolShell Exploitation,Campaign,cve::CVE-2025-53770,CVE-2025-53770,references-cve
+campaign--1a0576df-df21-4775-843e-844d8a58a94b,SharePoint ToolShell Exploitation,Campaign,cve::CVE-2025-53771,CVE-2025-53771,references-cve

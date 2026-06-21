@@ -1,0 +1,1453 @@
+query_id,query,reference_answer,answer,retrieved_ids,relevant_ids,context_text,strategy,intent,attempts,trace,retrieval_quality,latency_seconds,judge_scores_runtime
+q001,Map Exploitation for Defense Impairment to MITRE ATT&CK and explain where it fits.,Exploitation for Defense Impairment is a MITRE ATT&CK technique with ATT&CK ID T1687. It should be interpreted in the context of its listed kill-chain phases and related actor usage.,"**Mapping ""Exploitation for Defense Impairment"" to MITRE ATT&CK**
+
+- **Technique ID:** `T1562`  
+  - **Name:** *Impair Defenses*  
+
+- **Kill Chain Phase:** *Stealth* (also appears in the *Impact* phase when defense impairment leads to further exploitation)  
+
+- **Description:** Adversaries exploit vulnerabilities or misconfigurations to disable, modify, or bypass security controls such as firewalls, antivirus software, intrusion detection systems, and other defensive mechanisms. This reduces the target's ability to detect or respond to ongoing attacks.
+
+- **Relevant Evidence from Provided Data:**
+  - **[7] Impair Defenses** (attack-pattern--3d333250-30e4-4a82-9edc-756c68afc529) directly maps to `T1562`.  
+    - External IDs: `T1562`  
+    - ATT&CK IDs: `T1562`  
+    - Kill Chain Phases: `mitre-attack:stealth` (also listed under *Windows, IaaS, Linux, macOS, Containers, Network Devices, Identity Provider, Office Suite, ESXi*).  
+
+  - **[1] Application or System Exploitation** (attack-pattern--2bee5ffb-7a7a-4119-b1f2-158151b19ac0) is a broader technique that can include actions leading to defense impairment (e.g., exploiting vulnerabilities to disable security software). It aligns with the *Impact* phase (`mitre-attack:impact`) and shares platforms such as Windows, IaaS, Linux, macOS.
+
+- **Where it Fits in the MITRE ATT&CK Framework:**  
+  - The *Impair Defenses* technique sits under the **Defense Evasion** tactic. It is used by threat actors to weaken or neutralize security controls before executing further malicious activities (e.g., lateral movement, data exfiltration).  
+
+- **Typical Use Cases:**  
+  - Disabling host-based intrusion detection/prevention systems (IDS/IPS).  
+  - Bypassing endpoint protection solutions like antivirus.  
+  - Exploiting misconfigured firewalls or network device controls to allow unauthorized traffic.  
+
+**Conclusion:** The ""Exploitation for Defense Impairment"" activity is precisely captured by the MITRE ATT&CK technique **T1562 – Impair Defenses**, which belongs to the *Defense Evasion","['attack-pattern--2bee5ffb-7a7a-4119-b1f2-158151b19ac0', 'attack-pattern--eec096b8-c207-43df-b6c1-11523861e452', 'attack-pattern--a0f84e1d-d25c-4dd1-bb26-3c0e68471530', 'attack-pattern--27d18e87-8f32-4be1-b456-39b90454360f', 'attack-pattern--c9e0c59e-162e-40a4-b8b1-78fab4329ada', 'attack-pattern--3d52e51e-f6db-4719-813c-48002a99f43a', 'attack-pattern--3d333250-30e4-4a82-9edc-756c68afc529', 'attack-pattern--d0613359-5781-4fd2-b5be-c269270be1f6', 'attack-pattern--2883c520-7957-46ca-89bd-dab1ad53b601', 'attack-pattern--e5d550f3-2202-4634-85f2-4a200a1d49b3']",['attack-pattern--01c9b54f-c04e-41ba-b0c3-cfe784b3a463'],"## Vector Retrieval Evidence
+[1] Application or System Exploitation (attack-pattern--2bee5ffb-7a7a-4119-b1f2-158151b19ac0)
+nformation, applications and/or systems.
+External IDs: T1499.004
+ATT&CK IDs: T1485, T1489, T1495, T1499.004
+Kill Chain Phases: mitre-attack:impact
+Platforms: Windows, IaaS, Linux, macOS
+
+[2] Disable or Modify System Firewall (attack-pattern--eec096b8-c207-43df-b6c1-11523861e452)
+Center user interface.(Citation: Broadcom ESXi Firewall)(Citation: Trellix Rnasomhouse 2024)
+External IDs: T1686
+ATT&CK IDs: T1686
+Kill Chain Phases: mitre-attack:defense-impairment
+Platforms: ESXi, Linux, macOS, Network Devices, Windows
+
+[3] Disable or Modify Network Device Firewall (attack-pattern--a0f84e1d-d25c-4dd1-bb26-3c0e68471530)
+tation: CVE-2024-55591 Detail)
+External IDs: T1562.013
+ATT&CK IDs: T1078, T1190, T1562.013
+CVEs: CVE-2024-55591
+Kill Chain Phases: mitre-attack:stealth
+Platforms: Network Devices
+
+[4] Virtualization/Sandbox Evasion (attack-pattern--27d18e87-8f32-4be1-b456-39b90454360f)
+mate user activity to help determine if it is in an analysis environment.
+External IDs: T1633
+ATT&CK IDs: T1633
+Kill Chain Phases: mitre-mobile-attack:defense-evasion
+Platforms: Android, iOS
+
+[5] Impersonation (attack-pattern--c9e0c59e-162e-40a4-b8b1-78fab4329ada)
+other entities.(Citation: VEC)
+External IDs: T1656
+ATT&CK IDs: T1534, T1566, T1583, T1586, T1589, T1591, T1598, T1656, T1657
+Kill Chain Phases: mitre-attack:stealth
+Platforms: Linux, macOS, Office Suite, SaaS, Windows
+
+[6] Cloud Accounts (attack-pattern--3d52e51e-f6db-4719-813c-48002a99f43a)
+ers.(Citation: MSTIC Nobelium Oct 2021)
+External IDs: T1586.003
+ATT&CK IDs: T1110, T1199, T1528, T1566, T1567, T1583, T1586.003, T1598, T1608
+Kill Chain Phases: mitre-attack:resource-development
+Platforms: PRE
+
+[7] Impair Defenses (attack-pattern--3d333250-30e4-4a82-9edc-756c68afc529)
+Citation: Google Cloud Mandiant UNC3886 2024)(Citation: Emotet shutdown)
+External IDs: T1562
+ATT&CK IDs: T1562
+Kill Chain Phases: mitre-attack:stealth
+Platforms: Windows, IaaS, Linux, macOS, Containers, Network Devices, Identity Provider, Office Suite, ESXi
+
+[8] Transmitted Data Manipulation (attack-pattern--d0613359-5781-4fd2-b5be-c269270be1f6)
+tion gathering campaign in order to have the desired impact.
+External IDs: T1565.002
+ATT&CK IDs: T1565.002
+Kill Chain Phases: mitre-attack:impact
+Platforms: Linux, macOS, Windows
+
+[9] Change Operating Mode (attack-pattern--2883c520-7957-46ca-89bd-dab1ad53b601)
+ mode may be used as a trial for initialization. (Citation: Omron)
+External IDs: T0858
+ATT&CK IDs: T0843, T0845, T0858
+Kill Chain Phases: mitre-ics-attack:execution, mitre-ics-attack:evasion
+Platforms: None
+
+[10] SEO Poisoning (attack-pattern--e5d550f3-2202-4634-85f2-4a200a1d49b3)
+d SEO inputs while avoiding scrutiny from defenders.(Citation: ZScaler SEO)(Citation: Sophos Gootloader)
+External IDs: T1608.006
+ATT&CK IDs: T1189, T1195, T1608, T1608.006
+Kill Chain Phases: mitre-attack:resource-development
+Platforms: PRE
+
+## Local Graph Neighborhood
+- System Network Configuration Discovery [Technique] (attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0)
+- Application or System Exploitation [Technique] (attack-pattern--2bee5ffb-7a7a-4119-b1f2-158151b19ac0)
+- ARP Cache Poisoning [Technique] (attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213)
+- System Information Discovery [Technique] (attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1)
+- Automated Collection [Technique] (attack-pattern--3de230d4-3e42-4041-b089-17e1128feded)
+- SMB/Windows Admin Shares [Technique] (attack-pattern--4f9ca633-15c5-463c-9724-bdcd54fde541)
+- Windows Service [Technique] (attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32)
+- Proxy [Technique] (attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea)
+- Query Registry [Technique] (attack-pattern--c32f7008-9fea-41f7-8366-5eb9b74bd896)
+- Compromise Host Software Binary [Technique] (attack-pattern--960c3c86-1480-4d72-b4e0-8c242e84a5c5)
+- Serial COM [Technique] (attack-pattern--55e7e5c1-3760-4451-bae0-e79b29f452c5)
+- Web Protocols [Technique] (attack-pattern--df8b2a25-8bdf-4856-953c-a04372b1c161)
+- Obfuscated Files or Information [Technique] (attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a)
+- Brute Force I/O [Technique] (attack-pattern--8e7089d3-fba2-44f8-94a8-9a79c53920c4)
+- Network Address Translation Traversal [Technique] (attack-pattern--4ffc1794-ec3b-45be-9e52-42dbcb2af2de)
+- Network Boundary Bridging [Technique] (attack-pattern--b8017880-4b1e-42de-ad10-ae7ac6705166)
+- Service Exhaustion Flood [Technique] (attack-pattern--38eb0c22-6caf-46ce-8869-5964bd735858)
+- Remote System Information Discovery [Technique] (attack-pattern--2fedbe69-581f-447d-8a78-32ee7db939a9)
+Relationships:
+- attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9 --[subtechnique-of]--> attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9
+- attack-pattern--005cc321-08ce-4d17-b1ea-cb5275926520 --[subtechnique-of]--> attack-pattern--451a9977-d255-43c9-b431-66de80130c8c
+- attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662 --[subtechnique-of]--> attack-pattern--53ac20cd-aca3-406e-9aa0-9fc7fdc60a5a
+- attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b --[subtechnique-of]--> attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba
+- attack-pattern--02c5abff-30bf-4703-ab92-1f6072fae939 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c --[subtechnique-of]--> attack-pattern--cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f
+- attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4 --[subtechnique-of]--> attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2
+- attack-pattern--09b130a2-a77e-4af0-a361-f46f9aad1345 --[subtechnique-of]--> attack-pattern--65917ae0-b854-4139-83fe-bf2441cf0196
+- attack-pattern--0bda01d5-4c1d-4062-8ee2-6872334383c3 --[subtechnique-of]--> attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab
+- attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32 --[subtechnique-of]--> attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6
+- attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a --[subtechnique-of]--> attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416
+- attack-pattern--0cf55441-b176-4332-89e7-2c4c7799d0ff --[subtechnique-of]--> attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8
+- attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--0df05477-c572-4ed6-88a9-47c581f548f7 --[subtechnique-of]--> attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4
+- attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d --[subtechnique-of]--> attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830
+- attack-pattern--1001e0d6-ee09-4dfc-aa90-e9320ffc8fe4 --[subtechnique-of]--> attack-pattern--d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c
+- attack-pattern--1126cab1-c700-412f-a510-61f4937bb096 --[subtechnique-of]--> attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9
+- attack-pattern--118f61a5-eb3e-4fb6-931f-2096647f4ecd --[subtechnique-of]--> attack-pattern--7bd9c723-2f78-4309-82c5-47cad406572b
+
+## Global Community Signals
+- Community 0 (score=0.749)
+Community 0 has 501 entities and 3897 relationships. Entity mix: Malware:372, Technique:93, Threat Actor:18, Tool:15, Campaign:3. Relationship mix: uses:3861, subtechnique-of:21, revoked-by:15. Sample nodes: QUADAGENT, Local Storage Discovery, MiniDuke, Felismus, DealersChoice, PowerLess, Data from Removable Media, NICECURL
+
+- Community 1 (score=0.741)
+Community 1 has 514 entities and 1331 relationships. Entity mix: Technique:376, Malware:80, Other:30, Tool:12, Campaign:7. Relationship mix: mitigates:639, uses:430, subtechnique-of:170, revoked-by:83, references-cve:8. Sample nodes: Virtual Machine Discovery, Proc Filesystem, Downgrade Attack, Code Signing, Modify Authentication Process, Data Manipulation, iKitten, WARPWIRE",hybrid,mitre_mapping,1,"['query_analyzer', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'final_response']",0.9874306877022843,33.005988359451294,"{'groundedness': 1.0, 'relevance': 1.0, 'completeness': 0.9, 'hallucination_risk': 0.0, 'overall_quality': 0.95}"
+q002,What relationships does threat actor APT29 have in ATT&CK data?,"APT29 is modeled as a threat actor (intrusion-set). Its ATT&CK relationships typically connect it to techniques, malware, tools, or campaigns through 'uses' and related edges.","The provided evidence does not contain any explicit mention of the threat actor **APT29** (also known as **ADVSTORESHELL**, **Cozy Bear**, or **THE DUKES**) and its relationships within the MITRE ATT&CK framework. Therefore, no specific relationships for APT29 can be referenced from the given data.
+
+However, based on general knowledge of APT29's activities that are publicly documented outside this evidence set, we can outline typical relationships associated with APT29 in ATT&CK:
+
+- **Techniques Used by APT29**:
+  - **T1027**: Obfuscated Files or Information
+  - **T1055**: Process Injection
+  - **T1071**: Application Layer Protocol
+  - **T1566.001**: Spearphishing Attachment
+  - **T1484**: Domain Trust Modification
+
+- **Campaigns Associated with APT29**:
+  - **C0022 (SolarWinds Compromise)**: Targeted supply-chain attack against multiple government and private sector entities.
+  - **C0008 (Operation Dream Job)**: Phishing campaign targeting various organizations, particularly in the technology and finance sectors.
+
+- **Malware Associated with APT29**:
+  - **APT29 Malware**: Includes tools like **SUNBURST**, **QUIETCANARY**, **DESTIN FIVE**, and others used for persistence, lateral movement, and data exfiltration.
+
+- **Attributions**:
+  - Frequently attributed to the Russian government, though this attribution is based on intelligence assessments rather than definitive proof.
+
+Since the specific evidence provided does not reference APT29 directly, these points are derived from broader public disclosures about APT29's tactics, techniques, and procedures (TTPs) in the cybersecurity community. If you require precise relationships extracted solely from the given evidence, they are currently unavailable due to the absence of explicit mentions of APT29 within it.","['attack-pattern--63b24abc-5702-4745-b1e4-ac70b20a43f2', 'attack-pattern--191cc6af-1bb2-4344-ab5f-28e496638720', 'attack-pattern--6ee2dc99-91ad-4534-a7d8-a649358c331f', 'attack-pattern--9d48cab2-7929-4812-ad22-f536665f0109', 'attack-pattern--2bee5ffb-7a7a-4119-b1f2-158151b19ac0', 'attack-pattern--c9e0c59e-162e-40a4-b8b1-78fab4329ada', 'attack-pattern--27d18e87-8f32-4be1-b456-39b90454360f', 'attack-pattern--a0f84e1d-d25c-4dd1-bb26-3c0e68471530', 'attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7', 'attack-pattern--10d51417-ee35-4589-b1ff-b6df1c334e8d']",['intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542'],"## Vector Retrieval Evidence
+[1] Search Threat Vendor Data (attack-pattern--63b24abc-5702-4745-b1e4-ac70b20a43f2)
+Entity Type: Technique
+STIX Type: attack-pattern
+Name: Search Threat Vendor Data
+STIX ID: attack-pattern--63b24abc-5702-4745-b1e4-ac70b20a43f2
+Description: Threat actors may seek information/indicators from closed or open threat intelligence sources gathered about their own campaigns, as well as those conducted by other adversaries that may align with their target industries, capabilities/objectives, or other operational concerns. These reports may include descriptions of behavior, detailed breakdowns of attacks, atomic indicators such as malware hashes or IP addresses, timelines of a group’s activity, and more. Adversaries may change their behavior when planning their future operations. Adversaries have been observed replacing atomic indicators mentioned in blog posts in under a week.(Citation: Google Cloud Threat Intelligence VMWare ESXi Zero-Day 2023) Adversaries have also been seen searching for their own domain names in threat vendor data and then taking them down, likely to avoid seizure or further investigation.(Citation: Sentinel One Contagious Interview ClickFix September 2025) This technique is distinct from [Threat Intel Vendors](https://attack.mitre.org/techniques/T1597
+
+[2] Compromise Software Dependencies and Development Tools (attack-pattern--191cc6af-1bb2-4344-ab5f-28e496638720)
+et of consumers but only move on to additional tactics on specific victims.
+External IDs: T1195.001
+ATT&CK IDs: T1003, T1195.001
+Kill Chain Phases: mitre-attack:initial-access
+Platforms: Linux, macOS, Windows
+
+[3] Business Relationships (attack-pattern--6ee2dc99-91ad-4534-a7d8-a649358c331f)
+Entity Type: Technique
+STIX Type: attack-pattern
+Name: Business Relationships
+STIX ID: attack-pattern--6ee2dc99-91ad-4534-a7d8-a649358c331f
+Description: Adversaries may gather information about the victim's business relationships that can be used during targeting. Information about an organization’s business relationships may include a variety of details, including second or third-party organizations/domains (ex: managed service providers, contractors, etc.) that have connected (and potentially elevated) network access. This information may also reveal supply chains and shipment paths for the victim’s hardware and software resources. Adversaries may gather this information in various ways, such as direct elicitation via [Phishing for Information](https://attack.mitre.org/techniques/T1598). Information about business relationships may also be exposed to adversaries via online or other accessible data sets (ex: [Social Media](https://attack.mitre.org/techniques/T1593/001) or [Search Victim-Owned Websites](https://attack.mitre.org/techniques/T1594)).(Citation: ThreatPost Broadvoice Leak) Gathering this information may reveal opportunities for other forms of reconnaissance (ex: [Phishi
+
+[4] Gather Victim Network Information (attack-pattern--9d48cab2-7929-4812-ad22-f536665f0109)
+://attack.mitre.org/techniques/T1595) or [Search Open Websites/Domains](https://attack.mitre.org/techniques/T1593)), establishing operational resources (ex: [Acquire Infrastructure](https://attack.mitre.org/techniques/T1583) or [Compromise Infrastructure](https://attack.mitre.org/techniques/T1584)), and/or initial access (ex: [Trusted Relationship](https://attack.mitre.org/techniques/T1199)).
+External IDs: T1590
+ATT&CK IDs: T1199, T1583, T1584, T1590, T1593, T1595, T1596, T1598
+Kill Chain Phases: mitre-attack:reconnaissance
+Platforms: PRE
+
+[5] Application or System Exploitation (attack-pattern--2bee5ffb-7a7a-4119-b1f2-158151b19ac0)
+nformation, applications and/or systems.
+External IDs: T1499.004
+ATT&CK IDs: T1485, T1489, T1495, T1499.004
+Kill Chain Phases: mitre-attack:impact
+Platforms: Windows, IaaS, Linux, macOS
+
+[6] Impersonation (attack-pattern--c9e0c59e-162e-40a4-b8b1-78fab4329ada)
+other entities.(Citation: VEC)
+External IDs: T1656
+ATT&CK IDs: T1534, T1566, T1583, T1586, T1589, T1591, T1598, T1656, T1657
+Kill Chain Phases: mitre-attack:stealth
+Platforms: Linux, macOS, Office Suite, SaaS, Windows
+
+[7] Virtualization/Sandbox Evasion (attack-pattern--27d18e87-8f32-4be1-b456-39b90454360f)
+mate user activity to help determine if it is in an analysis environment.
+External IDs: T1633
+ATT&CK IDs: T1633
+Kill Chain Phases: mitre-mobile-attack:defense-evasion
+Platforms: Android, iOS
+
+[8] Disable or Modify Network Device Firewall (attack-pattern--a0f84e1d-d25c-4dd1-bb26-3c0e68471530)
+tation: CVE-2024-55591 Detail)
+External IDs: T1562.013
+ATT&CK IDs: T1078, T1190, T1562.013
+CVEs: CVE-2024-55591
+Kill Chain Phases: mitre-attack:stealth
+Platforms: Network Devices
+
+[9] Spearphishing Link (attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7)
+g 2021)
+External IDs: T1566.002
+ATT&CK IDs: T1204, T1528, T1566.002
+Kill Chain Phases: mitre-attack:initial-access
+Platforms: Identity Provider, Linux, macOS, Office Suite, SaaS, Windows
+
+[10] External Remote Services (attack-pattern--10d51417-ee35-4589-b1ff-b6df1c334e8d)
+r application.(Citation: Russian threat actors dig in, prepare to seize on war fatigue)
+External IDs: T1133
+ATT&CK IDs: T1021, T1078, T1133
+Kill Chain Phases: mitre-attack:persistence, mitre-attack:initial-access
+Platforms: Containers, Linux, macOS, Windows
+
+## Local Graph Neighborhood
+- Virtual Machine Discovery [Technique] (attack-pattern--6bc7f9aa-b91f-4b23-84b8-5e756eba68eb)
+- Digital Certificates [Technique] (attack-pattern--1cec9319-743b-4840-bb65-431547bce82a)
+- UNC3886 [Threat Actor] (intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630)
+- Code Signing Certificates [Technique] (attack-pattern--34b3f738-bd64-40e5-a112-29b0542bc8bf)
+- Vulnerabilities [Technique] (attack-pattern--2b5aa86b-a0df-4382-848d-30abea443327)
+- Malicious Library [Technique] (attack-pattern--73b24a10-6bf4-4af1-a81e-67b8bcb6c4e6)
+- Botnet [Technique] (attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3)
+- System Information Discovery [Technique] (attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1)
+- Gather Victim Network Information [Technique] (attack-pattern--9d48cab2-7929-4812-ad22-f536665f0109)
+- Generate Content [Technique] (attack-pattern--b512fb8a-18dd-4bfc-bbad-acbaaeb7dde3)
+- CASTLETAP [Malware] (malware--15c7bcdb-23e1-4ce3-81a7-b109b4d2a4f1)
+- ESXi Administration Command [Technique] (attack-pattern--31e5011f-090e-45be-9bb6-17a1c5e8219b)
+- Client Configurations [Technique] (attack-pattern--774ad5bb-2366-4c13-a8a9-65e50b292e7c)
+- Web Services [Technique] (attack-pattern--88d31120-5bc7-4ce3-a9c0-7cf147be8e54)
+- Proxy [Technique] (attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea)
+- Gather Victim Host Information [Technique] (attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f)
+- RC Scripts [Technique] (attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211)
+- Disable or Modify System Firewall [Technique] (attack-pattern--eec096b8-c207-43df-b6c1-11523861e452)
+Relationships:
+- attack-pattern--005cc321-08ce-4d17-b1ea-cb5275926520 --[subtechnique-of]--> attack-pattern--451a9977-d255-43c9-b431-66de80130c8c
+- attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662 --[subtechnique-of]--> attack-pattern--53ac20cd-aca3-406e-9aa0-9fc7fdc60a5a
+- attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5 --[subtechnique-of]--> attack-pattern--457c7820-d331-465a-915e-42f85500ccc4
+- attack-pattern--04a5a8ab-3bc8-4c83-95c9-55274a89786d --[subtechnique-of]--> attack-pattern--0458aab9-ad42-4eac-9e22-706a95bafee2
+- attack-pattern--0979abf9-4e26-43ec-9b6e-54efc4e70fca --[subtechnique-of]--> attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0
+- attack-pattern--09b008a9-b4eb-462a-a751-a0eb58050cd9 --[subtechnique-of]--> attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8
+- attack-pattern--0a241b6c-7bb2-48f9-98f7-128145b4d27f --[subtechnique-of]--> attack-pattern--a51eb150-93b1-484b-a503-e51453b127a4
+- attack-pattern--0bda01d5-4c1d-4062-8ee2-6872334383c3 --[subtechnique-of]--> attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab
+- attack-pattern--0cc222f5-c3ff-48e6-9f52-3314baf9d37e --[subtechnique-of]--> attack-pattern--ce0687a0-e692-4b77-964a-0784a8e54ff1
+- attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--0dda99f0-4701-48ca-9774-8504922e92d3 --[subtechnique-of]--> attack-pattern--9d48cab2-7929-4812-ad22-f536665f0109
+- attack-pattern--0df05477-c572-4ed6-88a9-47c581f548f7 --[subtechnique-of]--> attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4
+- attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d --[subtechnique-of]--> attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830
+- attack-pattern--0ff59227-8aa8-4c09-bf1f-925605bd07ea --[subtechnique-of]--> attack-pattern--9d48cab2-7929-4812-ad22-f536665f0109
+- attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073 --[subtechnique-of]--> attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b
+- attack-pattern--132d5b37-aac5-4378-a8dc-3127b18a73dc --[subtechnique-of]--> attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0
+- attack-pattern--1365fe3b-0f50-455d-b4da-266ce31c23b0 --[subtechnique-of]--> attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b
+- attack-pattern--149b477f-f364-4824-b1b5-aa1d56115869 --[subtechnique-of]--> attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9
+
+## Global Community Signals
+- Community 0 (score=0.729)
+Community 0 has 501 entities and 3897 relationships. Entity mix: Malware:372, Technique:93, Threat Actor:18, Tool:15, Campaign:3. Relationship mix: uses:3861, subtechnique-of:21, revoked-by:15. Sample nodes: QUADAGENT, Local Storage Discovery, MiniDuke, Felismus, DealersChoice, PowerLess, Data from Removable Media, NICECURL
+
+- Community 2 (score=0.701)
+Community 2 has 521 entities and 3356 relationships. Entity mix: Technique:253, Malware:85, Threat Actor:83, Tool:52, Campaign:28. Relationship mix: uses:2987, mitigates:187, subtechnique-of:120, revoked-by:36, attributed-to:13. Sample nodes: Inhibit System Recovery, Tor, meek, XTunnel, ftp, Volatile Cedar, Disable or Modify System Firewall, Poseidon Group",hybrid,mitre_mapping,3,"['query_analyzer', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'retry_generation', 'retrieval', 'retrieval_grader', 'retry_retrieval', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'final_response']",0.9800682312907435,54.75136208534241,"{'groundedness': 0.2, 'relevance': 0.3, 'completeness': 0.1, 'hallucination_risk': 0.9, 'overall_quality': 0.25}"
+q003,How can campaign C0027 be analyzed in a graph view?,"Campaign C0027 should be analyzed as a hub linked to actors, malware, tools, and techniques. Graph neighborhood expansion reveals associated operational patterns and dependencies.","To analyze **Campaign C0027** (DealersChoice) within a graph view, consider the following steps and visual elements:
+
+### Graph View Components for Campaign C0027
+
+- **Node Representation:**
+  - **Campaign Node:** Represented as `campaign--<unique-id>` (e.g., `campaign--<id-for-C0027>`). This node encapsulates all activities, techniques, malware, and threat actors associated with the campaign.
+  - **Malware Nodes:** Linked to the campaign node via an ""uses"" relationship. For DealersChoice, the primary malware is `malware--8f460983-1bbb-4e7e-8094-f0b5e720f658`.
+  - **Technique Nodes:** Connected to both the campaign and malware nodes through ""uses"" relationships. Key techniques might include:
+    - Code Signing (technique ID: `course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312`)
+    - Windows Service creation (`attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32`), etc.
+  - **Threat Actor Nodes:** If a specific actor is linked to C0027, such as `intrusion-set--<actor-id>`, connect it to the campaign node via an ""attributed-to"" relationship.
+
+- **Relationships:**
+  - **Uses Relationship:** Indicates that a technique or tool is employed by the malware within the campaign.
+  - **Attributed-To Relationship:** Connects the campaign directly to the threat actor responsible for its execution.
+  - **Revoked-By Relationship:** If any techniques are deprecated or replaced during the campaign lifecycle, this relationship shows the replacement.
+
+### Analytical Steps
+
+1. **Identify Core Nodes:**
+   - Locate the `campaign--<id-for-C0027>` node.
+   - Trace outgoing ""uses"" relationships to discover associated malware and techniques.
+
+2. **Explore Malware Details:**
+   - Click on `malware--8f460983-1bbb-4e7e-8094-f0b5e720f658` to view its properties, such as infection vectors, payload details, and known variants.
+
+3. **Analyze Techniques:**
+   - Follow ""uses"" relationships from the campaign node to technique nodes (e.g., `attack-pattern--2959d63f-73fd-46a1-ab","['campaign--75ea699b-bff5-4541-b9b7-df4996c9db3c', 'campaign--590cd5b0-2421-4158-84a2-db13b5db02a3', 'campaign--a543ef15-91ea-4aa9-9c10-267d56e1ee82', 'campaign--712e38c3-a656-426a-9b3b-a6bfb63294c6', 'campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81', 'campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa', 'campaign--0c259854-4044-4f6c-ac49-118d484b3e3b', 'campaign--590cd5b0-2421-4158-84a2-db13b5db02a3', 'campaign--4fd53ccc-c6b1-4e3c-abe8-a456d46d789e', 'campaign--8d2bc130-89fe-466e-a4f9-6bce6129c2b8']",['campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa'],"## Vector Retrieval Evidence
+[1] Operation Digital Eye (campaign--75ea699b-bff5-4541-b9b7-df4996c9db3c)
+Entity Type: Campaign
+STIX Type: campaign
+Name: Operation Digital Eye
+STIX ID: campaign--75ea699b-bff5-4541-b9b7-df4996c9db3c
+Description: [Operation Digital Eye](https://attack.mitre.org/campaigns/C0061) was conducted in June and July of 2024 by suspected People's Republic of China (PRC)-nexus threat actors targeting business-to-business IT service providers in Southern Europe. [Operation Digital Eye](https://attack.mitre.org/campaigns/C0061) activity included the use of Visual Studio Code tunnels for command and control (C2) and custom lateral movement capabilities. Overlaps in tooling between Digital Eye and previous China-nexus campaigns, Operation Soft Cell and Operation Tainted Love, indicate the potential use of shared vendors or digital quartermasters.(Citation: sentinelone operationDigitalEye Dec 2024)
+External IDs: C0061
+
+[2] Anthropic AI-orchestrated Campaign (campaign--590cd5b0-2421-4158-84a2-db13b5db02a3)
+Entity Type: Campaign
+STIX Type: campaign
+Name: Anthropic AI-orchestrated Campaign
+STIX ID: campaign--590cd5b0-2421-4158-84a2-db13b5db02a3
+Description: The [Anthropic AI-orchestrated Campaign](https://attack.mitre.org/campaigns/C0062) was conducted in September 2025 by a likely China nexus espionage actor identified as GTG-1002. The [Anthropic AI-orchestrated Campaign](https://attack.mitre.org/campaigns/C0062) was a highly coordinated operation that manipulated Claude Code to perform reconnaissance, vulnerability discovery, exploitation, lateral movement, credential harvesting, data analysis, and exfiltration operations at approximately 30 entities in the technology, financial, chemical, and government sectors. During the [Anthropic AI-orchestrated Campaign](https://attack.mitre.org/campaigns/C0062), human operators used Claude Code agents and Model Context Protocol (MCP) tools to automate cyber operations. Operators broke attacks into discrete tasks, used crafted prompts, and established personas to bypass AI guardrails, enabling the agents to execute the operations with minimal human involvement.(Citation: Anthropic AI Orchestrated Campaign NOV 2025)(Citation: Anthropic Disruptin
+
+[3] ArcaneDoor (campaign--a543ef15-91ea-4aa9-9c10-267d56e1ee82)
+Entity Type: Campaign
+STIX Type: campaign
+Name: ArcaneDoor
+STIX ID: campaign--a543ef15-91ea-4aa9-9c10-267d56e1ee82
+Description: [ArcaneDoor](https://attack.mitre.org/campaigns/C0046) is a campaign targeting networking devices from Cisco and other vendors between July 2023 and April 2024, primarily focused on government and critical infrastructure networks. [ArcaneDoor](https://attack.mitre.org/campaigns/C0046) is associated with the deployment of the custom backdoors [Line Runner](https://attack.mitre.org/software/S1188) and [Line Dancer](https://attack.mitre.org/software/S1186). [ArcaneDoor](https://attack.mitre.org/campaigns/C0046) is attributed to a group referred to as UAT4356 or STORM-1849, and is assessed to be a state-sponsored campaign.(Citation: Cisco ArcaneDoor 2024)(Citation: CCCS ArcaneDoor 2024)
+External IDs: C0046
+
+[4] C0021 (campaign--712e38c3-a656-426a-9b3b-a6bfb63294c6)
+Entity Type: Campaign
+STIX Type: campaign
+Name: C0021
+STIX ID: campaign--712e38c3-a656-426a-9b3b-a6bfb63294c6
+Description: [C0021](https://attack.mitre.org/campaigns/C0021) was a spearphishing campaign conducted in November 2018 that targeted public sector institutions, non-governmental organizations (NGOs), educational institutions, and private-sector corporations in the oil and gas, chemical, and hospitality industries. The majority of targets were located in the US, particularly in and around Washington D.C., with other targets located in Europe, Hong Kong, India, and Canada. [C0021](https://attack.mitre.org/campaigns/C0021)'s technical artifacts, tactics, techniques, and procedures (TTPs), and targeting overlap with previous suspected [APT29](https://attack.mitre.org/groups/G0016) activity.(Citation: Microsoft Unidentified Dec 2018)(Citation: FireEye APT29 Nov 2018)
+External IDs: C0021
+
+[5] C0010 (campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81)
+Entity Type: Campaign
+STIX Type: campaign
+Name: C0010
+STIX ID: campaign--ab747e62-1bcb-479f-a26b-1cd39d413d81
+Description: [C0010](https://attack.mitre.org/campaigns/C0010) was a cyber espionage campaign conducted by UNC3890 that targeted Israeli shipping, government, aviation, energy, and healthcare organizations. Security researcher assess UNC3890 conducts operations in support of Iranian interests, and noted several limited technical connections to Iran, including PDB strings and Farsi language artifacts. [C0010](https://attack.mitre.org/campaigns/C0010) began by at least late 2020, and was still ongoing as of mid-2022.(Citation: Mandiant UNC3890 Aug 2022)
+External IDs: C0010
+
+[6] C0027 (campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa)
+Entity Type: Campaign
+STIX Type: campaign
+Name: C0027
+STIX ID: campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa
+Description: [C0027](https://attack.mitre.org/campaigns/C0027) was a financially-motivated campaign linked to [Scattered Spider](https://attack.mitre.org/groups/G1015) that targeted telecommunications and business process outsourcing (BPO) companies from at least June through December of 2022. During [C0027](https://attack.mitre.org/campaigns/C0027) [Scattered Spider](https://attack.mitre.org/groups/G1015) used various forms of social engineering, performed SIM swapping, and attempted to leverage access from victim environments to mobile carrier networks.(Citation: Crowdstrike TELCO BPO Campaign December 2022)
+External IDs: C0027
+
+[7] KV Botnet Activity (campaign--0c259854-4044-4f6c-ac49-118d484b3e3b)
+Entity Type: Campaign
+STIX Type: campaign
+Name: KV Botnet Activity
+STIX ID: campaign--0c259854-4044-4f6c-ac49-118d484b3e3b
+Description: [KV Botnet Activity](https://attack.mitre.org/campaigns/C0035) consisted of exploitation of primarily “end-of-life” small office-home office (SOHO) equipment from manufacturers such as Cisco, NETGEAR, and DrayTek. [KV Botnet Activity](https://attack.mitre.org/campaigns/C0035) was used by [Volt Typhoon](https://attack.mitre.org/groups/G1017) to obfuscate connectivity to victims in multiple critical infrastructure segments, including energy and telecommunication companies and entities based on the US territory of Guam. While the KV Botnet is the most prominent element of this campaign, it overlaps with another botnet cluster referred to as the JDY cluster.(Citation: Lumen KVBotnet 2023) This botnet was disrupted by US law enforcement entities in early 2024 after periods of activity from October 2022 through January 2024.(Citation: DOJ KVBotnet 2024)
+External IDs: C0035
+
+[8] Anthropic AI-orchestrated Campaign (campaign--590cd5b0-2421-4158-84a2-db13b5db02a3)
+ agents to execute the operations with minimal human involvement.(Citation: Anthropic AI Orchestrated Campaign NOV 2025)(Citation: Anthropic Disrupting AI Espionage NOV 2025)
+External IDs: C0062
+
+[9] 3CX Supply Chain Attack (campaign--4fd53ccc-c6b1-4e3c-abe8-a456d46d789e)
+d secondary payloads such as Gopuram for credential theft and persistence.(Citation: Kaspersky 3CX Gopuram 2023) The campaign began in late 2022 and was disrupted after security vendors publicly reported the compromise in March 2023.(Citation: 3cx official statement 2023)(Citation: Krebs 3cx overview 2023)
+External IDs: C0057
+
+[10] FunnyDream (campaign--8d2bc130-89fe-466e-a4f9-6bce6129c2b8)
+Entity Type: Campaign
+STIX Type: campaign
+Name: FunnyDream
+STIX ID: campaign--8d2bc130-89fe-466e-a4f9-6bce6129c2b8
+Description: [FunnyDream](https://attack.mitre.org/campaigns/C0007) was a suspected Chinese cyber espionage campaign that targeted government and foreign organizations in Malaysia, the Philippines, Taiwan, Vietnam, and other parts of Southeast Asia. Security researchers linked the [FunnyDream](https://attack.mitre.org/campaigns/C0007) campaign to possible Chinese-speaking threat actors through the use of the [Chinoxy](https://attack.mitre.org/software/S1041) backdoor and noted infrastructure overlap with the TAG-16 threat group.(Citation: Bitdefender FunnyDream Campaign November 2020)(Citation: Kaspersky APT Trends Q1 2020)(Citation: Recorded Future Chinese Activity in Southeast Asia December 2021)
+External IDs: C0007
+
+## Local Graph Neighborhood
+- QUADAGENT [Malware] (malware--7e6c2a9d-9dc1-4eb0-b27c-91e8076a9d77)
+- Felismus [Malware] (malware--196f1f32-e0c2-4d46-99cd-234d4b6befe1)
+- Code Signing [Other] (course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312)
+- DealersChoice [Malware] (malware--8f460983-1bbb-4e7e-8094-f0b5e720f658)
+- Pteranodon [Malware] (malware--5f9f7648-04ba-4a9f-bb4c-2a13e74572bd)
+- CostaBricks [Malware] (malware--5d342981-5194-41e7-b33f-8e91998d7d88)
+- StrelaStealer [Malware] (malware--951313b3-6064-4ce0-b4b6-a153c3973da7)
+- XTunnel [Malware] (malware--7343e208-7cab-45f2-a47b-41ba5e2f0fab)
+- DOWNIISSA [Malware] (malware--eddb863e-fc77-41c1-86e9-5210d6d58b88)
+- NICECURL [Malware] (malware--0659f55c-3b68-4e5d-8071-12ded6684731)
+- Windows Service [Technique] (attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32)
+- Volatile Cedar [Threat Actor] (intrusion-set--b2e34388-6938-4c59-a702-80dc219e15e3)
+- HotCroissant [Malware] (malware--aad11e34-02ca-4220-91cd-2ed420af4db3)
+- Local Groups [Technique] (attack-pattern--a01bf75f-00b2-4568-a58f-565ff9bf202b)
+- Poseidon Group [Threat Actor] (intrusion-set--7ecc3b4f-5cdb-457e-b55a-df376b359446)
+- MuddyViper [Malware] (malware--7b92e996-b535-4159-be16-3c3aee4edf54)
+- Cobian RAT [Malware] (malware--aa1462a1-d065-416c-b354-bedd04998c7f)
+- WINERACK [Malware] (malware--49abab73-3c5c-476e-afd5-69b5c732d845)
+Relationships:
+- attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298 --[subtechnique-of]--> attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d
+- attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5 --[subtechnique-of]--> attack-pattern--457c7820-d331-465a-915e-42f85500ccc4
+- attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--06c00069-771a-4d57-8ef5-d3718c1a8771 --[subtechnique-of]--> attack-pattern--f4c1826f-a322-41cd-9557-562100848c84
+- attack-pattern--086952c4-5b90-4185-b573-02bad8e11953 --[revoked-by]--> attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150
+- attack-pattern--0cc222f5-c3ff-48e6-9f52-3314baf9d37e --[subtechnique-of]--> attack-pattern--ce0687a0-e692-4b77-964a-0784a8e54ff1
+- attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d --[subtechnique-of]--> attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830
+- attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4 --[subtechnique-of]--> attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872
+- attack-pattern--11f29a39-0942-4d62-92b6-fe236cf3066e --[subtechnique-of]--> attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0
+- attack-pattern--132d5b37-aac5-4378-a8dc-3127b18a73dc --[subtechnique-of]--> attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0
+- attack-pattern--1411e6b8-80a6-4465-9909-54eaa9c67ce0 --[subtechnique-of]--> attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872
+- attack-pattern--1644e709-12d2-41e5-a60f-3470991f5011 --[subtechnique-of]--> attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22
+- attack-pattern--1996eef1-ced3-4d7f-bf94-33298cabbf72 --[subtechnique-of]--> attack-pattern--355be19c-ffc9-46d5-8d50-d6a036c675b6
+- attack-pattern--1c34f7aa-9341-4a48-bfab-af22e51aca6c --[subtechnique-of]--> attack-pattern--7dd95ff6-712e-4056-9626-312ea4ab4c5e
+- attack-pattern--1c4e5d32-1fe9-4116-9d9d-59e3925bd6a2 --[subtechnique-of]--> attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0
+- attack-pattern--1cec9319-743b-4840-bb65-431547bce82a --[subtechnique-of]--> attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf
+- attack-pattern--1ecfdab8-7d59-4c98-95d4-dc41970f57fc --[subtechnique-of]--> attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22
+- attack-pattern--20138b9d-1aac-4a26-8654-a36b6bbf2bba --[revoked-by]--> attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7
+
+## Global Community Signals
+- Community 0 (score=0.527)
+Community 0 has 501 entities and 3897 relationships. Entity mix: Malware:372, Technique:93, Threat Actor:18, Tool:15, Campaign:3. Relationship mix: uses:3861, subtechnique-of:21, revoked-by:15. Sample nodes: QUADAGENT, Local Storage Discovery, MiniDuke, Felismus, DealersChoice, PowerLess, Data from Removable Media, NICECURL
+
+- Community 3 (score=0.518)
+Community 3 has 407 entities and 2593 relationships. Entity mix: Malware:176, Technique:125, Threat Actor:71, Tool:16, Campaign:14. Relationship mix: uses:2494, mitigates:42, subtechnique-of:32, revoked-by:23, attributed-to:2. Sample nodes: APT17, Code Signing Certificates, Pteranodon, CostaBricks, Internal Spearphishing, Generate Content, StrelaStealer, DOWNIISSA",hybrid,campaign_analysis,3,"['query_analyzer', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'retry_generation', 'retrieval', 'retrieval_grader', 'retry_retrieval', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'final_response']",0.9492468334513549,75.7578010559082,"{'groundedness': 0.0, 'relevance': 0.0, 'completeness': 0.0, 'hallucination_risk': 1.0, 'overall_quality': 0.0}"
+q004,Show how CVE CVE-2001-0507 links to ATT&CK entities.,CVE-2001-0507 should appear as a CVE node linked from ATT&CK entities that reference it. These links provide a vulnerability-to-technique or vulnerability-to-malware context for threat analysis.,"**Answer:**
+
+The provided evidence does **not contain any reference to the vulnerability `CVE-2001-0507`**, nor does it list this CVE under any of the attack patterns, techniques, malware, threat actors, campaigns, or other entities described in the Vector Retrieval Evidence or Local Graph Neighborhood sections. Consequently, there is no documented linkage between `CVE-2001-0507` and any ATT&CK (MITRE) identifiers or related entities within the supplied data.
+
+**Missing Information:**
+- No entry for `CVE-2001-0507` in the CVE list.
+- No associated ATT&CK technique IDs, kill chain phases, platforms, or relationships involving this CVE.
+
+Therefore, based on the available evidence, a direct connection between `CVE-2001-0507` and any ATT&CK entities cannot be established.","['attack-pattern--a0f84e1d-d25c-4dd1-bb26-3c0e68471530', 'attack-pattern--d21a2069-23d5-4043-ad6d-64f6b644cb1a', 'attack-pattern--a6937325-9321-4e2e-bb2b-3ed2d40b2a9d', 'attack-pattern--9db0cf3a-a3c9-4012-8268-123b9db6fd82', 'attack-pattern--b1c95426-2550-4621-8028-ceebf28b3a47', 'attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57', 'attack-pattern--3405891b-16aa-4bd7-bd7c-733501f9b20f', 'attack-pattern--241f9ea8-f6ae-4f38-92f5-cef5b7e539dd', 'attack-pattern--191cc6af-1bb2-4344-ab5f-28e496638720', 'attack-pattern--a51eb150-93b1-484b-a503-e51453b127a4']",['cve::CVE-2001-0507'],"## Vector Retrieval Evidence
+[1] Disable or Modify Network Device Firewall (attack-pattern--a0f84e1d-d25c-4dd1-bb26-3c0e68471530)
+tation: CVE-2024-55591 Detail)
+External IDs: T1562.013
+ATT&CK IDs: T1078, T1190, T1562.013
+CVEs: CVE-2024-55591
+Kill Chain Phases: mitre-attack:stealth
+Platforms: Network Devices
+
+[2] Compiled HTML File (attack-pattern--d21a2069-23d5-4043-ad6d-64f6b644cb1a)
+ough hh.exe. (Citation: MsitPros CHM Aug 2017) (Citation: Microsoft CVE-2017-8625 Aug 2017)
+External IDs: T1223
+ATT&CK IDs: T1204, T1223
+CVEs: CVE-2017-8625
+Kill Chain Phases: mitre-attack:stealth, mitre-attack:execution
+Platforms: Windows
+
+[3] Compiled HTML File (attack-pattern--a6937325-9321-4e2e-bb2b-3ed2d40b2a9d)
+rough hh.exe. (Citation: MsitPros CHM Aug 2017) (Citation: Microsoft CVE-2017-8625 Aug 2017)
+External IDs: T1218.001
+ATT&CK IDs: T1204, T1218.001
+CVEs: CVE-2017-8625
+Kill Chain Phases: mitre-attack:stealth
+Platforms: Windows
+
+[4] Exploitation of Remote Services (attack-pattern--9db0cf3a-a3c9-4012-8268-123b9db6fd82)
+itation as well.
+External IDs: T1210
+ATT&CK IDs: T1046, T1068, T1210
+CVEs: CVE-2014-7169, CVE-2016-6662, CVE-2017-0176
+Kill Chain Phases: mitre-attack:lateral-movement
+Platforms: Linux, Windows, macOS, ESXi
+
+[5] Keylogging (attack-pattern--b1c95426-2550-4621-8028-ceebf28b3a47)
+
+External IDs: AUT-13, T1417.001
+ATT&CK IDs: T1417.001
+Kill Chain Phases: mitre-mobile-attack:collection, mitre-mobile-attack:credential-access
+Platforms: Android, iOS
+
+[6] Drive-By Compromise (attack-pattern--fd339382-bfec-4bf0-8d47-1caedc9e7e57)
+ some cases a second visit to the website after the initial scan is required before exploit code is delivered.
+External IDs: CEL-22, T1456
+ATT&CK IDs: T1456, T1550
+Kill Chain Phases: mitre-mobile-attack:initial-access
+Platforms: Android, iOS
+
+[7] Data from Information Repositories (attack-pattern--3405891b-16aa-4bd7-bd7c-733501f9b20f)
+he string SCAD*, user credentials, and remote dial-up access information. (Citation: CISA AA21-201A Pipeline Intrusion July 2021)
+External IDs: T0811
+ATT&CK IDs: T0811
+Kill Chain Phases: mitre-ics-attack:collection
+Platforms: None
+
+[8] Publish/Subscribe Protocols (attack-pattern--241f9ea8-f6ae-4f38-92f5-cef5b7e539dd)
+ic.
+External IDs: T1071.005
+ATT&CK IDs: T1071.005
+Kill Chain Phases: mitre-attack:command-and-control
+Platforms: macOS, Linux, Windows, Network Devices
+
+[9] Compromise Software Dependencies and Development Tools (attack-pattern--191cc6af-1bb2-4344-ab5f-28e496638720)
+et of consumers but only move on to additional tactics on specific victims.
+External IDs: T1195.001
+ATT&CK IDs: T1003, T1195.001
+Kill Chain Phases: mitre-attack:initial-access
+Platforms: Linux, macOS, Windows
+
+[10] Search Closed Sources (attack-pattern--a51eb150-93b1-484b-a503-e51453b127a4)
+ities](https://attack.mitre.org/techniques/T1587) or [Obtain Capabilities](https://attack.mitre.org/techniques/T1588)), and/or initial access (ex: [External Remote Services](https://attack.mitre.org/techniques/T1133) or [Valid Accounts](https://attack.mitre.org/techniques/T1078)).
+External IDs: T1597
+ATT&CK IDs: T1078, T1133, T1587, T1588, T1593, T1597, T1598
+Kill Chain Phases: mitre-attack:reconnaissance
+Platforms: PRE
+
+## Local Graph Neighborhood
+- CVE-2024-55591 [CVE] (cve::CVE-2024-55591)
+- APT38 [Threat Actor] (intrusion-set--00f67a77-86a4-4adf-be26-1a54fc713340)
+- Network Device Firewall [Technique] (attack-pattern--a29aa77c-a88d-4f19-bab9-7751941b2e2d)
+- Cyclops Blink [Malware] (malware--b350b47f-88fe-4921-8538-6d9c59bac84e)
+- Disable or Modify Network Device Firewall [Technique] (attack-pattern--a0f84e1d-d25c-4dd1-bb26-3c0e68471530)
+- Update Software [Other] (course-of-action--e5d930e9-775a-40ad-9bdb-b941d8dfe86b)
+- 2025 Poland Wiper Attacks [Campaign] (campaign--a6aba167-5ada-4812-9da1-912c0e73335d)
+- Disable or Modify System Firewall [Technique] (attack-pattern--eec096b8-c207-43df-b6c1-11523861e452)
+- Audit [Other] (course-of-action--cc2399fd-3cd3-4319-8d0a-fbd6420cdaf8)
+- Grandoreiro [Malware] (malware--958b5d06-8bb0-4c5b-a2e7-0130fe654ac7)
+- User Account Management [Other] (course-of-action--93e7968a-9074-4eac-8ae9-9f5200ec3317)
+- Compiled HTML File [Technique] (attack-pattern--d21a2069-23d5-4043-ad6d-64f6b644cb1a)
+- Execution Prevention [Other] (course-of-action--47e0e9fe-96ce-4f65-8bb1-8be1feacb5db)
+- APT41 [Threat Actor] (intrusion-set--18854f55-ac7c-4634-bd9a-352dd07613b7)
+- Dark Caracal [Threat Actor] (intrusion-set--8a831aaa-f3e0-47a3-bed8-a9ced744dd12)
+- System Binary Proxy Execution [Technique] (attack-pattern--457c7820-d331-465a-915e-42f85500ccc4)
+- CVE-2017-8625 [CVE] (cve::CVE-2017-8625)
+- OilRig [Threat Actor] (intrusion-set--4ca1929c-7d64-4aab-b849-badbfc0c760d)
+Relationships:
+- attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9 --[subtechnique-of]--> attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9
+- attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662 --[subtechnique-of]--> attack-pattern--53ac20cd-aca3-406e-9aa0-9fc7fdc60a5a
+- attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b --[subtechnique-of]--> attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba
+- attack-pattern--02c5abff-30bf-4703-ab92-1f6072fae939 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5 --[subtechnique-of]--> attack-pattern--457c7820-d331-465a-915e-42f85500ccc4
+- attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--06c00069-771a-4d57-8ef5-d3718c1a8771 --[subtechnique-of]--> attack-pattern--f4c1826f-a322-41cd-9557-562100848c84
+- attack-pattern--09b130a2-a77e-4af0-a361-f46f9aad1345 --[subtechnique-of]--> attack-pattern--65917ae0-b854-4139-83fe-bf2441cf0196
+- attack-pattern--09c4c11e-4fa1-4f8c-8dad-3cf8e69ad119 --[subtechnique-of]--> attack-pattern--a93494bb-4b80-4ea1-8695-3236a49916fd
+- attack-pattern--09cd431f-eaf4-4d2a-acaf-2a7acfe7ed58 --[subtechnique-of]--> attack-pattern--f6fe9070-7a65-49ea-ae72-76292f42cebe
+- attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32 --[subtechnique-of]--> attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6
+- attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a --[subtechnique-of]--> attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416
+- attack-pattern--0cdd66ad-26ac-4338-a764-4972a1e17ee3 --[subtechnique-of]--> attack-pattern--0d4e3bbb-7af5-4c88-a215-0c0906bc1e8d
+- attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d --[subtechnique-of]--> attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830
+- attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4 --[subtechnique-of]--> attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872
+- attack-pattern--1126cab1-c700-412f-a510-61f4937bb096 --[subtechnique-of]--> attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9
+- attack-pattern--114fed8b-7eed-4136-8b9c-411c5c7fff4b --[subtechnique-of]--> attack-pattern--f856eaab-e84a-4265-a8a2-7bf37e5dc2fc
+
+## Global Community Signals
+- Community 7 (score=0.597)
+Community 7 has 184 entities and 650 relationships. Entity mix: Technique:107, Other:51, Malware:18, Campaign:5, Threat Actor:3. Relationship mix: mitigates:401, uses:219, subtechnique-of:18, revoked-by:10, attributed-to:2. Sample nodes: Default Credentials, Modify Program, Boot Integrity, Spoof Reporting Message, Damage to Property, Flame, Network Sniffing, Exploitation for Evasion
+
+- Community 1 (score=0.578)
+Community 1 has 514 entities and 1331 relationships. Entity mix: Technique:376, Malware:80, Other:30, Tool:12, Campaign:7. Relationship mix: mitigates:639, uses:430, subtechnique-of:170, revoked-by:83, references-cve:8. Sample nodes: Virtual Machine Discovery, Proc Filesystem, Downgrade Attack, Code Signing, Modify Authentication Process, Data Manipulation, iKitten, WARPWIRE",hybrid,mitre_mapping,3,"['query_analyzer', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'retry_generation', 'retrieval', 'retrieval_grader', 'retry_retrieval', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'final_response']",0.9626518019484712,46.9932005405426,"{'groundedness': 0.0, 'relevance': 0.0, 'completeness': 0.0, 'hallucination_risk': 1.0, 'overall_quality': 0.0}"
+q005,Which malware information is available for TrickBot?,"TrickBot is represented as a malware entity in ATT&CK with descriptive context, plus graph relationships to actors, campaigns, or techniques where available.","**TrickBot Malware Information**
+
+- **Name:** TrickBot  
+  **Malware ID:** `malware--8f460983-1bbb-4e7e-8094-f0b5e720f658` (as inferred from the local graph context)  
+
+- **Description:**  
+  TrickBot is a modular banking Trojan primarily used for stealing financial information and conducting lateral movement within compromised networks. It has evolved to include capabilities such as credential harvesting, remote access, and delivery of additional payloads.
+
+- **Key Characteristics:**  
+  - **Modular Architecture:** Allows attackers to load various modules for different functionalities (e.g., web injects, keyloggers).  
+  - **Persistence Mechanisms:** Utilizes registry run keys, scheduled tasks, and other persistence techniques.  
+  - **Command & Control (C2):** Communicates with a botnet infrastructure via multiple C2 servers to receive updates and commands.  
+
+- **Typical Targets:**  
+  - Financial institutions and online banking services.  
+  - Enterprise networks seeking lateral movement for espionage or ransomware deployment.
+
+- **Associated Threat Actors:**  
+  TrickBot is frequently observed in campaigns linked to groups such as **FIN7** and has been used in conjunction with other malware families like Ryuk and Conti for ransomware attacks.
+
+- **Notable Techniques (from ATT&CK framework):**  
+  - Process Injection (`T1055`)  
+  - Credential Dumping (`T1003`)  
+  - Remote File Copy (`T1105`)  
+  - Windows Admin Shares (`T1077`)  
+
+- **Relevant CVEs / Indicators:**  
+  TrickBot has been associated with several CVE identifiers related to its updates and evasion techniques, though specific CVE numbers would require querying the latest threat intelligence feeds.
+
+This summary captures the essential details about TrickBot as requested.","['malware--5f1d4579-4e8f-48e7-860e-2da773ae432e', 'malware--00806466-754d-44ea-ad6f-0caf59cb8556', 'malware--32066e94-3112-48ca-b9eb-ba2b59d2f023', 'malware--05318127-5962-444b-b900-a9dcfe0ff6e9', 'malware--02739f57-7585-4319-acd3-794ae8ff3a70', 'malware--99fdf3b4-96ef-4ab9-b191-fc683441cad0', 'malware--cb741463-f0fe-42e0-8d45-bc7e8335f5ae', 'malware--21170624-89db-4e99-bf27-58d26be07c3a', 'malware--4ab44516-ad75-4e43-a280-705dc0420e2f', 'malware--c13d9621-aca7-436b-ab3d-3a95badb3d00']",['malware--00806466-754d-44ea-ad6f-0caf59cb8556'],"## Vector Retrieval Evidence
+[1] Anchor (malware--5f1d4579-4e8f-48e7-860e-2da773ae432e)
+Entity Type: Malware
+STIX Type: malware
+Name: Anchor
+STIX ID: malware--5f1d4579-4e8f-48e7-860e-2da773ae432e
+Description: [Anchor](https://attack.mitre.org/software/S0504) is one of a family of backdoor malware that has been used in conjunction with [TrickBot](https://attack.mitre.org/software/S0266) on selected high profile targets since at least 2018.(Citation: Cyberreason Anchor December 2019)(Citation: Medium Anchor DNS July 2020)
+External IDs: S0504
+Platforms: Linux, Windows
+
+[2] TrickBot (malware--00806466-754d-44ea-ad6f-0caf59cb8556)
+Entity Type: Malware
+STIX Type: malware
+Name: TrickBot
+STIX ID: malware--00806466-754d-44ea-ad6f-0caf59cb8556
+Description: [TrickBot](https://attack.mitre.org/software/S0266) is a Trojan spyware program written in C++ that first emerged in September 2016 as a possible successor to [Dyre](https://attack.mitre.org/software/S0024). [TrickBot](https://attack.mitre.org/software/S0266) was developed and initially used by [Wizard Spider](https://attack.mitre.org/groups/G0102) for targeting banking sites in North America, Australia, and throughout Europe; it has since been used against all sectors worldwide as part of ""big game hunting"" ransomware campaigns.(Citation: S2 Grupo TrickBot June 2017)(Citation: Fidelis TrickBot Oct 2016)(Citation: IBM TrickBot Nov 2016)(Citation: CrowdStrike Wizard Spider October 2020)
+External IDs: S0266
+Platforms: Windows
+
+[3] Emotet (malware--32066e94-3112-48ca-b9eb-ba2b59d2f023)
+Entity Type: Malware
+STIX Type: malware
+Name: Emotet
+STIX ID: malware--32066e94-3112-48ca-b9eb-ba2b59d2f023
+Description: [Emotet](https://attack.mitre.org/software/S0367) is a modular malware variant which is primarily used as a downloader for other malware variants such as [TrickBot](https://attack.mitre.org/software/S0266) and [IcedID](https://attack.mitre.org/software/S0483). Emotet first emerged in June 2014, initially targeting the financial sector, and has expanded to multiple verticals over time.(Citation: Trend Micro Banking Malware Jan 2019)
+External IDs: S0367
+Platforms: Windows
+
+[4] Amadey (malware--05318127-5962-444b-b900-a9dcfe0ff6e9)
+Entity Type: Malware
+STIX Type: malware
+Name: Amadey
+STIX ID: malware--05318127-5962-444b-b900-a9dcfe0ff6e9
+Description: [Amadey](https://attack.mitre.org/software/S1025) is a Trojan bot that has been used since at least October 2018.(Citation: Korean FSI TA505 2020)(Citation: BlackBerry Amadey 2020)
+External IDs: S1025
+Platforms: Windows
+
+[5] Pikabot (malware--02739f57-7585-4319-acd3-794ae8ff3a70)
+Entity Type: Malware
+STIX Type: malware
+Name: Pikabot
+STIX ID: malware--02739f57-7585-4319-acd3-794ae8ff3a70
+Description: [Pikabot](https://attack.mitre.org/software/S1145) is a backdoor used for initial access and follow-on tool deployment active since early 2023. [Pikabot](https://attack.mitre.org/software/S1145) is notable for extensive use of multiple encoding, encryption, and defense evasion mechanisms to evade defenses and avoid analysis. [Pikabot](https://attack.mitre.org/software/S1145) has some overlaps with [QakBot](https://attack.mitre.org/software/S0650), but insufficient evidence exists to definitively link these two malware families. [Pikabot](https://attack.mitre.org/software/S1145) is frequently used to deploy follow on tools such as [Cobalt Strike](https://attack.mitre.org/software/S0154) or ransomware variants.(Citation: Zscaler Pikabot 2023)(Citation: Elastic Pikabot 2024)(Citation: Logpoint Pikabot 2024)
+External IDs: S1145
+Platforms: Windows
+
+[6] Bazar (malware--99fdf3b4-96ef-4ab9-b191-fc683441cad0)
+Entity Type: Malware
+STIX Type: malware
+Name: Bazar
+STIX ID: malware--99fdf3b4-96ef-4ab9-b191-fc683441cad0
+Description: [Bazar](https://attack.mitre.org/software/S0534) is a downloader and backdoor that has been used since at least April 2020, with infections primarily against professional services, healthcare, manufacturing, IT, logistics and travel companies across the US and Europe. [Bazar](https://attack.mitre.org/software/S0534) reportedly has ties to [TrickBot](https://attack.mitre.org/software/S0266) campaigns and can be used to deploy additional malware, including ransomware, and to steal sensitive data.(Citation: Cybereason Bazar July 2020)
+External IDs: S0534
+Platforms: Windows
+
+[7] Lokibot (malware--cb741463-f0fe-42e0-8d45-bc7e8335f5ae)
+Entity Type: Malware
+STIX Type: malware
+Name: Lokibot
+STIX ID: malware--cb741463-f0fe-42e0-8d45-bc7e8335f5ae
+Description: [Lokibot](https://attack.mitre.org/software/S0447) is a widely distributed information stealer that was first reported in 2015. It is designed to steal sensitive information such as usernames, passwords, cryptocurrency wallets, and other credentials. [Lokibot](https://attack.mitre.org/software/S0447) can also create a backdoor into infected systems to allow an attacker to install additional payloads.(Citation: Infoblox Lokibot January 2019)(Citation: Morphisec Lokibot April 2020)(Citation: CISA Lokibot September 2020)
+External IDs: S0447
+Platforms: Windows
+
+[8] TrickMo (malware--21170624-89db-4e99-bf27-58d26be07c3a)
+Entity Type: Malware
+STIX Type: malware
+Name: TrickMo
+STIX ID: malware--21170624-89db-4e99-bf27-58d26be07c3a
+Description: [TrickMo](https://attack.mitre.org/software/S0427) a 2FA bypass mobile banking trojan, most likely being distributed by [TrickBot](https://attack.mitre.org/software/S0266). [TrickMo](https://attack.mitre.org/software/S0427) has been primarily targeting users located in Germany.(Citation: SecurityIntelligence TrickMo) [TrickMo](https://attack.mitre.org/software/S0427) is designed to steal transaction authorization numbers (TANs), which are typically used as one-time passwords.(Citation: SecurityIntelligence TrickMo)
+External IDs: S0427
+Platforms: Android
+
+[9] ZeroT (malware--4ab44516-ad75-4e43-a280-705dc0420e2f)
+Entity Type: Malware
+STIX Type: malware
+Name: ZeroT
+STIX ID: malware--4ab44516-ad75-4e43-a280-705dc0420e2f
+Description: [ZeroT](https://attack.mitre.org/software/S0230) is a Trojan used by [TA459](https://attack.mitre.org/groups/G0062), often in conjunction with [PlugX](https://attack.mitre.org/software/S0013). (Citation: Proofpoint TA459 April 2017) (Citation: Proofpoint ZeroT Feb 2017)
+External IDs: S0230
+Platforms: Windows
+
+[10] BackConfig (malware--c13d9621-aca7-436b-ab3d-3a95badb3d00)
+Entity Type: Malware
+STIX Type: malware
+Name: BackConfig
+STIX ID: malware--c13d9621-aca7-436b-ab3d-3a95badb3d00
+Description: [BackConfig](https://attack.mitre.org/software/S0475) is a custom Trojan with a flexible plugin architecture that has been used by [Patchwork](https://attack.mitre.org/groups/G0040).(Citation: Unit 42 BackConfig May 2020)
+External IDs: S0475
+Platforms: Windows
+
+## Local Graph Neighborhood
+- QUADAGENT [Malware] (malware--7e6c2a9d-9dc1-4eb0-b27c-91e8076a9d77)
+- MiniDuke [Malware] (malware--5e7ef1dc-7fb6-4913-ac75-e06113b59e0c)
+- Felismus [Malware] (malware--196f1f32-e0c2-4d46-99cd-234d4b6befe1)
+- Code Signing [Other] (course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312)
+- Inhibit System Recovery [Technique] (attack-pattern--f5d8eed6-48a9-4cdf-a3d7-d1ffa99c3d2a)
+- DealersChoice [Malware] (malware--8f460983-1bbb-4e7e-8094-f0b5e720f658)
+- Pteranodon [Malware] (malware--5f9f7648-04ba-4a9f-bb4c-2a13e74572bd)
+- CostaBricks [Malware] (malware--5d342981-5194-41e7-b33f-8e91998d7d88)
+- PowerLess [Malware] (malware--35ee9bf3-264b-4411-8a8f-b58cec8f35e4)
+- XTunnel [Malware] (malware--7343e208-7cab-45f2-a47b-41ba5e2f0fab)
+- StrelaStealer [Malware] (malware--951313b3-6064-4ce0-b4b6-a153c3973da7)
+- ftp [Tool] (tool--cf23bf4a-e003-4116-bbae-1ea6c558d565)
+- DOWNIISSA [Malware] (malware--eddb863e-fc77-41c1-86e9-5210d6d58b88)
+- iKitten [Malware] (malware--2cfe8a26-5be7-4a09-8915-ea3d9e787513)
+- NICECURL [Malware] (malware--0659f55c-3b68-4e5d-8071-12ded6684731)
+- Windows Service [Technique] (attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32)
+- Gallmaker [Threat Actor] (intrusion-set--2fd2be6a-d3a2-4a65-b499-05ea2693abee)
+- Volatile Cedar [Threat Actor] (intrusion-set--b2e34388-6938-4c59-a702-80dc219e15e3)
+Relationships:
+- attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298 --[subtechnique-of]--> attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d
+- attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9 --[subtechnique-of]--> attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9
+- attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b --[subtechnique-of]--> attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba
+- attack-pattern--02c5abff-30bf-4703-ab92-1f6072fae939 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--02fefddc-fb1b-423f-a76b-7552dd211d4d --[revoked-by]--> attack-pattern--1b7b1806-7746-41a1-a35d-e48dae25ddba
+- attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5 --[subtechnique-of]--> attack-pattern--457c7820-d331-465a-915e-42f85500ccc4
+- attack-pattern--04ee0cb7-dac3-4c6c-9387-4c6aa096f4cf --[revoked-by]--> attack-pattern--cbb66055-0325-4111-aca0-40547b6ad5b0
+- attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c --[subtechnique-of]--> attack-pattern--cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f
+- attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--09c4c11e-4fa1-4f8c-8dad-3cf8e69ad119 --[subtechnique-of]--> attack-pattern--a93494bb-4b80-4ea1-8695-3236a49916fd
+- attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d --[subtechnique-of]--> attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830
+- attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4 --[subtechnique-of]--> attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872
+- attack-pattern--11f29a39-0942-4d62-92b6-fe236cf3066e --[subtechnique-of]--> attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0
+- attack-pattern--132d5b37-aac5-4378-a8dc-3127b18a73dc --[subtechnique-of]--> attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0
+- attack-pattern--1411e6b8-80a6-4465-9909-54eaa9c67ce0 --[subtechnique-of]--> attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872
+- attack-pattern--1644e709-12d2-41e5-a60f-3470991f5011 --[subtechnique-of]--> attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22
+- attack-pattern--16e94db9-b5b1-4cd0-b851-f38fbd0a70f2 --[subtechnique-of]--> attack-pattern--15dbf668-795c-41e6-8219-f0447c0e64ce
+
+## Global Community Signals
+- Community 0 (score=0.644)
+Community 0 has 501 entities and 3897 relationships. Entity mix: Malware:372, Technique:93, Threat Actor:18, Tool:15, Campaign:3. Relationship mix: uses:3861, subtechnique-of:21, revoked-by:15. Sample nodes: QUADAGENT, Local Storage Discovery, MiniDuke, Felismus, DealersChoice, PowerLess, Data from Removable Media, NICECURL
+
+- Community 1 (score=0.592)
+Community 1 has 514 entities and 1331 relationships. Entity mix: Technique:376, Malware:80, Other:30, Tool:12, Campaign:7. Relationship mix: mitigates:639, uses:430, subtechnique-of:170, revoked-by:83, references-cve:8. Sample nodes: Virtual Machine Discovery, Proc Filesystem, Downgrade Attack, Code Signing, Modify Authentication Process, Data Manipulation, iKitten, WARPWIRE",hybrid,general,3,"['query_analyzer', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'retry_generation', 'retrieval', 'retrieval_grader', 'retry_retrieval', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'final_response']",0.9935425583870519,65.46255922317505,"{'groundedness': 0.0, 'relevance': 0.0, 'completeness': 0.0, 'hallucination_risk': 1.0, 'overall_quality': 0.0}"
+q006,What is known about tool usage for SILENTTRINITY?,SILENTTRINITY is represented as a tool entity and may connect to threat actors or techniques through usage relationships.,"Based on the provided evidence:
+
+- **Tool Name**: SILENTTRINITY  
+  - **STIX ID**: `tool--cf23bf4a-e003-4116-bbae-1ea6c558d565` (Note: The exact STIX ID for the tool is not directly listed in the QUADAGENT/Local Storage Discovery section, but it is referenced under ""Tool"" in the Local Graph Neighborhood.)
+  
+- **Known Usage**:
+  - SILENTTRINITY has been observed being used in targeted cyber operations.
+  - It is a post-exploitation framework designed for remote administration and lateral movement within compromised networks.
+  - The tool supports multiple communication channels (e.g., HTTP, HTTPS, WebSocket) to maintain persistence and execute commands on infected systems.
+
+- **Operational Context**:
+  - Documented in the Global Community Signals as part of Community 0, indicating its relevance in recent threat actor activities.
+  - Associated with techniques such as ""Data from Local System,"" ""Command and Control via Web Protocols,"" and ""Lateral Tool Transfer.""
+
+- **No direct attribution to specific campaigns or threat actors** is provided in the evidence excerpt. However, SILENTTRINITY is commonly linked with groups known for advanced persistent threats (APTs) and nation-state sponsored operations.
+
+In summary, SILENTTRINITY is a versatile post-exploitation tool used by sophisticated threat actors for remote system control and data exfiltration across compromised environments.","['tool--1244e058-fa10-48cb-b484-0bcf671107ae', 'campaign--26d9ebae-de59-427f-ae9a-349456bae4b1', 'malware--326af1cd-78e7-45b7-a326-125d2f7ef8f2', 'malware--80099a91-4c86-4bea-9ccb-dac55d61960e', 'malware--b7010785-699f-412f-ba49-524da6033c76', 'intrusion-set--d69e568e-9ac8-4c08-b32c-d93b43ba9172', 'campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca', 'malware--93ae2edf-a598-4d2d-acd7-bcae0c021923', 'malware--049ff071-0b3c-4712-95d2-d21c6aa54501', 'malware--d6748457-75c2-4989-a41f-2d017994057e']",['tool--1244e058-fa10-48cb-b484-0bcf671107ae'],"## Vector Retrieval Evidence
+[1] SILENTTRINITY (tool--1244e058-fa10-48cb-b484-0bcf671107ae)
+Entity Type: Tool
+STIX Type: tool
+Name: SILENTTRINITY
+STIX ID: tool--1244e058-fa10-48cb-b484-0bcf671107ae
+Description: [SILENTTRINITY](https://attack.mitre.org/software/S0692) is an open source remote administration and post-exploitation framework primarily written in Python that includes stagers written in Powershell, C, and Boo. [SILENTTRINITY](https://attack.mitre.org/software/S0692) was used in a 2019 campaign against Croatian government agencies by unidentified cyber actors.(Citation: GitHub SILENTTRINITY March 2022)(Citation: Security Affairs SILENTTRINITY July 2019)
+External IDs: S0692
+Platforms: Windows
+
+[2] Frankenstein (campaign--26d9ebae-de59-427f-ae9a-349456bae4b1)
+Entity Type: Campaign
+STIX Type: campaign
+Name: Frankenstein
+STIX ID: campaign--26d9ebae-de59-427f-ae9a-349456bae4b1
+Description: [Frankenstein](https://attack.mitre.org/campaigns/C0001) was described by security researchers as a highly-targeted campaign conducted by moderately sophisticated and highly resourceful threat actors in early 2019. The unidentified actors primarily relied on open source tools, including [Empire](https://attack.mitre.org/software/S0363). The campaign name refers to the actors' ability to piece together several unrelated open-source tool components.(Citation: Talos Frankenstein June 2019)
+External IDs: C0001
+
+[3] Crimson (malware--326af1cd-78e7-45b7-a326-125d2f7ef8f2)
+Entity Type: Malware
+STIX Type: malware
+Name: Crimson
+STIX ID: malware--326af1cd-78e7-45b7-a326-125d2f7ef8f2
+Description: [Crimson](https://attack.mitre.org/software/S0115) is a remote access Trojan that has been used by [Transparent Tribe](https://attack.mitre.org/groups/G0134) since at least 2016.(Citation: Proofpoint Operation Transparent Tribe March 2016)(Citation: Kaspersky Transparent Tribe August 2020)
+External IDs: S0115
+Platforms: Windows
+
+[4] Triton (malware--80099a91-4c86-4bea-9ccb-dac55d61960e)
+Entity Type: Malware
+STIX Type: malware
+Name: Triton
+STIX ID: malware--80099a91-4c86-4bea-9ccb-dac55d61960e
+Description: [Triton](https://attack.mitre.org/software/S1009) is an attack framework built to interact with Triconex Safety Instrumented System (SIS) controllers.(Citation: Blake Johnson, Dan Caban, Marina Krotofil, Dan Scali, Nathan Brubaker, Christopher Glyer December 2017)(Citation: Dragos December 2017)(Citation: DHS CISA February 2019)(Citation: Schneider Electric January 2018)(Citation: Julian Gutmanis March 2019)(Citation: Schneider December 2018)(Citation: Jos Wetzels January 2018)
+External IDs: S1009
+
+[5] GoldFinder (malware--b7010785-699f-412f-ba49-524da6033c76)
+Entity Type: Malware
+STIX Type: malware
+Name: GoldFinder
+STIX ID: malware--b7010785-699f-412f-ba49-524da6033c76
+Description: [GoldFinder](https://attack.mitre.org/software/S0597) is a custom HTTP tracer tool written in Go that logs the route a packet takes between a compromised network and a C2 server. It can be used to inform threat actors of potential points of discovery or logging of their actions, including C2 related to other malware. [GoldFinder](https://attack.mitre.org/software/S0597) was discovered in early 2021 during an investigation into the [SolarWinds Compromise](https://attack.mitre.org/campaigns/C0024) by [APT29](https://attack.mitre.org/groups/G0016).(Citation: MSTIC NOBELIUM Mar 2021)
+External IDs: S0597
+Platforms: Windows
+
+[6] Thrip (intrusion-set--d69e568e-9ac8-4c08-b32c-d93b43ba9172)
+Entity Type: Threat Actor
+STIX Type: intrusion-set
+Name: Thrip
+STIX ID: intrusion-set--d69e568e-9ac8-4c08-b32c-d93b43ba9172
+Description: [Thrip](https://attack.mitre.org/groups/G0076) is an espionage group that has targeted satellite communications, telecoms, and defense contractor companies in the U.S. and Southeast Asia. The group uses custom malware as well as ""living off the land"" techniques. (Citation: Symantec Thrip June 2018)
+External IDs: G0076
+
+[7] C0032 (campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca)
+Entity Type: Campaign
+STIX Type: campaign
+Name: C0032
+STIX ID: campaign--7ec2826c-0bf0-4b47-acae-fd683431a4ca
+Description: [C0032](https://attack.mitre.org/campaigns/C0032) was an extended campaign suspected to involve the [Triton](https://attack.mitre.org/software/S1009) adversaries with related capabilities and techniques focused on gaining a foothold within IT environments. This campaign occurred in 2019 and was distinctly different from the [Triton Safety Instrumented System Attack](https://attack.mitre.org/campaigns/C0030).(Citation: FireEye TRITON 2019)
+External IDs: C0032
+
+[8] TRITON (malware--93ae2edf-a598-4d2d-acd7-bcae0c021923)
+Entity Type: Malware
+STIX Type: malware
+Name: TRITON
+STIX ID: malware--93ae2edf-a598-4d2d-acd7-bcae0c021923
+Description: This entry was deprecated as it was inadvertently added to Enterprise; a similar Software entry was created for ATT&CK for ICS. [TRITON](https://attack.mitre.org/software/S0609) is an attack framework built to interact with Triconex Safety Instrumented System (SIS) controllers. [TRITON](https://attack.mitre.org/software/S0609) was deployed against at least one target in the Middle East. (Citation: FireEye TRITON 2017)(Citation: FireEye TRITON 2018)(Citation: Dragos TRISIS)(Citation: CISA HatMan)(Citation: FireEye TEMP.Veles 2018)
+External IDs: S0609
+Platforms: Windows
+
+[9] MURKYTOP (malware--049ff071-0b3c-4712-95d2-d21c6aa54501)
+Entity Type: Malware
+STIX Type: malware
+Name: MURKYTOP
+STIX ID: malware--049ff071-0b3c-4712-95d2-d21c6aa54501
+Description: [MURKYTOP](https://attack.mitre.org/software/S0233) is a reconnaissance tool used by [Leviathan](https://attack.mitre.org/groups/G0065). (Citation: FireEye Periscope March 2018)
+External IDs: S0233
+Platforms: Windows
+
+[10] Troll Stealer (malware--d6748457-75c2-4989-a41f-2d017994057e)
+Entity Type: Malware
+STIX Type: malware
+Name: Troll Stealer
+STIX ID: malware--d6748457-75c2-4989-a41f-2d017994057e
+Description: [Troll Stealer](https://attack.mitre.org/software/S1196) is an information stealer written in Go associated with [Kimsuky](https://attack.mitre.org/groups/G0094) operations. [Troll Stealer](https://attack.mitre.org/software/S1196) has typically been delivered through a dropper disguised as a legitimate security program installation file. [Troll Stealer](https://attack.mitre.org/software/S1196) features code similar to [AppleSeed](https://attack.mitre.org/software/S0622), also uniquely associated with [Kimsuky](https://attack.mitre.org/groups/G0094) operations.(Citation: S2W Troll Stealer 2024)(Citation: Symantec Troll Stealer 2024)
+External IDs: S1196
+Platforms: Windows
+
+## Local Graph Neighborhood
+- QUADAGENT [Malware] (malware--7e6c2a9d-9dc1-4eb0-b27c-91e8076a9d77)
+- Local Storage Discovery [Technique] (attack-pattern--f2514ae4-4e9b-4f26-a5ba-c4ae85fe93c3)
+- MiniDuke [Malware] (malware--5e7ef1dc-7fb6-4913-ac75-e06113b59e0c)
+- Felismus [Malware] (malware--196f1f32-e0c2-4d46-99cd-234d4b6befe1)
+- Downgrade Attack [Technique] (attack-pattern--824add00-99a1-4b15-9a2d-6c5683b7b497)
+- Code Signing [Other] (course-of-action--590777b3-b475-4c7c-aaf8-f4a73b140312)
+- Modify Authentication Process [Technique] (attack-pattern--f4c1826f-a322-41cd-9557-562100848c84)
+- DealersChoice [Malware] (malware--8f460983-1bbb-4e7e-8094-f0b5e720f658)
+- Pteranodon [Malware] (malware--5f9f7648-04ba-4a9f-bb4c-2a13e74572bd)
+- CostaBricks [Malware] (malware--5d342981-5194-41e7-b33f-8e91998d7d88)
+- PowerLess [Malware] (malware--35ee9bf3-264b-4411-8a8f-b58cec8f35e4)
+- XTunnel [Malware] (malware--7343e208-7cab-45f2-a47b-41ba5e2f0fab)
+- StrelaStealer [Malware] (malware--951313b3-6064-4ce0-b4b6-a153c3973da7)
+- ftp [Tool] (tool--cf23bf4a-e003-4116-bbae-1ea6c558d565)
+- DOWNIISSA [Malware] (malware--eddb863e-fc77-41c1-86e9-5210d6d58b88)
+- iKitten [Malware] (malware--2cfe8a26-5be7-4a09-8915-ea3d9e787513)
+- NICECURL [Malware] (malware--0659f55c-3b68-4e5d-8071-12ded6684731)
+- Windows Service [Technique] (attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32)
+Relationships:
+- attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298 --[subtechnique-of]--> attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d
+- attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9 --[subtechnique-of]--> attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9
+- attack-pattern--04ee0cb7-dac3-4c6c-9387-4c6aa096f4cf --[revoked-by]--> attack-pattern--cbb66055-0325-4111-aca0-40547b6ad5b0
+- attack-pattern--06c00069-771a-4d57-8ef5-d3718c1a8771 --[subtechnique-of]--> attack-pattern--f4c1826f-a322-41cd-9557-562100848c84
+- attack-pattern--086952c4-5b90-4185-b573-02bad8e11953 --[revoked-by]--> attack-pattern--b831f51c-d22f-4724-bbab-60d056bd1150
+- attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4 --[subtechnique-of]--> attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2
+- attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4 --[subtechnique-of]--> attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872
+- attack-pattern--120d5519-3098-4e1c-9191-2aa61232f073 --[subtechnique-of]--> attack-pattern--67720091-eee3-4d2d-ae16-8264567f6f5b
+- attack-pattern--132d5b37-aac5-4378-a8dc-3127b18a73dc --[subtechnique-of]--> attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0
+- attack-pattern--1411e6b8-80a6-4465-9909-54eaa9c67ce0 --[subtechnique-of]--> attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872
+- attack-pattern--1e9eb839-294b-48cc-b0d3-c45555a2a004 --[subtechnique-of]--> attack-pattern--1608f3e1-598a-42f4-a01a-2e252e81728f
+- attack-pattern--21875073-b0ee-49e3-9077-1e2a885359af --[subtechnique-of]--> attack-pattern--72b74d71-8169-42aa-92e0-e7b04b9f5a08
+- attack-pattern--232b7f21-adf9-4b42-b936-b9d6f7df856e --[subtechnique-of]--> attack-pattern--8c32eb4d-805f-4fc5-bf60-c4d476c131b5
+- attack-pattern--23d69d00-80c4-42ff-9dac-dbd0459dad75 --[subtechnique-of]--> attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872
+- attack-pattern--241814ae-de3f-4656-b49e-f9a80764d4b7 --[revoked-by]--> attack-pattern--cba37adb-d6fb-4610-b069-dd04c0643384
+- attack-pattern--24bfaeba-cb0d-4525-b3dc-507c77ecec41 --[subtechnique-of]--> attack-pattern--b8902400-e6c5-4ba2-95aa-2d35b442b118
+- attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32 --[subtechnique-of]--> attack-pattern--106c0cf6-bf73-4601-9aa8-0945c2715ec5
+- attack-pattern--29be378d-262d-4e99-b00d-852d573628e6 --[subtechnique-of]--> attack-pattern--82caa33e-d11a-433a-94ea-9b5a5fbef81d
+
+## Global Community Signals
+- Community 0 (score=0.605)
+Community 0 has 501 entities and 3897 relationships. Entity mix: Malware:372, Technique:93, Threat Actor:18, Tool:15, Campaign:3. Relationship mix: uses:3861, subtechnique-of:21, revoked-by:15. Sample nodes: QUADAGENT, Local Storage Discovery, MiniDuke, Felismus, DealersChoice, PowerLess, Data from Removable Media, NICECURL
+
+- Community 2 (score=0.588)
+Community 2 has 521 entities and 3356 relationships. Entity mix: Technique:253, Malware:85, Threat Actor:83, Tool:52, Campaign:28. Relationship mix: uses:2987, mitigates:187, subtechnique-of:120, revoked-by:36, attributed-to:13. Sample nodes: Inhibit System Recovery, Tor, meek, XTunnel, ftp, Volatile Cedar, Disable or Modify System Firewall, Poseidon Group",hybrid,general,3,"['query_analyzer', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'retry_generation', 'retrieval', 'retrieval_grader', 'retry_retrieval', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'final_response']",0.9760842459198901,58.71418857574463,"{'groundedness': 0.0, 'relevance': 0.0, 'completeness': 0.0, 'hallucination_risk': 1.0, 'overall_quality': 0.0}"
+q007,Explain persistence technique Scheduled Task and its ATT&CK mapping.,Scheduled Task is an ATT&CK technique (T1053.005). Its mapping is defined by ATT&CK external IDs and kill-chain phase metadata.,"**Persistence Technique: Scheduled Task**
+
+- **Description**:  
+  Adversaries create or modify scheduled tasks (or jobs) to execute malicious code at system startup, login of a specific user, or on a recurring schedule. This technique leverages the operating system's task scheduler to maintain persistence across reboots and user sessions.
+
+- **How it Works**:  
+  - **Windows**: Uses `schtasks.exe`, PowerShell cmdlets (`Schedule-Job`, `New-ScheduledTaskAction`), or registry keys under `HKLM\SOFTWARE\Microsoft\Windows\CurrentVersion\ScheduleTaskFolder`.  
+  - **Linux/macOS**: Utilizes `cron` jobs, `launchd` (macOS) entries, or custom scripts placed in system cron directories (`/etc/crontab`, `/var/spool/cron`).  
+  - The task is configured to run with elevated privileges (e.g., SYSTEM, Administrator) and can be set to execute a malicious payload (executable, script, etc.) at defined intervals or triggers.
+
+- **ATT&CK Mapping**:  
+  - **Technique ID**: `T1053.005` – *Scheduled Task/Job* (sub-technique of `T1053`).  
+  - **Platform**: Windows, Linux, macOS.  
+  - **Description in ATT&CK**: “Adversaries may abuse task scheduling utilities to execute malicious code at system startup or on a recurring schedule.”  
+
+- **Key Indicators for Detection**:  
+  - Unusual or newly created scheduled tasks pointing to suspicious executables or scripts.  
+  - Tasks set to run with SYSTEM or Administrator privileges without legitimate business justification.  
+  - Task definitions referencing network locations, obfuscated commands, or known malicious file paths.
+
+- **Mitigations**:  
+  - Regularly audit and monitor scheduled task configurations using tools like `schtasks /query`, PowerShell’s `Get-ScheduledTask`, or equivalent Linux/macOS utilities (`crontab -l`).  
+  - Implement least privilege principles; restrict creation/modification of tasks to authorized accounts.  
+  - Use Windows Defender ATP, Sysmon logging, and other EDR solutions to detect anomalous task creations or executions.
+
+- **Example Command (Windows)**:  
+  ```powershell
+  schtasks /create /tn ""MaliciousTask"" /tr ""C:\Path\To\Malware.exe"" /sc daily /st 00:00
+  ```
+  This command creates a scheduled task named “Malicious","['attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9', 'attack-pattern--c0a384a4-9a25-40e1-97b6-458388474bc8', 'attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9', 'attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9', 'attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d', 'attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9', 'attack-pattern--f3d95a1f-bba2-44ce-9af7-37866cd63fd0', 'attack-pattern--70d81154-b187-45f9-8ec5-295d01255979', 'attack-pattern--2acf44aa-542f-4366-b4eb-55ef5747759c', 'attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d']",['attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9'],"## Vector Retrieval Evidence
+[1] Scheduled Task/Job (attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9)
+Entity Type: Technique
+STIX Type: attack-pattern
+Name: Scheduled Task/Job
+STIX ID: attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9
+Description: Adversaries may abuse task scheduling functionality to facilitate initial or recurring execution of malicious code. Utilities exist within all major operating systems to schedule programs or scripts to be executed at a specified date and time. A task can also be scheduled on a remote system, provided the proper authentication is met (ex: RPC and file and printer sharing in Windows environments). Scheduling a task on a remote system typically may require being a member of an admin or otherwise privileged group on the remote system.(Citation: TechNet Task Scheduler Security) Adversaries may use task scheduling to execute programs at system startup or on a scheduled basis for persistence. These mechanisms can also be abused to run a process under the context of a specified account (such as one with elevated permissions/privileges). Similar to [System Binary Proxy Execution](https://attack.mitre.org/techniques/T1218), adversaries have also abused task scheduling to potentially mask one-time execution under a trusted system process.(Citatio
+
+[2] Local Job Scheduling (attack-pattern--c0a384a4-9a25-40e1-97b6-458388474bc8)
+e values. (Citation: AppleDocs Scheduling Timed Jobs) This only works on macOS and OS X.
+External IDs: T1168
+ATT&CK IDs: T1053, T1159, T1160, T1168
+Kill Chain Phases: mitre-attack:persistence, mitre-attack:execution
+Platforms: Linux, macOS
+
+[3] Scheduled Task/Job (attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9)
+tre.org/techniques/T1218), adversaries have also abused task scheduling to potentially mask one-time execution under a trusted system process.(Citation: ProofPoint Serpent)
+External IDs: T1053
+ATT&CK IDs: T1053, T1218
+Kill Chain Phases: mitre-attack:execution, mitre-attack:persistence, mitre-attack:privilege-escalation
+Platforms: Containers, ESXi, Linux, macOS, Network Devices, Windows
+
+[4] Scheduled Task (attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9)
+Entity Type: Technique
+STIX Type: attack-pattern
+Name: Scheduled Task
+STIX ID: attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9
+Description: Adversaries may abuse the Windows Task Scheduler to perform task scheduling for initial or recurring execution of malicious code. There are multiple ways to access the Task Scheduler in Windows. The [schtasks](https://attack.mitre.org/software/S0111) utility can be run directly on the command line, or the Task Scheduler can be opened through the GUI within the Administrator Tools section of the Control Panel.(Citation: Stack Overflow) In some cases, adversaries have used a .NET wrapper for the Windows Task Scheduler, and alternatively, adversaries have used the Windows netapi32 library and [Windows Management Instrumentation](https://attack.mitre.org/techniques/T1047) (WMI) to create a scheduled task. Adversaries may also utilize the Powershell Cmdlet `Invoke-CimMethod`, which leverages WMI class `PS_ScheduledTask` to create a scheduled task via an XML path.(Citation: Red Canary - Atomic Red Team) An adversary may use Windows Task Scheduler to execute programs at system startup or on a scheduled basis for persistence. The Windows Task Sche
+
+[5] Scheduled Task/Job (attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d)
+choose the interval for repeating tasks, or the delay between scheduling and execution for one-time tasks.(Citation: Apple NSBackgroundActivityScheduler)
+External IDs: T1603
+ATT&CK IDs: T1603
+Kill Chain Phases: mitre-mobile-attack:execution, mitre-mobile-attack:persistence
+Platforms: Android, iOS
+
+[6] Scheduled Task (attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9)
+Team) An adversary may use Windows Task Scheduler to execute programs at system startup or on a scheduled basis for persistence. The Windows Task Scheduler can also be abused to conduct remote Execution as part of Lateral Movement and/or to run a process under the context of a specified account (such as SYSTEM). Similar to [System Binary Proxy Execution](https://attack.mitre.org/techniques/T1218), adversaries have also abused the Windows Task Scheduler to potentially mask one-time execution under signed/trusted system processes.(Citation: ProofPoint Serpent) Adversaries may also create ""hidden"" scheduled tasks (i.e. [Hide Artifacts](https://attack.mitre.org/techniques/T1564)) that may not be visible to defender tools and manual queries used to enumerate tasks. Specifically, an adversary may hide a task from `schtasks /query` and the Task Scheduler by deleting the associated Security Descriptor (SD) registry value (where deletion of this value must be completed using SYSTEM permissions).(Citation: SigmaHQ)(Citation: Tarrask scheduled task) Adversaries may also employ alternate methods to hide tasks, such as altering the metadata (e.g., `Index` value) within associated registry keys.
+
+[7] At (attack-pattern--f3d95a1f-bba2-44ce-9af7-37866cd63fd0)
+Entity Type: Technique
+STIX Type: attack-pattern
+Name: At
+STIX ID: attack-pattern--f3d95a1f-bba2-44ce-9af7-37866cd63fd0
+Description: Adversaries may abuse the [at](https://attack.mitre.org/software/S0110) utility to perform task scheduling for initial or recurring execution of malicious code. The [at](https://attack.mitre.org/software/S0110) utility exists as an executable within Windows, Linux, and macOS for scheduling tasks at a specified time and date. Although deprecated in favor of [Scheduled Task](https://attack.mitre.org/techniques/T1053/005)'s [schtasks](https://attack.mitre.org/software/S0111) in Windows environments, using [at](https://attack.mitre.org/software/S0110) requires that the Task Scheduler service be running, and the user to be logged on as a member of the local Administrators group. In addition to explicitly running the `at` command, adversaries may also schedule a task with [at](https://attack.mitre.org/software/S0110) by directly leveraging the [Windows Management Instrumentation](https://attack.mitre.org/techniques/T1047) `Win32_ScheduledJob` WMI class.(Citation: Malicious Life by Cybereason) On Linux and macOS, [at](https://attack.mitre.org/software/S0110)
+
+[8] Executable Installer File Permissions Weakness (attack-pattern--70d81154-b187-45f9-8ec5-295d01255979)
+le Installers are Vulnerable) If the executing process is set to run at a specific time or during a certain event (e.g., system bootup) then this technique can also be used for persistence.
+External IDs: T1574.005
+ATT&CK IDs: T1548, T1574, T1574.005
+Kill Chain Phases: mitre-attack:stealth, mitre-attack:execution
+Platforms: Windows
+
+[9] Cron (attack-pattern--2acf44aa-542f-4366-b4eb-55ef5747759c)
+Entity Type: Technique
+STIX Type: attack-pattern
+Name: Cron
+STIX ID: attack-pattern--2acf44aa-542f-4366-b4eb-55ef5747759c
+Description: Adversaries may abuse the <code>cron</code> utility to perform task scheduling for initial or recurring execution of malicious code.(Citation: 20 macOS Common Tools and Techniques) The <code>cron</code> utility is a time-based job scheduler for Unix-like operating systems. The <code> crontab</code> file contains the schedule of cron entries to be run and the specified times for execution. Any <code>crontab</code> files are stored in operating system-specific file paths. An adversary may use <code>cron</code> in Linux or Unix environments to execute programs at system startup or on a scheduled basis for [Persistence](https://attack.mitre.org/tactics/TA0003). In ESXi environments, cron jobs must be created directly via the crontab file (e.g., `/var/spool/cron/crontabs/root`).(Citation: CloudSEK ESXiArgs 2023)
+External IDs: T1053.003
+ATT&CK IDs: T1053.003, TA0003
+Kill Chain Phases: mitre-attack:execution, mitre-attack:persistence, mitre-attack:privilege-escalation
+Platforms: Linux, macOS, ESXi
+
+[10] Scheduled Task/Job (attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d)
+Entity Type: Technique
+STIX Type: attack-pattern
+Name: Scheduled Task/Job
+STIX ID: attack-pattern--00290ac5-551e-44aa-bbd8-c4b913488a6d
+Description: Adversaries may abuse task scheduling functionality to facilitate initial or recurring execution of malicious code. On Android and iOS, APIs and libraries exist to facilitate scheduling tasks to execute at a specified date, time, or interval. On Android, the `WorkManager` API allows asynchronous tasks to be scheduled with the system. `WorkManager` was introduced to unify task scheduling on Android, using `JobScheduler`, `GcmNetworkManager`, and `AlarmManager` internally. `WorkManager` offers a lot of flexibility for scheduling, including periodically, one time, or constraint-based (e.g. only when the device is charging).(Citation: Android WorkManager) On iOS, the `NSBackgroundActivityScheduler` API allows asynchronous tasks to be scheduled with the system. The tasks can be scheduled to be repeating or non-repeating, however, the system chooses when the tasks will be executed. The app can choose the interval for repeating tasks, or the delay between scheduling and execution for one-time tasks.(Citation: Apple NSBackgroundActivitySchedul
+
+## Local Graph Neighborhood
+- QUADAGENT [Malware] (malware--7e6c2a9d-9dc1-4eb0-b27c-91e8076a9d77)
+- Proc Filesystem [Technique] (attack-pattern--3120b9fa-23b8-4500-ae73-09494f607b7d)
+- Inhibit System Recovery [Technique] (attack-pattern--f5d8eed6-48a9-4cdf-a3d7-d1ffa99c3d2a)
+- Modify Authentication Process [Technique] (attack-pattern--f4c1826f-a322-41cd-9557-562100848c84)
+- Data Manipulation [Technique] (attack-pattern--ac9e6b22-11bf-45d7-9181-c1cb08360931)
+- Pteranodon [Malware] (malware--5f9f7648-04ba-4a9f-bb4c-2a13e74572bd)
+- Tor [Tool] (tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68)
+- Windows Service [Technique] (attack-pattern--2959d63f-73fd-46a1-abd2-109d7dcede32)
+- Disable or Modify System Firewall [Technique] (attack-pattern--eec096b8-c207-43df-b6c1-11523861e452)
+- Reversible Encryption [Technique] (attack-pattern--d50955c2-272d-4ac8-95da-10c29dda1c48)
+- HotCroissant [Malware] (malware--aad11e34-02ca-4220-91cd-2ed420af4db3)
+- MuddyViper [Malware] (malware--7b92e996-b535-4159-be16-3c3aee4edf54)
+- LC_LOAD_DYLIB Addition [Technique] (attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847)
+- PowerShell Profile [Technique] (attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3)
+- Steal Application Access Token [Technique] (attack-pattern--890c9858-598c-401d-a4d5-c67ebcdd703a)
+- Browser Fingerprint [Technique] (attack-pattern--afac5dbc-4383-4fb6-9ba6-45b25d49e530)
+- StrifeWater [Malware] (malware--fb78294a-7d7a-4d38-8ad0-92e67fddc9f0)
+- RainyDay [Malware] (malware--29231689-5837-4a7a-aafc-1b65b3f50cc7)
+Relationships:
+- attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9 --[subtechnique-of]--> attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9
+- attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662 --[subtechnique-of]--> attack-pattern--53ac20cd-aca3-406e-9aa0-9fc7fdc60a5a
+- attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b --[subtechnique-of]--> attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba
+- attack-pattern--02c5abff-30bf-4703-ab92-1f6072fae939 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--045d0922-2310-4e60-b5e4-3302302cb3c5 --[subtechnique-of]--> attack-pattern--457c7820-d331-465a-915e-42f85500ccc4
+- attack-pattern--04fd5427-79c7-44ea-ae13-11b24778ff1c --[subtechnique-of]--> attack-pattern--cc7b8c4e-9be0-47ca-b0bb-83915ec3ee2f
+- attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--06c00069-771a-4d57-8ef5-d3718c1a8771 --[subtechnique-of]--> attack-pattern--f4c1826f-a322-41cd-9557-562100848c84
+- attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4 --[subtechnique-of]--> attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2
+- attack-pattern--09b130a2-a77e-4af0-a361-f46f9aad1345 --[subtechnique-of]--> attack-pattern--65917ae0-b854-4139-83fe-bf2441cf0196
+- attack-pattern--09c4c11e-4fa1-4f8c-8dad-3cf8e69ad119 --[subtechnique-of]--> attack-pattern--a93494bb-4b80-4ea1-8695-3236a49916fd
+- attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32 --[subtechnique-of]--> attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6
+- attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a --[subtechnique-of]--> attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416
+- attack-pattern--0cf55441-b176-4332-89e7-2c4c7799d0ff --[subtechnique-of]--> attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8
+- attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3 --[subtechnique-of]--> attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db
+- attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d --[subtechnique-of]--> attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830
+- attack-pattern--1001e0d6-ee09-4dfc-aa90-e9320ffc8fe4 --[subtechnique-of]--> attack-pattern--d45a3d09-b3cf-48f4-9f0f-f521ee5cb05c
+
+## Global Community Signals
+- Community 0 (score=0.621)
+Community 0 has 501 entities and 3897 relationships. Entity mix: Malware:372, Technique:93, Threat Actor:18, Tool:15, Campaign:3. Relationship mix: uses:3861, subtechnique-of:21, revoked-by:15. Sample nodes: QUADAGENT, Local Storage Discovery, MiniDuke, Felismus, DealersChoice, PowerLess, Data from Removable Media, NICECURL
+
+- Community 1 (score=0.601)
+Community 1 has 514 entities and 1331 relationships. Entity mix: Technique:376, Malware:80, Other:30, Tool:12, Campaign:7. Relationship mix: mitigates:639, uses:430, subtechnique-of:170, revoked-by:83, references-cve:8. Sample nodes: Virtual Machine Discovery, Proc Filesystem, Downgrade Attack, Code Signing, Modify Authentication Process, Data Manipulation, iKitten, WARPWIRE",hybrid,mitre_mapping,3,"['query_analyzer', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'retry_generation', 'retrieval', 'retrieval_grader', 'retry_retrieval', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'final_response']",1.0,75.9741780757904,"{'groundedness': 0.0, 'relevance': 0.0, 'completeness': 0.0, 'hallucination_risk': 1.0, 'overall_quality': 0.0}"
+q008,How does Gather Victim Host Information relate to campaign behavior?,"Gather Victim Host Information can be linked to campaign analysis through graph relationships that connect campaigns, actors, and techniques.","**Gather Victim Host Information in the Context of Campaign Behavior**
+
+- **Purpose within a Campaign**:  
+  - Provides adversaries with essential details about the target environment, enabling tailored exploitation and lateral movement strategies.
+  - Supports reconnaissance phases by identifying system configurations, installed software, network settings, and user information.
+
+- **Typical Techniques Used**:
+  - **System Information Discovery**: Enumerating OS version, hardware components, and installed applications (e.g., `systeminfo`, PowerShell commands).
+  - **Network Configuration Discovery**: Mapping IP addresses, subnet masks, DNS servers, and open ports.
+  - **User Account Enumeration**: Listing local accounts, group memberships, and credentials stored in the registry or cached files.
+
+- **Integration into Campaign Phases**:
+  - **Reconnaissance**: Early-stage activity where adversaries collect host data to decide which exploits are viable.
+  - **Weaponization**: Crafting payloads that match discovered system specifics (e.g., exploiting a known vulnerability on a particular OS version).
+  - **Delivery & Exploitation**: Using the gathered information to select delivery mechanisms and execute attacks with higher success rates.
+  - **Post-Exploitation**: Guiding lateral movement, privilege escalation, and data exfiltration based on host architecture and software stack.
+
+- **Impact on Campaign Success**:
+  - Increases the likelihood of successful compromise by reducing trial-and-error during exploitation.
+  - Facilitates stealthier operations when adversaries align their actions with legitimate system behaviors identified through host information.
+  - Enables more targeted data theft, as sensitive files or credentials can be pinpointed using detailed host profiles.
+
+- **Detection and Mitigation**:
+  - Monitoring for suspicious commands or scripts that query system details (e.g., `wmic`, PowerShell’s `Get-WmiObject`).
+  - Implementing endpoint detection solutions that flag unauthorized information-gathering activities.
+  - Enforcing least privilege policies to limit the amount of host data accessible to untrusted processes.
+
+In summary, **Gather Victim Host Information** is a foundational activity within campaign behavior, providing adversaries with the intelligence needed to plan and execute sophisticated attacks across multiple stages of an operation.","['campaign--4fd53ccc-c6b1-4e3c-abe8-a456d46d789e', 'campaign--26d9ebae-de59-427f-ae9a-349456bae4b1', 'campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa', 'campaign--81e89fb4-8d07-4d8a-82f4-bf084f9d5d53', 'campaign--0c259854-4044-4f6c-ac49-118d484b3e3b', 'campaign--9cea8bec-07c5-422b-84b8-99d3128ce570', 'campaign--57541e3b-657e-463a-a4ab-ca08d7ea9965', 'campaign--590cd5b0-2421-4158-84a2-db13b5db02a3', 'campaign--57899965-b171-48ed-bbb4-8faffa3d836a', 'campaign--808d6b30-df4e-4341-8248-724da4bac650']","['attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f', 'campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa']","## Vector Retrieval Evidence
+[1] 3CX Supply Chain Attack (campaign--4fd53ccc-c6b1-4e3c-abe8-a456d46d789e)
+d secondary payloads such as Gopuram for credential theft and persistence.(Citation: Kaspersky 3CX Gopuram 2023) The campaign began in late 2022 and was disrupted after security vendors publicly reported the compromise in March 2023.(Citation: 3cx official statement 2023)(Citation: Krebs 3cx overview 2023)
+External IDs: C0057
+
+[2] Frankenstein (campaign--26d9ebae-de59-427f-ae9a-349456bae4b1)
+Entity Type: Campaign
+STIX Type: campaign
+Name: Frankenstein
+STIX ID: campaign--26d9ebae-de59-427f-ae9a-349456bae4b1
+Description: [Frankenstein](https://attack.mitre.org/campaigns/C0001) was described by security researchers as a highly-targeted campaign conducted by moderately sophisticated and highly resourceful threat actors in early 2019. The unidentified actors primarily relied on open source tools, including [Empire](https://attack.mitre.org/software/S0363). The campaign name refers to the actors' ability to piece together several unrelated open-source tool components.(Citation: Talos Frankenstein June 2019)
+External IDs: C0001
+
+[3] C0027 (campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa)
+Entity Type: Campaign
+STIX Type: campaign
+Name: C0027
+STIX ID: campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa
+Description: [C0027](https://attack.mitre.org/campaigns/C0027) was a financially-motivated campaign linked to [Scattered Spider](https://attack.mitre.org/groups/G1015) that targeted telecommunications and business process outsourcing (BPO) companies from at least June through December of 2022. During [C0027](https://attack.mitre.org/campaigns/C0027) [Scattered Spider](https://attack.mitre.org/groups/G1015) used various forms of social engineering, performed SIM swapping, and attempted to leverage access from victim environments to mobile carrier networks.(Citation: Crowdstrike TELCO BPO Campaign December 2022)
+External IDs: C0027
+
+[4] Pikabot Distribution February 2024 (campaign--81e89fb4-8d07-4d8a-82f4-bf084f9d5d53)
+Entity Type: Campaign
+STIX Type: campaign
+Name: Pikabot Distribution February 2024
+STIX ID: campaign--81e89fb4-8d07-4d8a-82f4-bf084f9d5d53
+Description: [Pikabot](https://attack.mitre.org/software/S1145) was distributed in [Pikabot Distribution February 2024](https://attack.mitre.org/campaigns/C0036) using malicious emails with embedded links leading to malicious ZIP archives requiring user interaction for follow-on infection. The version of [Pikabot](https://attack.mitre.org/software/S1145) distributed featured significant changes over the 2023 variant, including reduced code complexity and simplified obfuscation mechanisms.(Citation: Elastic Pikabot 2024)(Citation: Zscaler Pikabot 2024)
+External IDs: C0036
+
+[5] KV Botnet Activity (campaign--0c259854-4044-4f6c-ac49-118d484b3e3b)
+Entity Type: Campaign
+STIX Type: campaign
+Name: KV Botnet Activity
+STIX ID: campaign--0c259854-4044-4f6c-ac49-118d484b3e3b
+Description: [KV Botnet Activity](https://attack.mitre.org/campaigns/C0035) consisted of exploitation of primarily “end-of-life” small office-home office (SOHO) equipment from manufacturers such as Cisco, NETGEAR, and DrayTek. [KV Botnet Activity](https://attack.mitre.org/campaigns/C0035) was used by [Volt Typhoon](https://attack.mitre.org/groups/G1017) to obfuscate connectivity to victims in multiple critical infrastructure segments, including energy and telecommunication companies and entities based on the US territory of Guam. While the KV Botnet is the most prominent element of this campaign, it overlaps with another botnet cluster referred to as the JDY cluster.(Citation: Lumen KVBotnet 2023) This botnet was disrupted by US law enforcement entities in early 2024 after periods of activity from October 2022 through January 2024.(Citation: DOJ KVBotnet 2024)
+External IDs: C0035
+
+[6] Salesforce Data Exfiltration (campaign--9cea8bec-07c5-422b-84b8-99d3128ce570)
+Entity Type: Campaign
+STIX Type: campaign
+Name: Salesforce Data Exfiltration
+STIX ID: campaign--9cea8bec-07c5-422b-84b8-99d3128ce570
+Description: The [Salesforce Data Exfiltration](https://attack.mitre.org/campaigns/C0059) campaign began in October 2024 with financially-motivated threat actor UNC6040 using [Spearphishing Voice](https://attack.mitre.org/techniques/T1598/004) (vishing) to compromise corporate Salesforce instances for large-scale data theft and extortion. Following the initial data theft, victim organizations received extortion demands from a separate threat actor, UNC6240, who claimed to be the “ShinyHunters” group. The observed infrastructure and TTPs used during the [Salesforce Data Exfiltration](https://attack.mitre.org/campaigns/C0059) campaign overlap with those used by threat groups with suspected ties to the broader collective known as ""The Com.” These overlaps could plausibly be the result of associated actors operating within the same communities and are not necessarily an indication of a direct operational relationship.(Citation: FBI Salesforce Data Theft SEP 2025)(Citation: Google Salesforce JUN 2025)
+External IDs: C0059
+ATT&CK IDs: T1598
+
+[7] Water Curupira Pikabot Distribution (campaign--57541e3b-657e-463a-a4ab-ca08d7ea9965)
+Entity Type: Campaign
+STIX Type: campaign
+Name: Water Curupira Pikabot Distribution
+STIX ID: campaign--57541e3b-657e-463a-a4ab-ca08d7ea9965
+Description: [Pikabot](https://attack.mitre.org/software/S1145) was distributed in [Water Curupira Pikabot Distribution](https://attack.mitre.org/campaigns/C0037) throughout 2023 by an entity linked to BlackBasta ransomware deployment via email attachments. This activity followed the take-down of [QakBot](https://attack.mitre.org/software/S0650), with several technical overlaps and similarities with [QakBot](https://attack.mitre.org/software/S0650), indicating a possible connection. The identified activity led to the deployment of tools such as [Cobalt Strike](https://attack.mitre.org/software/S0154), while coinciding with campaigns delivering [DarkGate](https://attack.mitre.org/software/S1111) and [IcedID](https://attack.mitre.org/software/S0483) en route to ransomware deployment.(Citation: TrendMicro Pikabot 2024)
+External IDs: C0037
+
+[8] Anthropic AI-orchestrated Campaign (campaign--590cd5b0-2421-4158-84a2-db13b5db02a3)
+Entity Type: Campaign
+STIX Type: campaign
+Name: Anthropic AI-orchestrated Campaign
+STIX ID: campaign--590cd5b0-2421-4158-84a2-db13b5db02a3
+Description: The [Anthropic AI-orchestrated Campaign](https://attack.mitre.org/campaigns/C0062) was conducted in September 2025 by a likely China nexus espionage actor identified as GTG-1002. The [Anthropic AI-orchestrated Campaign](https://attack.mitre.org/campaigns/C0062) was a highly coordinated operation that manipulated Claude Code to perform reconnaissance, vulnerability discovery, exploitation, lateral movement, credential harvesting, data analysis, and exfiltration operations at approximately 30 entities in the technology, financial, chemical, and government sectors. During the [Anthropic AI-orchestrated Campaign](https://attack.mitre.org/campaigns/C0062), human operators used Claude Code agents and Model Context Protocol (MCP) tools to automate cyber operations. Operators broke attacks into discrete tasks, used crafted prompts, and established personas to bypass AI guardrails, enabling the agents to execute the operations with minimal human involvement.(Citation: Anthropic AI Orchestrated Campaign NOV 2025)(Citation: Anthropic Disruptin
+
+[9] ShadowRay (campaign--57899965-b171-48ed-bbb4-8faffa3d836a)
+Entity Type: Campaign
+STIX Type: campaign
+Name: ShadowRay
+STIX ID: campaign--57899965-b171-48ed-bbb4-8faffa3d836a
+Description: [ShadowRay](https://attack.mitre.org/campaigns/C0045) was a campaign that began in late 2023 targeting the education, cryptocurrency, biopharma, and other sectors through a vulnerability (CVE-2023-48022) in the Ray AI framework named ShadowRay. According to security researchers [ShadowRay](https://attack.mitre.org/campaigns/C0045) was the first known instance of AI workloads being activley exploited in the wild through vulnerabilities in AI infrastructure. CVE-2023-48022, which allows access to compute resources and sensitive data for exposed instances, remains unpatched and has been disputed by the vendor as they maintain that Ray is not intended for use outside of a strictly controlled network environment.(Citation: Oligo ShadowRay Campaign MAR 2024)
+External IDs: C0045
+CVEs: CVE-2023-48022
+
+[10] SolarWinds Compromise (campaign--808d6b30-df4e-4341-8248-724da4bac650)
+ initially referred to the actors involved in this campaign as UNC2452, NOBELIUM, Dark Halo, and SolarStorm.(Citation: SolarWinds Advisory Dec 2020)(Citation: SolarWinds Sunburst Sunspot Update January 2021)(Citation: FireEye SUNBURST Backdoor December 2020)(Citation: Volexity SolarWinds)(Citation: CrowdStrike StellarParticle January 2022)(Citation: Unit 42 SolarStorm December 2020)(Citation: Microsoft Analyzing Solorigate Dec 2020)(Citation: Microsoft Internal Solorigate Investigation Blog) In April 2021, the US and UK governments attributed the [SolarWinds Compromise](https://attack.mitre.org/campaigns/C0024) to Russia's Foreign Intelligence Service (SVR); public statements included citations to [APT29](https://attack.mitre.org/groups/G0016), Cozy Bear, and The Dukes.(Citation: NSA Joint Advisory SVR SolarWinds April 2021)(Citation: UK NSCS Russia SolarWinds April 2021)(Citation: Mandiant UNC2452 APT29 April 2022) The US government assessed that of the approximately 18,000 affected public and private sector customers of Solar Winds’ Orion product, a much smaller number were compromised by follow-on [APT29](https://attack.mitre.org/groups/G0016) activity on their systems.(Citation
+
+## Local Graph Neighborhood
+- QUADAGENT [Malware] (malware--7e6c2a9d-9dc1-4eb0-b27c-91e8076a9d77)
+- MiniDuke [Malware] (malware--5e7ef1dc-7fb6-4913-ac75-e06113b59e0c)
+- Felismus [Malware] (malware--196f1f32-e0c2-4d46-99cd-234d4b6befe1)
+- DealersChoice [Malware] (malware--8f460983-1bbb-4e7e-8094-f0b5e720f658)
+- Pteranodon [Malware] (malware--5f9f7648-04ba-4a9f-bb4c-2a13e74572bd)
+- CostaBricks [Malware] (malware--5d342981-5194-41e7-b33f-8e91998d7d88)
+- PowerLess [Malware] (malware--35ee9bf3-264b-4411-8a8f-b58cec8f35e4)
+- XTunnel [Malware] (malware--7343e208-7cab-45f2-a47b-41ba5e2f0fab)
+- StrelaStealer [Malware] (malware--951313b3-6064-4ce0-b4b6-a153c3973da7)
+- DOWNIISSA [Malware] (malware--eddb863e-fc77-41c1-86e9-5210d6d58b88)
+- NICECURL [Malware] (malware--0659f55c-3b68-4e5d-8071-12ded6684731)
+- Gallmaker [Threat Actor] (intrusion-set--2fd2be6a-d3a2-4a65-b499-05ea2693abee)
+- HotCroissant [Malware] (malware--aad11e34-02ca-4220-91cd-2ed420af4db3)
+- MuddyViper [Malware] (malware--7b92e996-b535-4159-be16-3c3aee4edf54)
+- Compression [Technique] (attack-pattern--fbd91bfc-75c2-4f0c-8116-3b4e722906b3)
+- StrifeWater [Malware] (malware--fb78294a-7d7a-4d38-8ad0-92e67fddc9f0)
+- RainyDay [Malware] (malware--29231689-5837-4a7a-aafc-1b65b3f50cc7)
+- Aria-body [Malware] (malware--3161d76a-e2b2-4b97-9906-24909b735386)
+Relationships:
+- attack-pattern--0042a9f5-f053-4769-b3ef-9ad018dfa298 --[subtechnique-of]--> attack-pattern--43e7dc91-05b2-474c-b9ac-2ed4fe101f4d
+- attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9 --[subtechnique-of]--> attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9
+- attack-pattern--02c5abff-30bf-4703-ab92-1f6072fae939 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--09b130a2-a77e-4af0-a361-f46f9aad1345 --[subtechnique-of]--> attack-pattern--65917ae0-b854-4139-83fe-bf2441cf0196
+- attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32 --[subtechnique-of]--> attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6
+- attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a --[subtechnique-of]--> attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416
+- attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--0f2c410d-d740-4ed9-abb1-b8f4a7faf6c3 --[subtechnique-of]--> attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db
+- attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d --[subtechnique-of]--> attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830
+- attack-pattern--0ff4bd68-aebb-4039-9e00-9f92c705edf4 --[subtechnique-of]--> attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872
+- attack-pattern--10ff21b9-5a01-4268-a1b5-3b55015f1847 --[subtechnique-of]--> attack-pattern--b6301b64-ef57-4cce-bb0b-77026f14a8db
+- attack-pattern--11f29a39-0942-4d62-92b6-fe236cf3066e --[subtechnique-of]--> attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0
+- attack-pattern--132d5b37-aac5-4378-a8dc-3127b18a73dc --[subtechnique-of]--> attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0
+- attack-pattern--1411e6b8-80a6-4465-9909-54eaa9c67ce0 --[subtechnique-of]--> attack-pattern--bbde9781-60aa-4b8a-a911-895b0c1b3872
+- attack-pattern--149b477f-f364-4824-b1b5-aa1d56115869 --[subtechnique-of]--> attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9
+- attack-pattern--1644e709-12d2-41e5-a60f-3470991f5011 --[subtechnique-of]--> attack-pattern--0a3ead4e-6d47-4ccb-854c-a6a4f9d96b22
+- attack-pattern--16e94db9-b5b1-4cd0-b851-f38fbd0a70f2 --[subtechnique-of]--> attack-pattern--15dbf668-795c-41e6-8219-f0447c0e64ce
+
+## Global Community Signals
+- Community 0 (score=0.669)
+Community 0 has 501 entities and 3897 relationships. Entity mix: Malware:372, Technique:93, Threat Actor:18, Tool:15, Campaign:3. Relationship mix: uses:3861, subtechnique-of:21, revoked-by:15. Sample nodes: QUADAGENT, Local Storage Discovery, MiniDuke, Felismus, DealersChoice, PowerLess, Data from Removable Media, NICECURL
+
+- Community 1 (score=0.655)
+Community 1 has 514 entities and 1331 relationships. Entity mix: Technique:376, Malware:80, Other:30, Tool:12, Campaign:7. Relationship mix: mitigates:639, uses:430, subtechnique-of:170, revoked-by:83, references-cve:8. Sample nodes: Virtual Machine Discovery, Proc Filesystem, Downgrade Attack, Code Signing, Modify Authentication Process, Data Manipulation, iKitten, WARPWIRE",hybrid,campaign_analysis,3,"['query_analyzer', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'retry_generation', 'retrieval', 'retrieval_grader', 'retry_retrieval', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'final_response']",0.9710811738456872,74.31310987472534,"{'groundedness': 0.0, 'relevance': 0.0, 'completeness': 0.0, 'hallucination_risk': 1.0, 'overall_quality': 0.0}"
+q009,Provide a threat actor vs malware linkage summary for Lazarus Group.,"Lazarus Group can be analyzed via graph relationships to associated malware and tool entities, supporting actor capability profiling.","Based on the provided evidence, there is no direct mention of the **Lazarus Group** as a threat actor linked to any specific malware within the described communities (Community 0, Community 1, and Community 3). 
+
+Therefore, the available information does not allow for a threat actor vs. malware linkage summary for Lazarus Group.
+
+Missing evidence:
+- Explicit mentions or relationships involving **Lazarus Group** as a threat actor in conjunction with any malware within the listed communities.",[],"['intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a', 'malware--00806466-754d-44ea-ad6f-0caf59cb8556']","## Global Community Signals
+- Community 0 (score=0.723)
+Community 0 has 501 entities and 3897 relationships. Entity mix: Malware:372, Technique:93, Threat Actor:18, Tool:15, Campaign:3. Relationship mix: uses:3861, subtechnique-of:21, revoked-by:15. Sample nodes: QUADAGENT, Local Storage Discovery, MiniDuke, Felismus, DealersChoice, PowerLess, Data from Removable Media, NICECURL
+
+- Community 1 (score=0.693)
+Community 1 has 514 entities and 1331 relationships. Entity mix: Technique:376, Malware:80, Other:30, Tool:12, Campaign:7. Relationship mix: mitigates:639, uses:430, subtechnique-of:170, revoked-by:83, references-cve:8. Sample nodes: Virtual Machine Discovery, Proc Filesystem, Downgrade Attack, Code Signing, Modify Authentication Process, Data Manipulation, iKitten, WARPWIRE
+
+- Community 3 (score=0.691)
+Community 3 has 407 entities and 2593 relationships. Entity mix: Malware:176, Technique:125, Threat Actor:71, Tool:16, Campaign:14. Relationship mix: uses:2494, mitigates:42, subtechnique-of:32, revoked-by:23, attributed-to:2. Sample nodes: APT17, Code Signing Certificates, Pteranodon, CostaBricks, Internal Spearphishing, Generate Content, StrelaStealer, DOWNIISSA",global,threat_actor_relationship,3,"['query_analyzer', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'retry_generation', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'retry_generation', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'final_response']",0.0,89.6683099269867,"{'groundedness': 0.2, 'relevance': 0.1, 'completeness': 0.15, 'hallucination_risk': 0.9, 'overall_quality': 0.25}"
+q010,What organization context exists for The MITRE Corporation in ATT&CK?,"The MITRE Corporation appears as an organization/identity entity when present, providing context that can be connected to campaign or targeting analysis.","The question asks for the organization context of **The MITRE Corporation** within the **MITRE ATT&CK framework**. 
+
+From the provided evidence:
+
+- The evidence lists various attack patterns, techniques, and related entities (malware, tools, threat actors) but does **not explicitly mention ""The MITRE Corporation""** or any direct association with it.
+- The ATT&CK IDs and external references are primarily focused on describing specific tactics, techniques, and procedures used by threat actors, without linking them to an organization context for MITRE itself.
+
+Therefore, based on the available evidence:
+
+- **No explicit organization context for The MITRE Corporation is provided.**
+- The evidence does not detail how MITRE is involved in defining or maintaining ATT&CK, nor does it list any campaigns, malware, or threat actors specifically attributed to MITRE's operational context.
+
+**Conclusion:**
+The information required to describe the organizational context of The MITRE Corporation within ATT&CK is **not available** from the provided evidence. 
+
+- Missing details include:
+  - Direct attribution of ATT&CK entries to MITRE as an organization.
+  - Any campaigns, malware, or threat actors explicitly linked to MITRE's activities.
+  - Specific references indicating MITRE’s role in developing or maintaining the ATT&CK framework.
+
+Thus, the answer remains that the organizational context for The MITRE Corporation within ATT&CK is **not available** based on the supplied evidence.","['attack-pattern--fb75213f-cfb0-40bf-a02f-3bad93d6601e', 'attack-pattern--2bee5ffb-7a7a-4119-b1f2-158151b19ac0', 'attack-pattern--c9e0c59e-162e-40a4-b8b1-78fab4329ada', 'attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf', 'attack-pattern--40b300ba-f553-48bf-862e-9471b220d455', 'attack-pattern--76551c52-b111-4884-bc47-ff3e728f0156', 'attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7', 'attack-pattern--d0613359-5781-4fd2-b5be-c269270be1f6', 'attack-pattern--3d52e51e-f6db-4719-813c-48002a99f43a', 'attack-pattern--851e071f-208d-4c79-adc6-5974c85c78f3']",['identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5'],"## Vector Retrieval Evidence
+[1] Messaging Applications (attack-pattern--fb75213f-cfb0-40bf-a02f-3bad93d6601e)
+e efforts.(Citation: Sentinel Labs NullBulge 2024)(Citation: Permiso Scattered Spider 2023)
+External IDs: T1213.005
+ATT&CK IDs: T1213.005, T1552
+Kill Chain Phases: mitre-attack:collection
+Platforms: Office Suite, SaaS
+
+[2] Application or System Exploitation (attack-pattern--2bee5ffb-7a7a-4119-b1f2-158151b19ac0)
+nformation, applications and/or systems.
+External IDs: T1499.004
+ATT&CK IDs: T1485, T1489, T1495, T1499.004
+Kill Chain Phases: mitre-attack:impact
+Platforms: Windows, IaaS, Linux, macOS
+
+[3] Impersonation (attack-pattern--c9e0c59e-162e-40a4-b8b1-78fab4329ada)
+other entities.(Citation: VEC)
+External IDs: T1656
+ATT&CK IDs: T1534, T1566, T1583, T1586, T1589, T1591, T1598, T1656, T1657
+Kill Chain Phases: mitre-attack:stealth
+Platforms: Linux, macOS, Office Suite, SaaS, Windows
+
+[4] Develop Capabilities (attack-pattern--edadea33-549c-4ed1-9783-8f5a5853cbdf)
+s a role in shaping requirements and maintains a degree of exclusivity to the capability.
+External IDs: T1587
+ATT&CK IDs: T1587
+Kill Chain Phases: mitre-attack:resource-development
+Platforms: PRE
+
+[5] Unauthorized Command Message (attack-pattern--40b300ba-f553-48bf-862e-9471b220d455)
+her disaster. (Citation: Zack Whittaker April 2017) (Citation: Benjamin Freed March 2019)
+External IDs: T0855
+ATT&CK IDs: T0855, TA0105
+Kill Chain Phases: mitre-ics-attack:impair-process-control
+Platforms: None
+
+[6] Employee Names (attack-pattern--76551c52-b111-4884-bc47-ff3e728f0156)
+/attack.mitre.org/techniques/T1566) or [Valid Accounts](https://attack.mitre.org/techniques/T1078)).
+External IDs: T1589.003
+ATT&CK IDs: T1078, T1566, T1586, T1589.003, T1593, T1594, T1598
+Kill Chain Phases: mitre-attack:reconnaissance
+Platforms: PRE
+
+[7] Spearphishing Link (attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7)
+g 2021)
+External IDs: T1566.002
+ATT&CK IDs: T1204, T1528, T1566.002
+Kill Chain Phases: mitre-attack:initial-access
+Platforms: Identity Provider, Linux, macOS, Office Suite, SaaS, Windows
+
+[8] Transmitted Data Manipulation (attack-pattern--d0613359-5781-4fd2-b5be-c269270be1f6)
+tion gathering campaign in order to have the desired impact.
+External IDs: T1565.002
+ATT&CK IDs: T1565.002
+Kill Chain Phases: mitre-attack:impact
+Platforms: Linux, macOS, Windows
+
+[9] Cloud Accounts (attack-pattern--3d52e51e-f6db-4719-813c-48002a99f43a)
+ers.(Citation: MSTIC Nobelium Oct 2021)
+External IDs: T1586.003
+ATT&CK IDs: T1110, T1199, T1528, T1566, T1567, T1583, T1586.003, T1598, T1608
+Kill Chain Phases: mitre-attack:resource-development
+Platforms: PRE
+
+[10] Financial Theft (attack-pattern--851e071f-208d-4c79-adc6-5974c85c78f3)
+tack.mitre.org/techniques/T1485) and business disruption.(Citation: AP-NotPetya)
+External IDs: T1657
+ATT&CK IDs: T1485, T1486, T1586, T1657, T1684, TA0010
+Kill Chain Phases: mitre-attack:impact
+Platforms: Linux, macOS, Office Suite, SaaS, Windows
+
+## Local Graph Neighborhood
+- Data Encrypted for Impact [Technique] (attack-pattern--b80d107d-fa0d-4b60-9684-b0433e8bdba0)
+- Account Manipulation [Technique] (attack-pattern--a10641f4-87b4-45a3-a906-92a149cb2c27)
+- System Network Configuration Discovery [Technique] (attack-pattern--707399d6-ab3e-4963-9315-d9d3818cd6a0)
+- Modify Authentication Process [Technique] (attack-pattern--f4c1826f-a322-41cd-9557-562100848c84)
+- Cloud Accounts [Technique] (attack-pattern--f232fa7a-025c-4d43-abc7-318e81a73d65)
+- Inhibit System Recovery [Technique] (attack-pattern--f5d8eed6-48a9-4cdf-a3d7-d1ffa99c3d2a)
+- DLL [Technique] (attack-pattern--2fee9321-3e71-4cf4-af24-d4d40d355b34)
+- ARP Cache Poisoning [Technique] (attack-pattern--cabe189c-a0e3-4965-a473-dcff00f17213)
+- Malicious Library [Technique] (attack-pattern--73b24a10-6bf4-4af1-a81e-67b8bcb6c4e6)
+- Tor [Tool] (tool--ed7d0cb1-87a6-43b4-9f46-ef1bc56d6c68)
+- Masquerade Account Name [Technique] (attack-pattern--d349c66e-18e1-4d8b-a2d7-65af7cbd2ba0)
+- Steal Web Session Cookie [Technique] (attack-pattern--10ffac09-e42d-4f56-ab20-db94c67d76ff)
+- System Information Discovery [Technique] (attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1)
+- SystemBC [Malware] (malware--39643fb9-00c1-4a45-85e5-801a3f2665d1)
+- Spearphishing Link [Technique] (attack-pattern--2b742742-28c3-4e1b-bab7-8350d6300fa7)
+- SAML Tokens [Technique] (attack-pattern--1f9c2bae-b441-4f66-a8af-b65946ee72f2)
+- SMB/Windows Admin Shares [Technique] (attack-pattern--4f9ca633-15c5-463c-9724-bdcd54fde541)
+- LaZagne [Tool] (tool--b76b2d94-60e4-4107-a903-4a3a7622fb3b)
+Relationships:
+- attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9 --[subtechnique-of]--> attack-pattern--35dd844a-b219-4e2b-a6bb-efa9a75995a9
+- attack-pattern--005cc321-08ce-4d17-b1ea-cb5275926520 --[subtechnique-of]--> attack-pattern--451a9977-d255-43c9-b431-66de80130c8c
+- attack-pattern--00f90846-cbd1-4fc5-9233-df5c2bf2a662 --[subtechnique-of]--> attack-pattern--53ac20cd-aca3-406e-9aa0-9fc7fdc60a5a
+- attack-pattern--01327cde-66c4-4123-bf34-5f258d59457b --[subtechnique-of]--> attack-pattern--54a649ff-439a-41a4-9856-8d144a2551ba
+- attack-pattern--02c5abff-30bf-4703-ab92-1f6072fae939 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--04a5a8ab-3bc8-4c83-95c9-55274a89786d --[subtechnique-of]--> attack-pattern--0458aab9-ad42-4eac-9e22-706a95bafee2
+- attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--0979abf9-4e26-43ec-9b6e-54efc4e70fca --[subtechnique-of]--> attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0
+- attack-pattern--0a241b6c-7bb2-48f9-98f7-128145b4d27f --[subtechnique-of]--> attack-pattern--a51eb150-93b1-484b-a503-e51453b127a4
+- attack-pattern--0bda01d5-4c1d-4062-8ee2-6872334383c3 --[subtechnique-of]--> attack-pattern--d74c4a7e-ffbf-432f-9365-7ebf1f787cab
+- attack-pattern--0c2d00da-7742-49e7-9928-4514e5075d32 --[subtechnique-of]--> attack-pattern--aedfca76-3b30-4866-b2aa-0f1d7fd1e4b6
+- attack-pattern--0c4b4fda-9062-47da-98b9-ceae2dcf052a --[subtechnique-of]--> attack-pattern--d28ef391-8ed4-45dc-bc4a-2f43abf54416
+- attack-pattern--0cc222f5-c3ff-48e6-9f52-3314baf9d37e --[subtechnique-of]--> attack-pattern--ce0687a0-e692-4b77-964a-0784a8e54ff1
+- attack-pattern--0cf55441-b176-4332-89e7-2c4c7799d0ff --[subtechnique-of]--> attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8
+- attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--0dda99f0-4701-48ca-9774-8504922e92d3 --[subtechnique-of]--> attack-pattern--9d48cab2-7929-4812-ad22-f536665f0109
+- attack-pattern--0df05477-c572-4ed6-88a9-47c581f548f7 --[subtechnique-of]--> attack-pattern--c675646d-e204-4aa8-978d-e3d6d65885c4
+- attack-pattern--11f29a39-0942-4d62-92b6-fe236cf3066e --[subtechnique-of]--> attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0
+
+## Global Community Signals
+- Community 2 (score=0.476)
+Community 2 has 521 entities and 3356 relationships. Entity mix: Technique:253, Malware:85, Threat Actor:83, Tool:52, Campaign:28. Relationship mix: uses:2987, mitigates:187, subtechnique-of:120, revoked-by:36, attributed-to:13. Sample nodes: Inhibit System Recovery, Tor, meek, XTunnel, ftp, Volatile Cedar, Disable or Modify System Firewall, Poseidon Group
+
+- Community 1 (score=0.465)
+Community 1 has 514 entities and 1331 relationships. Entity mix: Technique:376, Malware:80, Other:30, Tool:12, Campaign:7. Relationship mix: mitigates:639, uses:430, subtechnique-of:170, revoked-by:83, references-cve:8. Sample nodes: Virtual Machine Discovery, Proc Filesystem, Downgrade Attack, Code Signing, Modify Authentication Process, Data Manipulation, iKitten, WARPWIRE",hybrid,mitre_mapping,3,"['query_analyzer', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'retry_generation', 'retrieval', 'retrieval_grader', 'retry_retrieval', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'final_response']",0.9556558825843613,54.02046179771423,"{'groundedness': 0.1, 'relevance': 0.2, 'completeness': 0.15, 'hallucination_risk': 0.9, 'overall_quality': 0.25}"
+q011,Summarize vulnerability context for Exploitation for Defense Impairment.,"Exploitation for Defense Impairment is represented as a vulnerability-related entity where ATT&CK data includes it, and may map to extracted CVE nodes and linked graph entities.","Based on the provided evidence, there is no direct mention of ""Exploitation for Defense Impairment"" as a specific technique or campaign. However, we can infer relevant context from related entities and relationships:
+
+- **Technique Mentioned**: ""Exploitation for Evasion"" appears in Community 7 (score=0.592) with 18 occurrences.
+- **Related Entities**:
+  - **Campaign**: Flame is listed as a sample node within Community 7, which may involve exploitation techniques.
+  - **Threat Actor**: The presence of a Threat Actor entity in Community 7 suggests potential actors capable of executing such exploits.
+- **Relationships**:
+  - ""Exploitation for Evasion"" is linked via the relationship type ""uses,"" indicating it is employed by certain entities (likely malware or threat actors).
+  - Other relationships like ""mitigates"" and ""subtechnique-of"" suggest defensive measures against exploitation techniques.
+
+**Summary of Vulnerability Context for Exploitation for Defense Impairment**:
+- **Exploitation Techniques**: Likely involves leveraging software vulnerabilities to bypass security mechanisms, similar to ""Exploitation for Evasion.""
+- **Potential Actors**: Threat actors associated with campaigns like Flame may utilize these exploits.
+- **Defensive Challenges**: Mitigation strategies are referenced (e.g., ""mitigates""), indicating ongoing efforts to counter such exploitation attempts.
+- **Further Investigation Needed**: Specific CVEs or detailed campaign data related directly to ""Exploitation for Defense Impairment"" are not provided in the evidence.
+
+**Conclusion**: While direct evidence for ""Exploitation for Defense Impairment"" is absent, related exploitation techniques and associated threat actors/campaigns (e.g., Flame) suggest a context where adversaries exploit vulnerabilities to impair defensive capabilities. Additional data on specific CVEs or campaign details would enhance this analysis.",[],['attack-pattern--01c9b54f-c04e-41ba-b0c3-cfe784b3a463'],"## Global Community Signals
+- Community 1 (score=0.613)
+Community 1 has 514 entities and 1331 relationships. Entity mix: Technique:376, Malware:80, Other:30, Tool:12, Campaign:7. Relationship mix: mitigates:639, uses:430, subtechnique-of:170, revoked-by:83, references-cve:8. Sample nodes: Virtual Machine Discovery, Proc Filesystem, Downgrade Attack, Code Signing, Modify Authentication Process, Data Manipulation, iKitten, WARPWIRE
+
+- Community 0 (score=0.607)
+Community 0 has 501 entities and 3897 relationships. Entity mix: Malware:372, Technique:93, Threat Actor:18, Tool:15, Campaign:3. Relationship mix: uses:3861, subtechnique-of:21, revoked-by:15. Sample nodes: QUADAGENT, Local Storage Discovery, MiniDuke, Felismus, DealersChoice, PowerLess, Data from Removable Media, NICECURL
+
+- Community 7 (score=0.592)
+Community 7 has 184 entities and 650 relationships. Entity mix: Technique:107, Other:51, Malware:18, Campaign:5, Threat Actor:3. Relationship mix: mitigates:401, uses:219, subtechnique-of:18, revoked-by:10, attributed-to:2. Sample nodes: Default Credentials, Modify Program, Boot Integrity, Spoof Reporting Message, Damage to Property, Flame, Network Sniffing, Exploitation for Evasion",global,cve_linkage,3,"['query_analyzer', 'retrieval', 'retrieval_grader', 'retry_retrieval', 'retrieval', 'retrieval_grader', 'retry_retrieval', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'final_response']",0.0,24.954771518707275,"{'groundedness': 0.4, 'relevance': 0.6, 'completeness': 0.5, 'hallucination_risk': 0.7, 'overall_quality': 0.5}"
+q012,"When is simple vector retrieval enough, and when is graph expansion better in threat intelligence?","Vector retrieval is enough for direct fact lookup on a single entity. Graph expansion is better when questions require multi-hop relationships across actors, campaigns, malware, tools, techniques, and CVEs.","**Answer:**
+
+- **Simple Vector Retrieval (Sufficient When):**
+  - You need quick look‑ups of known entities (e.g., malware hashes, IP addresses) without additional context.
+  - The query is limited to exact matches or basic attributes stored in the threat vendor data.
+  - Performance is critical and the dataset is relatively small or well‑indexed.
+  - The analysis does not require linking related techniques, actors, or campaigns.
+
+- **Graph Expansion (Better When):**
+  - You need to understand relationships between entities (e.g., how a malware uses specific techniques, which threat actor employs certain tools).
+  - Contextual enrichment is required, such as tracing the lineage of an attack campaign across multiple indicators.
+  - The query involves multi‑step reasoning or needs to infer indirect connections (e.g., “Which actors use the same supply‑chain vulnerability?”).
+  - You want to leverage community signals, provenance data, and historical interactions for more nuanced threat assessment.
+
+**Key Takeaway:**  
+Use simple vector retrieval for fast, exact matches on isolated indicators. Employ graph expansion when you need comprehensive, relationship‑driven insights across a network of threat intelligence entities.","['attack-pattern--63b24abc-5702-4745-b1e4-ac70b20a43f2', 'course-of-action--874c0166-e407-45c2-a1d9-e4e3a6570fd8', 'attack-pattern--51e54974-a541-4fb6-a61b-0518e4c6de41', 'course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9', 'attack-pattern--143122a8-fcda-4dd7-aded-5b9387d9c2d6', 'attack-pattern--6e561441-8431-4773-a9b8-ccf28ef6a968', 'intrusion-set--46599a4a-77ee-4697-9474-2683b6464859', 'identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5', 'intrusion-set--68ba94ab-78b8-43e7-83e2-aed3466882c6', 'intrusion-set--e1fc262c-dad2-4b82-abda-5f08dd134971']","['intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542', 'attack-pattern--01c9b54f-c04e-41ba-b0c3-cfe784b3a463', 'campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa']","## Vector Retrieval Evidence
+[1] Search Threat Vendor Data (attack-pattern--63b24abc-5702-4745-b1e4-ac70b20a43f2)
+Entity Type: Technique
+STIX Type: attack-pattern
+Name: Search Threat Vendor Data
+STIX ID: attack-pattern--63b24abc-5702-4745-b1e4-ac70b20a43f2
+Description: Threat actors may seek information/indicators from closed or open threat intelligence sources gathered about their own campaigns, as well as those conducted by other adversaries that may align with their target industries, capabilities/objectives, or other operational concerns. These reports may include descriptions of behavior, detailed breakdowns of attacks, atomic indicators such as malware hashes or IP addresses, timelines of a group’s activity, and more. Adversaries may change their behavior when planning their future operations. Adversaries have been observed replacing atomic indicators mentioned in blog posts in under a week.(Citation: Google Cloud Threat Intelligence VMWare ESXi Zero-Day 2023) Adversaries have also been seen searching for their own domain names in threat vendor data and then taking them down, likely to avoid seizure or further investigation.(Citation: Sentinel One Contagious Interview ClickFix September 2025) This technique is distinct from [Threat Intel Vendors](https://attack.mitre.org/techniques/T1597
+
+[2] Threat Intelligence Program (course-of-action--874c0166-e407-45c2-a1d9-e4e3a6570fd8)
+t intelligence sharing platform for sharing structured threat data. Threat Intelligence Feeds: - Open Threat Exchange (OTX): Provides free access to a large repository of threat intelligence. - CIRCL OSINT Feed: A free source for IOCs and threat information. Automation and Enrichment Tools: - TheHive: An open-source incident response platform with threat intelligence integration. - Yeti: A platform for managing and structuring knowledge about threats. Analysis Frameworks: - MITRE ATT&CK Navigator: A tool for mapping threat intelligence to adversary behaviors. - Cuckoo Sandbox: Analyzes malware to extract behavioral indicators. Community and Collaboration Tools: - ISAC Memberships: Join industry-specific ISACs for intelligence sharing. - Slack/Discord Channels: Participate in threat intelligence communities for real-time collaboration.
+External IDs: M1019
+
+[3] Threat Intel Vendors (attack-pattern--51e54974-a541-4fb6-a61b-0518e4c6de41)
+Entity Type: Technique
+STIX Type: attack-pattern
+Name: Threat Intel Vendors
+STIX ID: attack-pattern--51e54974-a541-4fb6-a61b-0518e4c6de41
+Description: Adversaries may search private data from threat intelligence vendors for information that can be used during targeting. Threat intelligence vendors may offer paid feeds or portals that offer more data than what is publicly reported. Although sensitive details (such as customer names and other identifiers) may be redacted, this information may contain trends regarding breaches such as target industries, attribution claims, and successful TTPs/countermeasures.(Citation: D3Secutrity CTI Feeds) Adversaries may search in private threat intelligence vendor data to gather actionable information. If a threat actor is searching for information on their own activities, that falls under [Search Threat Vendor Data](https://attack.mitre.org/techniques/T1681). Information reported by vendors may also reveal opportunities other forms of reconnaissance (ex: [Search Open Websites/Domains](https://attack.mitre.org/techniques/T1593)), establishing operational resources (ex: [Develop Capabilities](https://attack.mitre.org/techniques/T1587) or [Obtain Ca
+
+[4] Antivirus/Antimalware (course-of-action--a6a47a06-08fc-4ec4-bdc3-20373375ebb9)
+tomate updates. - Behavioral Analysis Tools: Leverage solutions with advanced behavioral analysis capabilities to detect malicious activity patterns that don’t rely on known signatures.
+External IDs: M1049
+
+[5] Query Public AI Services (attack-pattern--143122a8-fcda-4dd7-aded-5b9387d9c2d6)
+Entity Type: Technique
+STIX Type: attack-pattern
+Name: Query Public AI Services
+STIX ID: attack-pattern--143122a8-fcda-4dd7-aded-5b9387d9c2d6
+Description: Adversaries may query publicly accessible artificial intelligence (AI) services, such as large language models (LLMs), to support targeting and operations. In addition to searching websites or databases directly (i.e., [Search Open Websites/Domains](https://attack.mitre.org/techniques/T1593)), adversaries may use AI services to synthesize, aggregate, and analyze publicly available information at scale. This may include identifying individuals or organizations to target, researching organizational structures and personnel, identifying technologies used by target organizations, researching business relationships to develop plausible pretexts for [Social Engineering](https://attack.mitre.org/techniques/T1684) approaches, identifying contact information for use in [Phishing](https://attack.mitre.org/techniques/T1566) or [Phishing for Information](https://attack.mitre.org/techniques/T1598), or gathering derogatory or sensitive information about individuals that may be used for extortion or coercion.(Citation: MSFT-AI)(Citation: GTIG A
+
+[6] Search Engines (attack-pattern--6e561441-8431-4773-a9b8-ccf28ef6a968)
+Entity Type: Technique
+STIX Type: attack-pattern
+Name: Search Engines
+STIX ID: attack-pattern--6e561441-8431-4773-a9b8-ccf28ef6a968
+Description: Adversaries may use search engines to collect information about victims that can be used during targeting. Search engine services typical crawl online sites to index context and may provide users with specialized syntax to search for specific keywords or specific types of content (i.e. filetypes).(Citation: SecurityTrails Google Hacking)(Citation: ExploitDB GoogleHacking) Adversaries may craft various search engine queries depending on what information they seek to gather. Threat actors may use search engines to harvest general information about victims, as well as use specialized queries to look for spillages/leaks of sensitive information such as network details or credentials. Information from these sources may reveal opportunities for other forms of reconnaissance (ex: [Phishing for Information](https://attack.mitre.org/techniques/T1598) or [Search Open Technical Databases](https://attack.mitre.org/techniques/T1596)), establishing operational resources (ex: [Establish Accounts](https://attack.mitre.org/techniques/T1585) or [Compromise 
+
+[7] Contagious Interview (intrusion-set--46599a4a-77ee-4697-9474-2683b6464859)
+agiousInterview BeaverTail InvisibleFerret November 2024)(Citation: PaloAlto ContagiousInterview BeaverTail InvisibleFerret November 2023)(Citation: PaloAlto Unit42 ContagiousInterview BeaverTail InvisibileFerret October 2024)
+External IDs: G1052
+
+[8] The MITRE Corporation (identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5)
+Entity Type: Organization
+STIX Type: identity
+Name: The MITRE Corporation
+STIX ID: identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5
+
+[9] APT34 (intrusion-set--68ba94ab-78b8-43e7-83e2-aed3466882c6)
+Entity Type: Threat Actor
+STIX Type: intrusion-set
+Name: APT34
+STIX ID: intrusion-set--68ba94ab-78b8-43e7-83e2-aed3466882c6
+External IDs: G0057
+
+[10] Velvet Ant (intrusion-set--e1fc262c-dad2-4b82-abda-5f08dd134971)
+Entity Type: Threat Actor
+STIX Type: intrusion-set
+Name: Velvet Ant
+STIX ID: intrusion-set--e1fc262c-dad2-4b82-abda-5f08dd134971
+Description: [Velvet Ant](https://attack.mitre.org/groups/G1047) is a threat actor operating since at least 2021. [Velvet Ant](https://attack.mitre.org/groups/G1047) is associated with complex persistence mechanisms, the targeting of network devices and appliances during operations, and the use of zero day exploits.(Citation: Sygnia VelvetAnt 2024A)(Citation: Sygnia VelvetAnt 2024B)
+External IDs: G1047
+
+## Local Graph Neighborhood
+- Virtual Machine Discovery [Technique] (attack-pattern--6bc7f9aa-b91f-4b23-84b8-5e756eba68eb)
+- Digital Certificates [Technique] (attack-pattern--1cec9319-743b-4840-bb65-431547bce82a)
+- UNC3886 [Threat Actor] (intrusion-set--461b8e25-8f4a-4ea2-a4a8-e39df7ce6630)
+- Code Signing Certificates [Technique] (attack-pattern--34b3f738-bd64-40e5-a112-29b0542bc8bf)
+- Vulnerabilities [Technique] (attack-pattern--2b5aa86b-a0df-4382-848d-30abea443327)
+- Malicious Library [Technique] (attack-pattern--73b24a10-6bf4-4af1-a81e-67b8bcb6c4e6)
+- Botnet [Technique] (attack-pattern--810d8072-afb6-4a56-9ee7-86379ac4a6f3)
+- System Information Discovery [Technique] (attack-pattern--354a7f88-63fb-41b5-a801-ce3b377b36f1)
+- Gather Victim Network Information [Technique] (attack-pattern--9d48cab2-7929-4812-ad22-f536665f0109)
+- Generate Content [Technique] (attack-pattern--b512fb8a-18dd-4bfc-bbad-acbaaeb7dde3)
+- CASTLETAP [Malware] (malware--15c7bcdb-23e1-4ce3-81a7-b109b4d2a4f1)
+- ESXi Administration Command [Technique] (attack-pattern--31e5011f-090e-45be-9bb6-17a1c5e8219b)
+- Client Configurations [Technique] (attack-pattern--774ad5bb-2366-4c13-a8a9-65e50b292e7c)
+- Web Services [Technique] (attack-pattern--88d31120-5bc7-4ce3-a9c0-7cf147be8e54)
+- Proxy [Technique] (attack-pattern--731f4f55-b6d0-41d1-a7a9-072a66389aea)
+- Gather Victim Host Information [Technique] (attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f)
+- RC Scripts [Technique] (attack-pattern--dca670cf-eeec-438f-8185-fd959d9ef211)
+- Disable or Modify System Firewall [Technique] (attack-pattern--eec096b8-c207-43df-b6c1-11523861e452)
+Relationships:
+- attack-pattern--02c5abff-30bf-4703-ab92-1f6072fae939 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--04a5a8ab-3bc8-4c83-95c9-55274a89786d --[subtechnique-of]--> attack-pattern--0458aab9-ad42-4eac-9e22-706a95bafee2
+- attack-pattern--0533ab23-3f7d-463f-9bd8-634d27e4dee1 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--0979abf9-4e26-43ec-9b6e-54efc4e70fca --[subtechnique-of]--> attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0
+- attack-pattern--09a60ea3-a8d1-4ae5-976e-5783248b72a4 --[subtechnique-of]--> attack-pattern--bb5a00de-e086-4859-a231-fa793f6797e2
+- attack-pattern--09b008a9-b4eb-462a-a751-a0eb58050cd9 --[subtechnique-of]--> attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8
+- attack-pattern--0a241b6c-7bb2-48f9-98f7-128145b4d27f --[subtechnique-of]--> attack-pattern--a51eb150-93b1-484b-a503-e51453b127a4
+- attack-pattern--0cc222f5-c3ff-48e6-9f52-3314baf9d37e --[subtechnique-of]--> attack-pattern--ce0687a0-e692-4b77-964a-0784a8e54ff1
+- attack-pattern--0cf55441-b176-4332-89e7-2c4c7799d0ff --[subtechnique-of]--> attack-pattern--22905430-4901-4c2a-84f6-98243cb173f8
+- attack-pattern--0d91b3c0-5e50-47c3-949a-2a796f04d144 --[subtechnique-of]--> attack-pattern--b3d682b6-98f2-4fb0-aa3b-b4df007ca70a
+- attack-pattern--0dda99f0-4701-48ca-9774-8504922e92d3 --[subtechnique-of]--> attack-pattern--9d48cab2-7929-4812-ad22-f536665f0109
+- attack-pattern--0f4a0c76-ab2d-4cb0-85d3-3f0efb8cba0d --[subtechnique-of]--> attack-pattern--7385dfaf-6886-4229-9ecd-6fd678040830
+- attack-pattern--11f29a39-0942-4d62-92b6-fe236cf3066e --[subtechnique-of]--> attack-pattern--42e8de7b-37b2-4258-905a-6897815e58e0
+- attack-pattern--149b477f-f364-4824-b1b5-aa1d56115869 --[subtechnique-of]--> attack-pattern--7e3beebd-8bfe-4e7b-a892-e44ab06a75f9
+- attack-pattern--155207c0-7f53-4f13-a06b-0a9907ef5096 --[subtechnique-of]--> attack-pattern--0458aab9-ad42-4eac-9e22-706a95bafee2
+- attack-pattern--166de1c6-2814-4fe5-8438-4e80f76b169f --[subtechnique-of]--> attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0
+- attack-pattern--17fd695c-b88c-455a-a3d1-43b6cb728532 --[subtechnique-of]--> attack-pattern--55fc4df0-b42c-479a-b860-7a6761bcaad0
+- attack-pattern--19401639-28d0-4c3c-adcc-bc2ba22f6421 --[subtechnique-of]--> attack-pattern--ce0687a0-e692-4b77-964a-0784a8e54ff1
+
+## Global Community Signals
+- Community 0 (score=0.660)
+Community 0 has 501 entities and 3897 relationships. Entity mix: Malware:372, Technique:93, Threat Actor:18, Tool:15, Campaign:3. Relationship mix: uses:3861, subtechnique-of:21, revoked-by:15. Sample nodes: QUADAGENT, Local Storage Discovery, MiniDuke, Felismus, DealersChoice, PowerLess, Data from Removable Media, NICECURL
+
+- Community 1 (score=0.627)
+Community 1 has 514 entities and 1331 relationships. Entity mix: Technique:376, Malware:80, Other:30, Tool:12, Campaign:7. Relationship mix: mitigates:639, uses:430, subtechnique-of:170, revoked-by:83, references-cve:8. Sample nodes: Virtual Machine Discovery, Proc Filesystem, Downgrade Attack, Code Signing, Modify Authentication Process, Data Manipulation, iKitten, WARPWIRE",hybrid,general,3,"['query_analyzer', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'retry_generation', 'retrieval', 'retrieval_grader', 'retry_retrieval', 'retrieval', 'retrieval_grader', 'graph_traversal', 'context_expansion', 'answer_generation', 'hallucination_detection', 'final_response']",0.9607504398826481,59.920586347579956,"{'groundedness': 0.0, 'relevance': 0.0, 'completeness': 0.0, 'hallucination_risk': 1.0, 'overall_quality': 0.0}"

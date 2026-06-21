@@ -1,0 +1,159 @@
+{
+  "metadata": {
+    "name": "Threat Intelligence GraphRAG Gold QA",
+    "description": "Curated benchmark generated from MITRE ATT&CK STIX objects.",
+    "attack_domains": [
+      "enterprise",
+      "mobile",
+      "ics"
+    ],
+    "num_queries": 12
+  },
+  "queries": [
+    {
+      "query_id": "q001",
+      "question": "Map Exploitation for Defense Impairment to MITRE ATT&CK and explain where it fits.",
+      "reference_answer": "Exploitation for Defense Impairment is a MITRE ATT&CK technique with ATT&CK ID T1687. It should be interpreted in the context of its listed kill-chain phases and related actor usage.",
+      "relevant_ids": [
+        "attack-pattern--01c9b54f-c04e-41ba-b0c3-cfe784b3a463"
+      ],
+      "tags": [
+        "mitre",
+        "technique"
+      ]
+    },
+    {
+      "query_id": "q002",
+      "question": "What relationships does threat actor APT29 have in ATT&CK data?",
+      "reference_answer": "APT29 is modeled as a threat actor (intrusion-set). Its ATT&CK relationships typically connect it to techniques, malware, tools, or campaigns through 'uses' and related edges.",
+      "relevant_ids": [
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542"
+      ],
+      "tags": [
+        "threat_actor",
+        "relationships"
+      ]
+    },
+    {
+      "query_id": "q003",
+      "question": "How can campaign C0027 be analyzed in a graph view?",
+      "reference_answer": "Campaign C0027 should be analyzed as a hub linked to actors, malware, tools, and techniques. Graph neighborhood expansion reveals associated operational patterns and dependencies.",
+      "relevant_ids": [
+        "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa"
+      ],
+      "tags": [
+        "campaign",
+        "analysis"
+      ]
+    },
+    {
+      "query_id": "q004",
+      "question": "Show how CVE CVE-2001-0507 links to ATT&CK entities.",
+      "reference_answer": "CVE-2001-0507 should appear as a CVE node linked from ATT&CK entities that reference it. These links provide a vulnerability-to-technique or vulnerability-to-malware context for threat analysis.",
+      "relevant_ids": [
+        "cve::CVE-2001-0507"
+      ],
+      "tags": [
+        "cve",
+        "linkage"
+      ]
+    },
+    {
+      "query_id": "q005",
+      "question": "Which malware information is available for TrickBot?",
+      "reference_answer": "TrickBot is represented as a malware entity in ATT&CK with descriptive context, plus graph relationships to actors, campaigns, or techniques where available.",
+      "relevant_ids": [
+        "malware--00806466-754d-44ea-ad6f-0caf59cb8556"
+      ],
+      "tags": [
+        "malware"
+      ]
+    },
+    {
+      "query_id": "q006",
+      "question": "What is known about tool usage for SILENTTRINITY?",
+      "reference_answer": "SILENTTRINITY is represented as a tool entity and may connect to threat actors or techniques through usage relationships.",
+      "relevant_ids": [
+        "tool--1244e058-fa10-48cb-b484-0bcf671107ae"
+      ],
+      "tags": [
+        "tool",
+        "relationships"
+      ]
+    },
+    {
+      "query_id": "q007",
+      "question": "Explain persistence technique Scheduled Task and its ATT&CK mapping.",
+      "reference_answer": "Scheduled Task is an ATT&CK technique (T1053.005). Its mapping is defined by ATT&CK external IDs and kill-chain phase metadata.",
+      "relevant_ids": [
+        "attack-pattern--005a06c6-14bf-4118-afa0-ebcd8aebb0c9"
+      ],
+      "tags": [
+        "mitre",
+        "persistence"
+      ]
+    },
+    {
+      "query_id": "q008",
+      "question": "How does Gather Victim Host Information relate to campaign behavior?",
+      "reference_answer": "Gather Victim Host Information can be linked to campaign analysis through graph relationships that connect campaigns, actors, and techniques.",
+      "relevant_ids": [
+        "attack-pattern--09312b1a-c3c6-4b45-9844-3ccc78e5d82f",
+        "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa"
+      ],
+      "tags": [
+        "campaign",
+        "technique"
+      ]
+    },
+    {
+      "query_id": "q009",
+      "question": "Provide a threat actor vs malware linkage summary for Lazarus Group.",
+      "reference_answer": "Lazarus Group can be analyzed via graph relationships to associated malware and tool entities, supporting actor capability profiling.",
+      "relevant_ids": [
+        "intrusion-set--c93fccb1-e8e8-42cf-ae33-2ad1d183913a",
+        "malware--00806466-754d-44ea-ad6f-0caf59cb8556"
+      ],
+      "tags": [
+        "threat_actor",
+        "malware"
+      ]
+    },
+    {
+      "query_id": "q010",
+      "question": "What organization context exists for The MITRE Corporation in ATT&CK?",
+      "reference_answer": "The MITRE Corporation appears as an organization/identity entity when present, providing context that can be connected to campaign or targeting analysis.",
+      "relevant_ids": [
+        "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5"
+      ],
+      "tags": [
+        "organization"
+      ]
+    },
+    {
+      "query_id": "q011",
+      "question": "Summarize vulnerability context for Exploitation for Defense Impairment.",
+      "reference_answer": "Exploitation for Defense Impairment is represented as a vulnerability-related entity where ATT&CK data includes it, and may map to extracted CVE nodes and linked graph entities.",
+      "relevant_ids": [
+        "attack-pattern--01c9b54f-c04e-41ba-b0c3-cfe784b3a463"
+      ],
+      "tags": [
+        "vulnerability"
+      ]
+    },
+    {
+      "query_id": "q012",
+      "question": "When is simple vector retrieval enough, and when is graph expansion better in threat intelligence?",
+      "reference_answer": "Vector retrieval is enough for direct fact lookup on a single entity. Graph expansion is better when questions require multi-hop relationships across actors, campaigns, malware, tools, techniques, and CVEs.",
+      "relevant_ids": [
+        "intrusion-set--899ce53f-13a0-479b-a0e4-67d46e241542",
+        "attack-pattern--01c9b54f-c04e-41ba-b0c3-cfe784b3a463",
+        "campaign--df74f7ad-b10d-431c-9f1d-a2bc18dadefa"
+      ],
+      "tags": [
+        "methodology",
+        "graphrag"
+      ]
+    }
+  ]
+}

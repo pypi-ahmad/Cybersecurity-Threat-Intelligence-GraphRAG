@@ -1,0 +1,8 @@
+{
+  "section": "section5_multimodal_graphrag",
+  "status": "deprecated_placeholder",
+  "note": "Deprecated placeholder retained for backward compatibility. Use section5_multimodal_graphrag_ocr.json and section6_multimodal_vision_qwen35.json.",
+  "aggregate": {},
+  "runtime": {},
+  "per_query": []
+}

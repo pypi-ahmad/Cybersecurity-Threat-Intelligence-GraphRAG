@@ -1,0 +1,132 @@
+{
+  "c922d5cc33717806316fda9db9d5e1e0d299eede9b3530e1d1fca3c9a05e1018": {
+    "image_path": "/home/ahmad/AI/Cybersecurity-Threat-Intelligence-GraphRAG/outputs/multimodal/multimodal_threat_actor_relationship_graph.png",
+    "model": "glm-ocr:latest",
+    "text": "Threat Actor Relationship Graph (Actor-Centric Projection)\n\nTaidoor\nAPT34\nGolfSpy\nBouncing Golf\nSystemVulnerability Configura\nDesen Scorpion\nAPT-C-23\nMatch Legitimate Name or\n\nOperation Wocao\n\nUNC2452\nDragonfly 2.0\n\nMONSOON\n\nGelsemium\n\nCostaRicto\n\nPsylo\nMobileOrder\nCarMe\n\nScarlet Mimic\n\nClogest\n\nExpell\n\nPurchase\n\nAppGov\n\nCharge\n\nNetTrav\n\nEypher WebShell\n\nDrillRecovery\n\nDNS Calculation\n\nSHARAT RANBACKSPACE\n\nDust Storm\n\nWingbird\nSharpooer\n\nStolen Pencil\n\nCyberAv3ngers\n\nFrankenstein\n\nHoneybee\n\nCharming Kitten",
+    "success": true,
+    "latency_seconds": 68.07054781913757,
+    "from_cache": false,
+    "cache_key": "c922d5cc33717806316fda9db9d5e1e0d299eede9b3530e1d1fca3c9a05e1018",
+    "error_message": ""
+  },
+  "45bcdc08a639844712aa0ff3996675b0323616d500f2ba9f0757ff914cd318fb": {
+    "image_path": "/home/ahmad/AI/Cybersecurity-Threat-Intelligence-GraphRAG/outputs/multimodal/multimodal_campaign_relationship_distribution.png",
+    "model": "glm-ocr:latest",
+    "text": "Campaign Relationship Distribution\n\nRelationship Type\nuses\nattributed-to\nreferences-cve\n\nCount\n0\n200\n400\n600\n800\n1000\n1200\n1400\n---\n---\n---",
+    "success": true,
+    "latency_seconds": 40.16831874847412,
+    "from_cache": false,
+    "cache_key": "45bcdc08a639844712aa0ff3996675b0323616d500f2ba9f0757ff914cd318fb",
+    "error_message": ""
+  },
+  "e7a3fcca6a66be48a19eac69d3ecc6eb5d6d47586e88e3c3d362b83fb8926781": {
+    "image_path": "/home/ahmad/AI/Cybersecurity-Threat-Intelligence-GraphRAG/outputs/multimodal/multimodal_mitre_attack_coverage.png",
+    "model": "glm-ocr:latest",
+    "text": "MITRE ATT&CK Identifier Coverage\n\nATT&CK ID\nT1059\nT1566\nT1078\nT1598\nT1021\nT1593\nT1583\nT1204\nT1133\nT1036\nT1588\nT1003\nT1055\nT1587\nT1585\n\nNumber of Referencing Nodes\n0 20 40 60 80",
+    "success": true,
+    "latency_seconds": 41.32828164100647,
+    "from_cache": false,
+    "cache_key": "e7a3fcca6a66be48a19eac69d3ecc6eb5d6d47586e88e3c3d362b83fb8926781",
+    "error_message": ""
+  },
+  "a3a132111f0cb7f77365b24090ebe581a1e29a1888c235cddc45478a8cfc748b": {
+    "image_path": "/home/ahmad/AI/Cybersecurity-Threat-Intelligence-GraphRAG/outputs/multimodal/multimodal_cve_linkage_frequency.png",
+    "model": "glm-ocr:latest",
+    "text": "CVE Linkage Frequency\n\nCVE-2016-6662\nCVE-2014-7169\nCVE-2017-8625\nCVE-2024-55591\nCVE-2024-3400\nCVE-2022-42475\nCVE-2022-38028\nCVE-2023-48022\nCVE-2017-0176\nCVE-2024-39717\nCVE-2019-3610\nCVE-2014-6352\n\nNumber of Linked Entities\n0.00 0.25 0.50 0.75 1.00 1.25 1.50 1.75 2.00",
+    "success": true,
+    "latency_seconds": 48.022727727890015,
+    "from_cache": false,
+    "cache_key": "a3a132111f0cb7f77365b24090ebe581a1e29a1888c235cddc45478a8cfc748b",
+    "error_message": ""
+  },
+  "85b6e55085ce45aa19c958a93d9aa897a079e95061b9fc93d1369d57d9e73bdc": {
+    "image_path": "/home/ahmad/AI/Cybersecurity-Threat-Intelligence-GraphRAG/outputs/multimodal/multimodal_threat_actor_relationship_graph.png",
+    "model": "glm-ocr:latest",
+    "text": "Threat Actor Relationship Graph (Actor-Centric Projection)\n\nCharming Kitten\nSharpshooter\nDragonfly 2.0\n\nAPT34\n\nGelsemium\n\nDesert Scorpion\nSystem Network Configura\n\nAPT-C-23\n\nMonsoon\n\nOperation Wocao\n\nBouncing GolfSpy\n\nMp32PARA RAT\n\nLokibot\n\nContain AOM\n\nData\n\nIncident\n\nComponent Firmware\n\nDNSKeeper\n\nCorposoSom\n\nRIM\n\nStorePrey\n\nBlanket\n\nTamper\n\nExploit\n\nCaterpillar\n\nSpyGear\n\nGoalkeeper\n\nVasport\n\nNetApp\n\nMENA\n\nDownCode Firewall\n\nWPSHAPE\n\nDragonFLOOD\n\nN2YAGLELE\n\nScarlet Mimi\n\nMobileOrder\n\nCallMe\n\nScarlet Mimi\n\nMobileOrder\n\nFrankenstein\n\nStolen Pencil\n\nCyberMurder\n\nNight Dragon\n\nTaidootNC2452\nCostaRicto",
+    "success": true,
+    "latency_seconds": 67.91539311408997,
+    "from_cache": false,
+    "cache_key": "85b6e55085ce45aa19c958a93d9aa897a079e95061b9fc93d1369d57d9e73bdc",
+    "error_message": ""
+  },
+  "6a42ad4aaee5ad839f7d3f7ecb5c19fc2104c3c203dd3d7b832f61042f90bd47": {
+    "image_path": "/home/ahmad/AI/Cybersecurity-Threat-Intelligence-GraphRAG/outputs/multimodal/multimodal_threat_actor_relationship_graph.png",
+    "model": "glm-ocr:latest",
+    "text": "Threat Actor Relationship Graph (Actor-Centric Projection)\n\nCharming Kitten 2.0\n\nSharpshooter\n\nGelsemium\n\nAPT34\n\nScarlet Mimic\n\nPsyDrakeM\n\nCell Murder\n\nNidiran\n\nDNSRAT DIGITAL NETWORK\n\nNetwork\n\nSearch\n\nBouncing Golf\n\nMatch Legitimate\n\nContent Interfer\n\nAPT-C-23\n\nPhenakite\n\nSystem Desen Configura\n\nDust Storm\n\nMONSOON\n\nUNC2452\n\nFLASHFLOOD\n\nSHIPS HARDWARE Firmware\n\nELMER\n\nHilaiRAT\n\nCyberAv3ngers\n\nWingbird\n\nNight EOD 941UM\n\nStolen Pencil",
+    "success": true,
+    "latency_seconds": 63.02375626564026,
+    "from_cache": false,
+    "cache_key": "6a42ad4aaee5ad839f7d3f7ecb5c19fc2104c3c203dd3d7b832f61042f90bd47",
+    "error_message": ""
+  },
+  "459b289c822008bc8d604f95e7101bf51c5b1687bfdc7311489574e90fea3fa7": {
+    "image_path": "/home/ahmad/AI/Cybersecurity-Threat-Intelligence-GraphRAG/outputs/multimodal/multimodal_threat_actor_relationship_graph.png",
+    "model": "glm-ocr:latest",
+    "text": "Threat Actor Relationship Graph (Actor-Centric Projection)\n\nOperation Wocao\nFrankenstein\n\nCostaRicto\n\nFavoriteOrder\nCallMe\n\nScarlet Mimic\nELMER\n\nHilalRAT\n\nUNC788\n\nAPT-C-23\n\nBACKSHADE\n\nFLASH FLOOD\n\nDOWNLOAD\n\nSystem Network Configura\n\nDesert Scorpion\n\nCharming Kitten\n\nSharpshooter\n\nMONSOON\n\nBouncing Golf\n\nGolfSpy\n\nHoneybee\n\nInvader\n\nOOPTOM\n\nSEEKING\n\nPASSING\n\nWIDE\n\nCLOVER\n\nStealier\n\nThriller\n\nFire\n\nDisabler\n\nDevil\n\nAutoWare\n\nCqant\n\nStrike\n\nDNS Harbor\n\nSharp Mimic\n\nWebShell\n\nExpress\n\nUNC2452\n\nDragonfly 2.0\n\nGelsemium\n\nNight Dragon\n\nAPT34\n\nNEODYMILM\n\nWingbird\n```markdown\n\nThreat Actor Relationship Graph (Actor-Centric Projection)\n\nStolen Pencil\n\nCyberAv3ngers\n\nFlower Cell\n\nSpy Uberista\n\nSystem Network Configura\n\nDesert Scorpion\n\nCharming Kitten\n\nSharpshooter\n\nMONSOON\n\nBouncing Golf\n\nGolfSpy\n\nDust Storm\n\nTaidoor\n\nGelsemium\n\nNight Dragon\n\nAPT34\nNEODYMILM\nWingbird\n```",
+    "success": true,
+    "latency_seconds": 59.54545068740845,
+    "from_cache": false,
+    "cache_key": "459b289c822008bc8d604f95e7101bf51c5b1687bfdc7311489574e90fea3fa7",
+    "error_message": ""
+  },
+  "a4ec3dcbc5f9a3f51bdf825063604d611432be3e3baa59cc31197f7108ff916e": {
+    "image_path": "/home/ahmad/AI/Cybersecurity-Threat-Intelligence-GraphRAG/outputs/multimodal/multimodal_threat_actor_relationship_graph.png",
+    "model": "glm-ocr:latest",
+    "text": "Threat Actor Relationship Graph (Actor-Centric Projection)\n\nOperation Wocao\nFrankenstein\nDust Storm\nCyberAv3ngers\nHoneybee\nGolfSpy\nBouncing Golf\nRemsec\nHiperment Firmware\nSHIP BINET EAGLE\nNight Content Injector\nMatch Legit\nNebulizer\nMicropsia\nFrozenCell\nAPT-C23\nSystem Network Configura\nAbuse Term\nVirtual Machine\nExploit\nVSpheye\nWHITE XEN\nIntegers\nCatenary Mesh\nMulti-Face Screen\nHevor\nCode Obfuscation\nDownload-New Code\nROAD DUKE\nPinchDuke by Slaying\nScarlet Mimic\nFakeM\nMobile Order\nCarlie\nELMER\nMONSOON\nNight Dragon\nSharpshooter\nTaidoor\nStolen Pencil\nCharming Kitten\nDragonfly 2.0\nNEOD Gonta Ricto\nWingbird",
+    "success": true,
+    "latency_seconds": 63.27268433570862,
+    "from_cache": false,
+    "cache_key": "a4ec3dcbc5f9a3f51bdf825063604d611432be3e3baa59cc31197f7108ff916e",
+    "error_message": ""
+  },
+  "533c1deb6a3d7b2b5a00df6e96677738ce1c049b1d6f7ff22f534166f7b2c20f": {
+    "image_path": "/home/ahmad/AI/Cybersecurity-Threat-Intelligence-GraphRAG/outputs/multimodal/multimodal_threat_actor_relationship_graph.png",
+    "model": "glm-ocr:latest",
+    "text": "Threat Actor Relationship Graph (Actor-Centric Projection)\n\nAPT34\n\nStolen Pencil\n\nHoneybee\n\nMONSOON\n\nGallMe\n\nMobileOrder\n\nFakeM\n\nScarlet Mimic\n\nELMER\n\nMicropsia\n\nSystem Network Configura\n\nDesert Scorpion Tracking\n\nComponent Worker\n\nHidden Writer\n\nGroup Worker\n\nPower\n\nCaterpillar\n\nExploitation\n\nBlackout\n\nContainer\n\nStream\n\nContact\n\nCloudy Environment\n\nNetwork\n\nSurveillance\n\nRaise Alarm\n\nControl\n\nNeakker\n\nHilalRAT\n\nSPAGESHIP\n\nSHIPBAR SPACE\n\nLAGAFLOD\n\nFrankenstein\n\nUNC2452\n\nGelsemium\n\nCostaRicto\n\nCharming Kitten\n\nOperation Wocao\n\nSharpshooter\n\nWingbird\n\nNEODIMUM\n\nDust Storm\n\nCyberAv3ngers",
+    "success": true,
+    "latency_seconds": 67.65925979614258,
+    "from_cache": false,
+    "cache_key": "533c1deb6a3d7b2b5a00df6e96677738ce1c049b1d6f7ff22f534166f7b2c20f",
+    "error_message": ""
+  },
+  "d36bc9bb0e8402f122cce37ce0ccea806d76f7fca988d6941391e4824c874fd8": {
+    "image_path": "/home/ahmad/AI/Cybersecurity-Threat-Intelligence-GraphRAG/outputs/multimodal/multimodal_threat_actor_relationship_graph.png",
+    "model": "glm-ocr:latest",
+    "text": "Threat Actor Relationship Graph (Actor-Centric Projection)\n\nHoneybee\nStolen Pencil\nCostaRicto\nMONSOON\nTaidoor\nCyberAv3ngers\nCharming Kitten\nNEODYMIUM\nWingbird\nGolfSpy\nBouncing Golf\nComponent Firmware\nMatch Learning System\n4H RAT\nVIRTUALPITA\nELMER\nAPT-C-23\nFrozenCell\nPrelakite\nCredShear\nSpikeShot\nSketchup\nTriMarine\nPetSmart\nRPA\nBREKSACE\nPEake1 MobileOrder\nScarlet Mimic\nContainer Advisor\nGrisClover\nSharpShooter\nStolenPencil\nDNS Calculator\nRIPHILARAT Malvertigation\nGeofencing\nSymmetric Cryptography\nNight Dragon\nDust Storm\nDragonfly 2.0\nFrankenstein\nUNC2452\nGelsemium\nOperation Wocao\nSharpshooter",
+    "success": true,
+    "latency_seconds": 63.04590368270874,
+    "from_cache": false,
+    "cache_key": "d36bc9bb0e8402f122cce37ce0ccea806d76f7fca988d6941391e4824c874fd8",
+    "error_message": ""
+  },
+  "ea844b9c8342bcd8740cb5f155136bc9d47c1ee43026fa1b7046a87691e200a4": {
+    "image_path": "/home/ahmad/AI/Cybersecurity-Threat-Intelligence-GraphRAG/outputs/multimodal/multimodal_threat_actor_relationship_graph.png",
+    "model": "glm-ocr:latest",
+    "text": "Threat Actor Relationship Graph (Actor-Centric Projection)\n\nHoneybee\nOperation Wocao\nFrankenstein\nCharming Kitten\nMONSOON\nDust Storm\nNEODYMIUM\nWingbird\nUNC2452\nCyberAv3ngers\nSharpshooter\nAPT34\nELMER\nNetEase\nCreepyDRAG\nWinMMware\nRAC\nPunture\nComponent Firm Widden File System\nMatch Legitimate Name or\nScarlet Mimic\nHilalRAT\nAPT-C-23\nBouncing Golf\nMobileOrder\nCallMe\nFayeM\nGolfSpy\nCyberFraternity\nConfigura\nTaidoor\nStolen Pencil\nGelsemium",
+    "success": true,
+    "latency_seconds": 63.64731574058533,
+    "from_cache": false,
+    "cache_key": "ea844b9c8342bcd8740cb5f155136bc9d47c1ee43026fa1b7046a87691e200a4",
+    "error_message": ""
+  },
+  "d0bd86eb84d89332567ffaf5b7125ce73180014f9a6c002d81275b48e34ab49e": {
+    "image_path": "/home/ahmad/AI/Cybersecurity-Threat-Intelligence-GraphRAG/outputs/multimodal/multimodal_threat_actor_relationship_graph.png",
+    "model": "glm-ocr:latest",
+    "text": "Threat Actor Relationship Graph (Actor-Centric Projection)\n\nMONSOON\n\nCyberAv3ngers\n\nNight Dragon\n\nGolfSpy\n\nBouncing Golf\n\nFrankenstein\n\nDragonfly 2.0\n\nDesert Scorpion\n\nPhishing\n\nSystem Network Traffic\n\nAPHC23\n\nHilalRAT\n\nMatch Legitimate Name or\n\nDNS Calibration\n\nComponent Firmware\n\nHidden File System\n\nEquation\n\nWebShell\n\nFigura\n\nThough Re\n\nBun\n\nControl\n\nUnsecured\n\nScarlet Mimic\n\nMobile Meter\n\nFakeM\n\nGelsemium\n\nStolen Pencil\n\nOperation Wocao\n```markdown\n\nThreat Actor Relationship Graph (Actor-Centric Projection)\n\nMONSOON\n\nCyberAv3ngers\n\nNight Dragon\n\nGolfSpy\n\nBouncing Golf\n\nFrankenstein\n\nDragonfly 2.0\n\nDesert Scorpion\n\nPhishing\n\nSystem Network Traffic\n\nAPHC23\n\nHilalRAT\n\nMatch Legitimate Name or\n\nDNS Calibration\n\nComponent Firmware\n\nHidden File System\n\nEquation\n\nWebShell\n\nFigura\n\nThough Re\n\nBun\n\nControl\n\nUnsecured\n\nScarlet Mimic\n\nMobile Meter\n\nFakeM\n\nGelsemium\n\nStolen Pencil\n```",
+    "success": true,
+    "latency_seconds": 75.32256484031677,
+    "from_cache": false,
+    "cache_key": "d0bd86eb84d89332567ffaf5b7125ce73180014f9a6c002d81275b48e34ab49e",
+    "error_message": ""
+  },
+  "ec00b5beeb4fd5bc3f55073bfbe44169f546e9c678b95d624efac9de4922805f": {
+    "image_path": "/home/ahmad/AI/Cybersecurity-Threat-Intelligence-GraphRAG/outputs/multimodal/multimodal_threat_actor_relationship_graph.png",
+    "model": "glm-ocr:latest",
+    "text": "Threat Actor Relationship Graph (Actor-Centric Projection)\n\nFrankenstein\n\nWingbird\nNEODYMIUM\nCostaRicto\nTaidoor\nAPT34\n\nOperation Wocao\n\nGolfSpy\n\nBouncing Golf\n\nSystem Network Configura\n\nDesert Copson\n\nAPT-C-23\n\nHilalRAT\n\nMatch Legitimate Name or ELMER\n\nDownload New Game Run\n\nSystem Driver\n\nDisable of Honeybee\n\nLokiboot\n\nGruntUP\n\nAlurus\n\nRust Fork\n\nStartup\n\nExeGate\n\nMalVerion\n\nCaterpillar\n\nQoop\n\nIPSec\n\nCloudServer\n\nCompanion\n\nAck\n\nPassive\n\nSubVerion\n\nPDF Theft\n\nEquation\n\nALLANIMER\n\nStrider\n\nSPACESHIP\n\nSHIPSHAPSTEADDE\n\nHidden File System\n\nRemsec\n\nComponent Firmware\n\nDragonfly 2.0\n\nMONSOON\n\nNight Dragon\nCharming Kitten\n\nStolen Pencil\n\nHoneybee\n\nScarlet Mimic\n\nCPAIMM\n\nMobileOrder",
+    "success": true,
+    "latency_seconds": 72.50056266784668,
+    "from_cache": false,
+    "cache_key": "ec00b5beeb4fd5bc3f55073bfbe44169f546e9c678b95d624efac9de4922805f",
+    "error_message": ""
+  }
+}
