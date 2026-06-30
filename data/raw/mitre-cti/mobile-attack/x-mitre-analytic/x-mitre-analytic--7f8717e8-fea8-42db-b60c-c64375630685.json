@@ -1,0 +1,80 @@
+{
+    "type": "bundle",
+    "id": "bundle--299412e8-866e-4ebb-b628-bd44a14b0694",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--7f8717e8-fea8-42db-b60c-c64375630685",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0661#AN1752",
+                    "external_id": "AN1752"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.379Z",
+            "name": "Analytic 1752",
+            "description": "Defender correlates a custom keyboard extension activation (optionally with TCC \u2018Full Access\u2019) or abnormal UI text-entry interception with local keylog persistence and/or small egress. Chain: capability/consent (keyboard Full Access/TCC) \u2192 intercept (keyboard commit events or repeated secure text entry edits) \u2192 persist to container \u2192 near-term egress.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "iOS"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6",
+                    "name": "iOS:unifiedlog",
+                    "channel": "Keyboard extension Full Access change or related privacy grant for <bundle_id>"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa",
+                    "name": "iOS:unifiedlog",
+                    "channel": "Secure text entry focus and editingChanged bursts not typical for the app"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c",
+                    "name": "iOS:unifiedlog",
+                    "channel": "CREATE/WRITE of keylog artifacts (keys_*.txt, inputs.db) within app/keyboard container"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "TimeWindowSeconds",
+                    "description": "Max time from intercept \u2192 persist/exfil (e.g., 5\u201360s)."
+                },
+                {
+                    "field": "MinKeyEventBurst",
+                    "description": "Minimum keyboard commit or editingChanged events (e.g., \u226510)."
+                },
+                {
+                    "field": "KeyboardFullAccessRequired",
+                    "description": "Require Full Access to elevate severity (true/false)."
+                },
+                {
+                    "field": "PersistPathRegex",
+                    "description": "Regex for keylog artifacts under container paths."
+                },
+                {
+                    "field": "ExfilDomainAllowlist",
+                    "description": "Allowlisted enterprise/analytics endpoints."
+                },
+                {
+                    "field": "UserContext",
+                    "description": "Foreground state, Focus modes, MDM policy."
+                }
+            ]
+        }
+    ]
+}

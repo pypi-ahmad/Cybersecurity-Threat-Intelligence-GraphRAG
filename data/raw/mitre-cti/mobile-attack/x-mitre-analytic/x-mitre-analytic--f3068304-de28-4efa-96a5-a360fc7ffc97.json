@@ -1,0 +1,81 @@
+{
+    "type": "bundle",
+    "id": "bundle--c5c92df8-e2c7-472c-8270-e3bb71921641",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--f3068304-de28-4efa-96a5-a360fc7ffc97",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0641#AN1716",
+                    "external_id": "AN1716"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.383Z",
+            "name": "Analytic 1716",
+            "description": "An application performs explicit cryptographic operations (e.g., symmetric/asymmetric encryption routines) on locally collected or generated data, followed by structured outbound network communication that does not align with expected application behavior, particularly when occurring in the background or without user interaction. Detection correlates crypto API usage + data staging + application state + network transmission patterns.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "Android"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "App invokes cryptographic functions (e.g., AES/RSA/KeyStore usage) on buffer data followed by encode/transform operations not tied to normal app workflows"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "App writes encoded/encrypted blobs (high entropy data) to local storage or memory buffers prior to transmission"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--55c669d9-b42a-4cf6-a38a-07161b228ce9",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "Crypto + data staging occurs while app_state=background OR device_locked=true OR no recent user interaction"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43",
+                    "name": "android:MDMLog",
+                    "channel": "App not in enterprise-approved list performing network + crypto behavior inconsistent with declared functionality"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "TimeWindow",
+                    "description": "Time correlation between crypto operation and outbound network transmission"
+                },
+                {
+                    "field": "EntropyThreshold",
+                    "description": "Threshold for detecting encoded/encrypted payloads based on entropy scoring"
+                },
+                {
+                    "field": "AllowedCryptoApps",
+                    "description": "Apps expected to perform encryption (e.g., VPNs, messaging apps)"
+                },
+                {
+                    "field": "ForegroundStateRequired",
+                    "description": "Whether encryption + transmission should only occur during user interaction"
+                },
+                {
+                    "field": "BeaconIntervalVariance",
+                    "description": "Expected jitter/interval for legitimate app traffic vs beaconing patterns"
+                }
+            ]
+        }
+    ]
+}

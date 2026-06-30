@@ -1,0 +1,80 @@
+{
+    "type": "bundle",
+    "id": "bundle--d56b17c2-2c1d-4cdd-b7d3-34b0f48c66f9",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--e13d662d-a496-4997-b26a-39e71eb17fc2",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0687#AN1797",
+                    "external_id": "AN1797"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.383Z",
+            "name": "Analytic 1797",
+            "description": "Correlates (1) application-driven modification of device security posture or monitoring capability (e.g., accessibility abuse, disabling security app components, altering monitoring configuration), (2) immediate degradation or cessation of expected telemetry sources such as mobile EDR, sensor visibility, or system monitoring, and (3) subsequent application activity continuing with reduced observability. The defender observes a causal chain where defensive visibility or enforcement is altered first, followed by continued execution under reduced monitoring conditions.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "Android"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43",
+                    "name": "android:MDMLog",
+                    "channel": "change to security-relevant device configuration or managed policy (e.g., accessibility enablement, app admin changes, security service state change) preceding telemetry degradation"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--55c669d9-b42a-4cf6-a38a-07161b228ce9",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "ecurity or monitoring application transitions to disabled, inactive, or non-reporting state while other applications remain active"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "application invokes system framework operations that alter monitoring, accessibility, or execution visibility followed by reduction in expected telemetry generation"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "TimeWindow",
+                    "description": "Correlation window between configuration change, telemetry degradation, and subsequent activity"
+                },
+                {
+                    "field": "ExpectedTelemetrySources",
+                    "description": "Baseline set of telemetry sources expected to report continuously (EDR, sensor feeds, monitoring services)"
+                },
+                {
+                    "field": "TelemetryGapThreshold",
+                    "description": "Duration or volume threshold defining abnormal loss of telemetry"
+                },
+                {
+                    "field": "AllowedAppList",
+                    "description": "Applications legitimately capable of modifying device configuration or security posture"
+                },
+                {
+                    "field": "CriticalControlSet",
+                    "description": "Set of security-relevant controls considered high-impact if altered (EDR, accessibility, admin APIs)"
+                },
+                {
+                    "field": "UplinkBytesThreshold",
+                    "description": "Outbound traffic threshold used to confirm continued activity during telemetry loss"
+                }
+            ]
+        }
+    ]
+}

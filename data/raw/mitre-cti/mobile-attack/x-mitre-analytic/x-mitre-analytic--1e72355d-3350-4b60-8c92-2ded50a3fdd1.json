@@ -1,0 +1,89 @@
+{
+    "type": "bundle",
+    "id": "bundle--c47a865b-9cf8-496b-a02d-b027cb67eb9c",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--1e72355d-3350-4b60-8c92-2ded50a3fdd1",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0670#AN1768",
+                    "external_id": "AN1768"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.376Z",
+            "name": "Analytic 1768",
+            "description": "The defender correlates managed-app data access and lifecycle context with indirect evidence of packaging or encryption prior to outbound transfer. Because direct archive/compression visibility is generally weaker on iOS, the analytic anchors on app lifecycle state, file/output effects observable by mobile EDR where available, managed app role via MDM, and downstream network uploads that closely follow creation of new large or high-entropy local artifacts. Confidence is lower when only network effects are available.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "iOS"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43",
+                    "name": "iOS:MDMLog",
+                    "channel": "Supervised managed app without expected export, backup, or sync role performs local data staging behavior followed by opaque upload activity"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--55c669d9-b42a-4cf6-a38a-07161b228ce9",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "Managed app enters background-capable execution or resumes processing immediately before archive-like file creation or upload behavior"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "Application performs bulk data transformation or packaging-like processing on collected records prior to file creation or upload"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "Application writes new large container, temp package, or high-entropy blob after clustered local data access and before outbound communication"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "TimeWindow",
+                    "description": "Correlation window between lifecycle event, local package creation, and upload"
+                },
+                {
+                    "field": "AllowedAppList",
+                    "description": "Managed apps expected to archive, export, or synchronize data"
+                },
+                {
+                    "field": "AllowedDestinationList",
+                    "description": "Approved cloud, enterprise, or sync endpoints for legitimate exports"
+                },
+                {
+                    "field": "ForegroundStateRequired",
+                    "description": "Whether packaging or export should occur only during active user interaction"
+                },
+                {
+                    "field": "ArchiveSizeThreshold",
+                    "description": "Minimum size for suspicious local package or blob"
+                },
+                {
+                    "field": "EntropyThreshold",
+                    "description": "Threshold for identifying encrypted or compressed staged output"
+                },
+                {
+                    "field": "UplinkBytesThreshold",
+                    "description": "Minimum outbound volume consistent with recently created archive"
+                }
+            ]
+        }
+    ]
+}

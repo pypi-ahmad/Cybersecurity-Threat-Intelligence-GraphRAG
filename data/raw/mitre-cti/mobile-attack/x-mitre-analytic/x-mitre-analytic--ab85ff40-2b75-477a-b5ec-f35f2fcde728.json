@@ -1,0 +1,102 @@
+{
+    "type": "bundle",
+    "id": "bundle--245520c6-3824-434c-87a0-e0e0b717d330",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--ab85ff40-2b75-477a-b5ec-f35f2fcde728",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0672#AN1770",
+                    "external_id": "AN1770"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.381Z",
+            "name": "Analytic 1770",
+            "description": "The defender correlates outbound communication from an application or service to legitimate external web platforms with mobile runtime context showing that the communication is inconsistent with the app's approved role, expected destinations, user interaction pattern, or device state. The strongest Android evidence is a managed or installed app communicating with cloud storage, social, messaging, code-hosting, or generic HTTPS web-service infrastructure shortly after background activation, protected-resource use, or local staging activity, especially when the device is locked, user interaction is absent, or the app's historical network baseline does not include that service class.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "Android"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c",
+                    "name": "VPN:MobileProxy",
+                    "channel": "Application or device component communicates with legitimate external web-service infrastructure such as cloud storage, social media, messaging, collaboration, paste, code-hosting, CDN-backed API, or generic HTTPS service in a pattern inconsistent with the app's approved network baseline, timing, or service class"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--55c669d9-b42a-4cf6-a38a-07161b228ce9",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "App communicating with external web service is backgrounded, persistent, recently awakened, or active while device is locked or without recent user interaction in a way inconsistent with expected app behavior"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "App stages, buffers, caches, or exports data locally immediately before communication with legitimate external web-service endpoints in a way inconsistent with normal sync or offline workflow"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "App uses Android framework behaviors associated with background work scheduling, network job execution, IPC/provider access, overlay or accessibility-like interaction, or unusual package visibility immediately adjacent to web-service communication"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43",
+                    "name": "android:MDMLog",
+                    "channel": "App communicating with legitimate web-service infrastructure is unmanaged, newly installed, recently updated, outside approved app list, or shows baseline drift in role, installer source, or expected capability profile"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "TimeWindow",
+                    "description": "Correlation window linking app state, resource use, staging activity, and web-service communication."
+                },
+                {
+                    "field": "AllowedAppList",
+                    "description": "Approved app identities and expected business roles vary by fleet and device group."
+                },
+                {
+                    "field": "AllowedServiceClasses",
+                    "description": "Some organizations legitimately use cloud storage, messaging, or collaboration services from mobile apps."
+                },
+                {
+                    "field": "AllowedDestinations",
+                    "description": "Expected domains, SNI values, CDNs, API endpoints, and redirectors vary by application and tenant."
+                },
+                {
+                    "field": "ForegroundStateRequired",
+                    "description": "Certain apps may legitimately communicate only in foreground, while others support background sync."
+                },
+                {
+                    "field": "RecentUserInteractionWindow",
+                    "description": "Defines how close traffic must be to user activity to be considered expected."
+                },
+                {
+                    "field": "BeaconIntervalTolerance",
+                    "description": "Recurring connection periodicity thresholds vary with push, sync, and collaboration workloads."
+                },
+                {
+                    "field": "UplinkBytesThreshold",
+                    "description": "Data volume threshold for suspicious transfer to legitimate web-service infrastructure."
+                },
+                {
+                    "field": "ExpectedBackgroundBehavior",
+                    "description": "Normal background communication differs across app categories such as mail, chat, navigation, and security tools."
+                }
+            ]
+        }
+    ]
+}

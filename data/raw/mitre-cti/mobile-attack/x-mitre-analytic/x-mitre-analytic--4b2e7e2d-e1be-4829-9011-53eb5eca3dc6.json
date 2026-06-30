@@ -1,0 +1,85 @@
+{
+    "type": "bundle",
+    "id": "bundle--f31b5479-bc8d-42ff-ba4e-49409351c0c2",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--4b2e7e2d-e1be-4829-9011-53eb5eca3dc6",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0643#AN1719",
+                    "external_id": "AN1719"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.377Z",
+            "name": "Analytic 1719",
+            "description": "From the defender view: an app registers a clipboard listener or calls ClipboardManager getters; the app is (a) foreground, (b) the default IME, or (c) abusing legacy paths. Shortly after each clipboard change, the app reads the primary clip repeatedly, optionally persists content (local file/DB) and/or exfiltrates it. We correlate: listener/clip-access \u2192 privilege/foreground confirmation \u2192 bursty reads \u2192 local write and/or network egress within a tight window.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "Android"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+                    "name": "android:logcat",
+                    "channel": "ClipboardManager (addOnPrimaryClipChangedListener|getPrimaryClip|getPrimaryClipDescription) invoked by <pkg>"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6",
+                    "name": "android:logcat",
+                    "channel": "Activity/Process state change (mFocusedApp, onResume/onPause) identifying <pkg> as foreground"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9c2fa0ae-7abc-485a-97f6-699e3b6cf9fa",
+                    "name": "android:logcat",
+                    "channel": "Default IME active or bound to <pkg> (InputMethodManager reports imeId=<pkg>)"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c",
+                    "name": "android:logcat",
+                    "channel": "CREATE/WRITE to app-writable DB/file path indicating clipboard dump (e.g., clipboard.db, clip_*.txt)"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "TimeWindowSeconds",
+                    "description": "Max time between clip access \u2192 persist/exfil (e.g., 5\u201345s)."
+                },
+                {
+                    "field": "MinReadBurst",
+                    "description": "Minimum reads per clipboard change to flag harvesting (e.g., \u22652)."
+                },
+                {
+                    "field": "PersistPathRegex",
+                    "description": "Regex for files/DBs used to stash clipboard content in app container."
+                },
+                {
+                    "field": "ExfilDomainAllowlist",
+                    "description": "Allowlisted domains to suppress false positives for analytics SDKs."
+                },
+                {
+                    "field": "ForegroundRequired",
+                    "description": "Require foreground unless app is the default IME (true/false)."
+                },
+                {
+                    "field": "UserContext",
+                    "description": "Work Profile/Developer Mode/Doze to scope alerts."
+                }
+            ]
+        }
+    ]
+}

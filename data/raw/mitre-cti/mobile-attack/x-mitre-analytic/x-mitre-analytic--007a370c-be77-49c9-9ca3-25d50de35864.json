@@ -1,0 +1,72 @@
+{
+    "type": "bundle",
+    "id": "bundle--a0499faf-ddee-49e3-9a8c-d2abb099d09f",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--007a370c-be77-49c9-9ca3-25d50de35864",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0654#AN1740",
+                    "external_id": "AN1740"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.375Z",
+            "name": "Analytic 1740",
+            "description": "Correlates unauthorized alterations to launchd configuration (LaunchDaemons/LaunchAgents plists), background execution entitlements, or sideloaded app containers with suspicious auto-start behavior during device boot or user unlock. From the defender\u2019s view this shows up as new or modified plist files in launchd directories, launchd starting binaries from non-Apple or non-AppStore locations, and apps with unexpected background modes that remain active immediately after boot/unlock.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "iOS"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--84572de3-9583-4c73-aabd-06ea88123dd8",
+                    "name": "iOS:unifiedlog",
+                    "channel": "Creation or modification of LaunchDaemon or LaunchAgent plist in /System/Library/LaunchDaemons, /Library/LaunchDaemons, or /Library/LaunchAgents"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077",
+                    "name": "iOS:unifiedlog",
+                    "channel": "launchd invocation of binary from non-Apple, non-AppStore, or sideloaded location during boot or shortly after unlock"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--613788f2-ad72-43f5-b5f7-a93e2adc70fa",
+                    "name": "iOS:unifiedlog",
+                    "channel": "Application gaining or using unexpected background execution entitlements or modes"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "JailbreakIndicators",
+                    "description": "List of filesystem paths or process names that identify intentionally jailbroken lab devices and should be handled differently."
+                },
+                {
+                    "field": "LaunchdWhitelist",
+                    "description": "Organization-specific list of allowed launchd job labels and binary paths."
+                },
+                {
+                    "field": "AllowedBackgroundModes",
+                    "description": "Per-app allow list for background execution modes (for example, VOIP, location) to reduce noise."
+                },
+                {
+                    "field": "BootUnlockWindow",
+                    "description": "Time window after boot or unlock within which unexpected launchd auto-starts are considered high risk."
+                }
+            ]
+        }
+    ]
+}

@@ -1,0 +1,88 @@
+{
+    "type": "bundle",
+    "id": "bundle--f60da691-2fb2-43e8-800f-d3e491ffd979",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--5c5225c4-2d35-431e-830d-ea1cc649c6ba",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0692#AN1804",
+                    "external_id": "AN1804"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.378Z",
+            "name": "Analytic 1804",
+            "description": "Defender observes an app/package attempting to enumerate running processes by triggering restricted process visibility mechanisms (e.g., repeated queries for running tasks/services, rapid iteration over process identifiers, or access attempts against /proc entries) that are atypical for its declared function and occur without an associated user-facing diagnostic workflow. The detection relies on correlating (1) OS/API calls or shell/system utility execution indicative of process listing or /proc traversal, (2) app privilege context (root, debug build, device owner/profile owner, accessibility/IME status), (3) background execution state, and (4) optional follow-on behaviors consistent with automated discovery (short bursts of local IPC probes, network beacons immediately after enumeration, or rapid targeting of specific high-value package/process names). The analytic should describe what is observable: repeated enumeration signals + privilege context + timing relationship, not the adversary\u2019s intent.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "Android"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+                    "name": "android:logcat",
+                    "channel": "repeated queries or dumps related to running tasks/services/process state by same package/UID (e.g., getRunningAppProcesses, running services/task inspection)"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077",
+                    "name": "android:logcat",
+                    "channel": "unexpected spikes in fork/exec/app process start events for helper utilities used for enumeration (ps, toybox/toolbox variants) from same UID"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71",
+                    "name": "auditd:SYSCALL",
+                    "channel": "attempts to read /proc/* entries at scale (openat/getdents64/readlink) or access denied for /proc traversal; correlate to app UID"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "TimeWindowSeconds",
+                    "description": "Correlation window for enumeration \u2192 follow-on activity (e.g., 60\u2013600s)."
+                },
+                {
+                    "field": "MinEnumerationSignals",
+                    "description": "Minimum count of process enumeration indicators to alert (tune by OS build and telemetry quality)."
+                },
+                {
+                    "field": "ProcTraversalThreshold",
+                    "description": "How many distinct /proc paths opened within the window counts as enumeration (e.g., \u226550)."
+                },
+                {
+                    "field": "BackgroundOnly",
+                    "description": "If true, require background state to reduce legitimate in-app diagnostics noise."
+                },
+                {
+                    "field": "AllowlistedPackages",
+                    "description": "Legitimate security/diagnostic/MDM agents expected to inspect processes."
+                },
+                {
+                    "field": "HighValueProcessNames",
+                    "description": "Process/package names of interest (e.g., security agents, banking apps) used only as enrichment, not a signature."
+                },
+                {
+                    "field": "NetworkProbePorts",
+                    "description": "Ports considered a \u2018probe/beacon\u2019 after enumeration (53/80/443/etc.)."
+                },
+                {
+                    "field": "PrivilegeEscalationGate",
+                    "description": "If true, increase severity when enumeration co-occurs with root/debuggable/jailbreak-like posture."
+                }
+            ]
+        }
+    ]
+}

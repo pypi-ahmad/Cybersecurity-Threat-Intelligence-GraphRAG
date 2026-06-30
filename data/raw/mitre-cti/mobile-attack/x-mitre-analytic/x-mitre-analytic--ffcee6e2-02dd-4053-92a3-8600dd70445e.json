@@ -1,0 +1,97 @@
+{
+    "type": "bundle",
+    "id": "bundle--4c9f8bdf-427a-4ee8-a294-449a7b17f6cd",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--ffcee6e2-02dd-4053-92a3-8600dd70445e",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0704#AN1823",
+                    "external_id": "AN1823"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.384Z",
+            "name": "Analytic 1823",
+            "description": "A legitimate-seeming application or update is installed through an expected or previously trusted path, but shortly after first run or update the application exhibits new runtime behavior, sensor use, file staging, or network communications inconsistent with its historical baseline, documented role, or prior version. The defender specifically looks for behaviors commonly introduced by compromised third-party libraries or manipulated build tooling, such as unexpected background service activation, first-seen framework use, new permissions exercised, novel network destinations, or dropped local artifacts not aligned to the app's expected function.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "Android"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--6c62144a-cd5c-401c-ada9-58c4c74cd9d2",
+                    "name": "android:MDMLog",
+                    "channel": "Managed app distribution, enterprise catalog trust, and update policy remain expected while a known package exhibits materially different post-install or post-update behavior"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--b1e0bb80-23d4-44f2-b919-7e9c54898f43",
+                    "name": "android:MDMLog",
+                    "channel": "Known application version declares, gains, or first exercises storage, communications, accessibility, advertising, analytics, overlay, or sensor-adjacent capability inconsistent with prior version baseline or business role"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--55c669d9-b42a-4cf6-a38a-07161b228ce9",
+                    "name": "android:MDMLog",
+                    "channel": "Newly installed or updated application launches background service, becomes active without recent user interaction, or executes immediately after update in a pattern inconsistent with baseline"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "Known application begins first-seen or expanded use of account services, accessibility, content providers, dynamic loading, package services, WebView bridges, crypto/network APIs, or advertising/telemetry-adjacent framework behavior after install or update"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "TimeWindow",
+                    "description": "Maximum span between install/update or first launch and the first suspicious behavior drift."
+                },
+                {
+                    "field": "AllowedAppList",
+                    "description": "Apps legitimately expected to add services, libraries, or destinations because of approved releases."
+                },
+                {
+                    "field": "AllowedVersionChangeWindow",
+                    "description": "Grace period after an approved release during which limited behavior drift may be expected."
+                },
+                {
+                    "field": "CapabilityDriftThreshold",
+                    "description": "Threshold for how many new permissions or capabilities are tolerated before behavior is considered suspicious."
+                },
+                {
+                    "field": "SensorDriftThreshold",
+                    "description": "Threshold for newly used sensors or privacy-sensitive resources that are tolerated for a known app."
+                },
+                {
+                    "field": "ForegroundStateRequired",
+                    "description": "Whether certain framework or sensor behaviors should only be treated as suspicious when they occur without visible user interaction."
+                },
+                {
+                    "field": "RecentUserInteractionWindow",
+                    "description": "Time threshold for distinguishing autonomous post-update execution from normal first-run user activity."
+                },
+                {
+                    "field": "DestinationAllowList",
+                    "description": "Expected domains, CDNs, telemetry services, or APIs associated with approved app updates and known SDKs."
+                },
+                {
+                    "field": "BehaviorBaselinePopulation",
+                    "description": "Devices, versions, or user cohorts used to define normal behavior for the app."
+                }
+            ]
+        }
+    ]
+}

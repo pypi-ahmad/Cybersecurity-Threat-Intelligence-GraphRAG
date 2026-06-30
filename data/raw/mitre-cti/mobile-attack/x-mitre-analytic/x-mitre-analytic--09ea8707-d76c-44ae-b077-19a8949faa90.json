@@ -1,0 +1,72 @@
+{
+    "type": "bundle",
+    "id": "bundle--83c47ea7-f11e-4605-b632-754b78b39af2",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--09ea8707-d76c-44ae-b077-19a8949faa90",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0694#AN1807",
+                    "external_id": "AN1807"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.375Z",
+            "name": "Analytic 1807",
+            "description": "Correlates (1) abnormal application or system resource resolution behavior (e.g., library loading, path resolution, or intent redirection), (2) execution of code or resources not aligned with the originating application\u2019s package identity or expected runtime context, and (3) follow-on execution or network activity originating from the hijacked flow. The defender observes a causal chain where execution is redirected from an expected code path to an alternate resource or payload, resulting in execution under a trusted context but with untrusted origin.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "Android"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "application launches or executes code where loaded library or component path does not match application package path or expected signing context"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--235b7491-2d2b-4617-9a52-3c0783680f71",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "application loads executable or library from external or writable directory (e.g., /sdcard/, app cache) prior to execution"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "application execution triggered with unexpected parent context or via indirect invocation (intent redirection or component hijack)"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "TimeWindow",
+                    "description": "Correlation window between abnormal resource loading and execution/network activity"
+                },
+                {
+                    "field": "AllowedLibraryPaths",
+                    "description": "Baseline of expected library/resource load paths per application"
+                },
+                {
+                    "field": "TrustedSignatureList",
+                    "description": "Trusted signing identities for application components"
+                },
+                {
+                    "field": "AllowedAppList",
+                    "description": "Applications allowed to dynamically load code or use external resources"
+                }
+            ]
+        }
+    ]
+}

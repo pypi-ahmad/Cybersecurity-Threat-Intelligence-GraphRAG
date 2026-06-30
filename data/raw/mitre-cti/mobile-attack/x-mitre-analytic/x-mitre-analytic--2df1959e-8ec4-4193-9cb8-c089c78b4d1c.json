@@ -1,0 +1,84 @@
+{
+    "type": "bundle",
+    "id": "bundle--e766f7b9-14fc-4062-8f77-4397a4b59570",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--2df1959e-8ec4-4193-9cb8-c089c78b4d1c",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0637#AN1711",
+                    "external_id": "AN1711"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.376Z",
+            "name": "Analytic 1711",
+            "description": "The defender correlates foreground service start or promotion activity with persistent-notification presentation, long-lived application execution, and continued access to while-in-use sensors or network activity outside expected user-driven context. The analytic looks for an application invoking foreground service APIs, sustaining a foreground state longer than expected for its declared role, and retaining camera, microphone, location, or other sensor access while the device is locked, the app lacks recent interaction, or the notification identity/function does not match the application\u2019s behavior.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "Android"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "Application calls startForegroundService() or startForeground() / ServiceCompat.startForeground() and transitions to persistent foreground-service execution at the start of the chain"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--55c669d9-b42a-4cf6-a38a-07161b228ce9",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "Persistent foreground-service notification is created, updated, or remains visible while app behavior or notification identity is inconsistent with declared function during the persistence interval"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--56c2b384-77f8-461f-a71a-76f7888ebfb6",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "Foreground service continues accessing camera, microphone, location, or other while-in-use sensors after service promotion and outside recent user interaction"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "AllowedAppList",
+                    "description": "Apps legitimately expected to run foreground services such as navigation, fitness, calling, media playback, enterprise VPN, accessibility, or device-management apps"
+                },
+                {
+                    "field": "AllowedServiceTypes",
+                    "description": "Approved foreground service types and role-to-type mappings, especially for Android 14+ and later"
+                },
+                {
+                    "field": "ForegroundDurationThreshold",
+                    "description": "Duration a foreground service may legitimately remain active before suspicion increases"
+                },
+                {
+                    "field": "SensorAfterPromotionWindow",
+                    "description": "Maximum expected delay between service promotion and sensor activation for legitimate workflows"
+                },
+                {
+                    "field": "NotificationMismatchPatterns",
+                    "description": "Patterns indicating misleading or impersonating foreground notifications, such as benign-looking text or mismatched app function"
+                },
+                {
+                    "field": "RecentInteractionThreshold",
+                    "description": "How recently the user must have interacted with the app for sensor or network activity to be considered expected"
+                },
+                {
+                    "field": "UplinkBytesThreshold",
+                    "description": "Minimum sustained outbound volume or beacon frequency during persistent foreground execution"
+                }
+            ]
+        }
+    ]
+}

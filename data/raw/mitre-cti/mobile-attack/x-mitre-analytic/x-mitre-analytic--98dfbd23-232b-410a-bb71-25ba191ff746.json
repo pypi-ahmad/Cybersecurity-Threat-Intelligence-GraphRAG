@@ -1,0 +1,94 @@
+{
+    "type": "bundle",
+    "id": "bundle--d357c9b9-f5d9-4e59-9186-88aaeb1fae22",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--98dfbd23-232b-410a-bb71-25ba191ff746",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0636#AN1710",
+                    "external_id": "AN1710"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.380Z",
+            "name": "Analytic 1710",
+            "description": "Defender observes an app (package/UID) repeatedly querying device networking context APIs (Wi-Fi scan results/current SSID/BSSID, Bluetooth device discovery, or cellular tower lists) at a rate or timing inconsistent with the app\u2019s normal UX, often while backgrounded. Correlate API calls with permission usage (fine location, nearby devices/Bluetooth) and concurrent connectivity probes (DNS lookups/ARP/port reachability) to distinguish automated discovery from user-initiated settings checks. The detection is based on observed API execution + permission use + rate/sequence, not the specific API method name.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "Android"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--85a533a4-5fa4-4dba-b45d-f0717bedd6e6",
+                    "name": "android:appops",
+                    "channel": "ACCESS_FINE_LOCATION|NEARBY_DEVICES|BLUETOOTH_SCAN used in close proximity to network-context queries"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+                    "name": "android:logcat",
+                    "channel": "wifiservice startScan / scanResults retrieved repeatedly or by unexpected package"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+                    "name": "android:logcat",
+                    "channel": "bluetoothmanager startDiscovery / getBondedDevices / scan callback bursts by package"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+                    "name": "android:logcat",
+                    "channel": "telephony cell info enumeration bursts (neighboring/all cell info) by package"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c",
+                    "name": "NSM:Flow",
+                    "channel": "burst of DNS queries/connection attempts to RFC1918 or local gateway immediately after scans"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "TimeWindowSeconds",
+                    "description": "Correlation window to link scan/enumeration API usage with subsequent probes (e.g., 30\u2013300s)."
+                },
+                {
+                    "field": "MinScanCalls",
+                    "description": "Minimum number of scan/enumeration calls per window before flagging (e.g., \u22653 Wi-Fi scans / 5 min)."
+                },
+                {
+                    "field": "MinUniqueTargets",
+                    "description": "For Bluetooth/cell, minimum unique devices/towers observed per window (helps avoid single-device noise)."
+                },
+                {
+                    "field": "BackgroundOnly",
+                    "description": "Require app to be backgrounded during discovery to suppress legitimate UI-driven network selection."
+                },
+                {
+                    "field": "AllowlistedPackages",
+                    "description": "Packages expected to scan (system settings, Wi-Fi managers, MDM, enterprise connectivity tools)."
+                },
+                {
+                    "field": "LocationPermissionRequired",
+                    "description": "If true, require AppOps noteOp for fine location/nearby devices to reduce false positives."
+                },
+                {
+                    "field": "LocalProbeCIDRs",
+                    "description": "CIDR ranges considered 'local discovery' targets (e.g., 192.168.0.0/16, 10.0.0.0/8)."
+                }
+            ]
+        }
+    ]
+}

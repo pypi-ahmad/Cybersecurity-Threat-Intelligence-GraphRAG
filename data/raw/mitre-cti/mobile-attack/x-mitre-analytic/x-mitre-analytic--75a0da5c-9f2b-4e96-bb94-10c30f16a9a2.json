@@ -1,0 +1,80 @@
+{
+    "type": "bundle",
+    "id": "bundle--395a6f81-b5da-458d-be69-5e483bc80e7c",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--75a0da5c-9f2b-4e96-bb94-10c30f16a9a2",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0644#AN1721",
+                    "external_id": "AN1721"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.378Z",
+            "name": "Analytic 1721",
+            "description": "From the defender view: a sandboxed process receives/creates a high-entropy Mach-O/bundle or encrypted segment, performs in-memory decrypt/unpack (mmap/mprotect RW\u2192RX or RWX), optionally drops a transient image in app-writable dirs, then loads it through dyld/dlopen or spawns it. We correlate: (1) opaque blob write/arrival \u2192 (2) kernel memory protection changes \u2192 (3) dyld/dlopen from app-writable path or posix_spawn of a recently created image \u2192 (4) (optional) code-sign evaluation anomalies for the new image.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "iOS"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c",
+                    "name": "iOS:unifiedlog",
+                    "channel": "Create/write of high-entropy Mach-O/bundle or generic blob in /var/mobile/Containers/Data/Application/<GUID>/(tmp|Library/Caches)/"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+                    "name": "iOS:unifiedlog",
+                    "channel": "mmap/mprotect transitions to PROT_EXEC for pages associated with recently written files"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1",
+                    "name": "iOS:unifiedlog",
+                    "channel": "dlopen/image load from app-writable path (tmp, Caches) outside bundled resources"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "TimeWindowSeconds",
+                    "description": "Correlation window from write\u2192rwx\u2192load/exec (e.g., 5\u201345s)."
+                },
+                {
+                    "field": "PayloadEntropyThreshold",
+                    "description": "Entropy to flag packed blobs (e.g., \u2265 7.3)."
+                },
+                {
+                    "field": "RWXPageMinKB",
+                    "description": "Minimum RWX allocation size (e.g., \u2265 32KB)."
+                },
+                {
+                    "field": "KnownJITAllowlist",
+                    "description": "Bundle IDs legitimately using JIT to avoid RWX false positives."
+                },
+                {
+                    "field": "WritableLoadPathRegex",
+                    "description": "Regex for app-writable load paths (tmp, Caches) outside app bundle."
+                },
+                {
+                    "field": "UnsignedExecPolicy",
+                    "description": "Tuning if enterprise/dev provisioning allows non-App Store binaries."
+                }
+            ]
+        }
+    ]
+}

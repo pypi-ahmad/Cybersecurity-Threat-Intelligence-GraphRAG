@@ -1,0 +1,90 @@
+{
+    "type": "bundle",
+    "id": "bundle--5607fe95-3c1e-4f37-a99e-39ac75ca5315",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--739bd746-e98b-45cb-8bc6-3c8876745b4a",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0720#AN1852",
+                    "external_id": "AN1852"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.378Z",
+            "name": "Analytic 1852",
+            "description": "Defender correlates a sandboxed app downloading or receiving opaque/encoded blobs, writing high-entropy content into container/tmp, performing decode/decompress/reassembly, and then executing/loaded as Mach-O or bundle (dlopen) or leveraging JIT/RWX pages to run the decoded payload. Sequence: opaque download or IPC \u2192 high-entropy writes/split-file bursts \u2192 decode/unarchive \u2192 new Mach-O/bundle in tmp \u2192 dlopen/posix_spawn or RWX region activity.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "iOS"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c",
+                    "name": "iOS:unifiedlog",
+                    "channel": "NSFileHandle/NSFileManager writes creating high-entropy files within app container (/var/mobile/Containers/Data/Application/<GUID>/tmp|Library/Caches)"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--1887a270-576a-4049-84de-ef746b2572d6",
+                    "name": "iOS:unifiedlog",
+                    "channel": "Code signing validation events referencing newly written local Mach-O/bundle prior to exec or dlopen"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1",
+                    "name": "iOS:unifiedlog",
+                    "channel": "dyld: dlopen/dyld_cache load from non-standard app-writable path"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--3772e279-27d6-477a-9fe3-c6beb363594c",
+                    "name": "iOS:unifiedlog",
+                    "channel": "Per-app VPN flow logging indicating opaque/archived payload transfer preceding local decode"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+                    "name": "iOS:unifiedlog",
+                    "channel": "mmap/mprotect transitions to PROT_EXEC for pages associated with recently written files"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "TimeWindowSeconds",
+                    "description": "Max interval to link write\u2192decode\u2192load/exec (e.g., 5\u201345s depending on device and iOS version)."
+                },
+                {
+                    "field": "PayloadEntropyThreshold",
+                    "description": "Entropy threshold to consider a file obfuscated/packed (e.g., \u2265 7.3)."
+                },
+                {
+                    "field": "SplitWriteBurstMin",
+                    "description": "Minimum count of small sequential writes to flag reassembly behaviors."
+                },
+                {
+                    "field": "AppContainerPaths",
+                    "description": "Container subpaths to monitor (tmp, Library/Caches, Documents) vary by policy."
+                },
+                {
+                    "field": "KnownGoodBundles",
+                    "description": "Allowlist of legitimate dynamically loaded bundles/plugins to reduce FPs."
+                },
+                {
+                    "field": "PerAppVPNAllowlist",
+                    "description": "Known enterprise services carrying opaque archives to avoid false alerts."
+                }
+            ]
+        }
+    ]
+}

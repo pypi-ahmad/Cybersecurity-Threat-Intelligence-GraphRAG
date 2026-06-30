@@ -1,0 +1,912 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>MASTER_LEARNING_HANDBOOK</title>
+  <style>
+    @page { size: A4; margin: 18mm 14mm 18mm 14mm; }
+    body { font-family: 'DejaVu Sans', Arial, sans-serif; color: #111; line-height: 1.45; font-size: 10.5pt; }
+    h1, h2, h3, h4 { line-height: 1.2; margin-top: 1.15em; margin-bottom: 0.45em; }
+    h1 { font-size: 20pt; page-break-after: avoid; }
+    h2 { font-size: 15pt; page-break-after: avoid; }
+    h3 { font-size: 12.5pt; page-break-after: avoid; }
+    p, li { orphans: 3; widows: 3; }
+    ul, ol { margin-top: 0.35em; margin-bottom: 0.55em; }
+    pre, code { font-family: 'DejaVu Sans Mono', 'Consolas', monospace; }
+    pre { background: #f7f7f8; border: 1px solid #ddd; border-radius: 4px; padding: 9px; overflow-x: auto; page-break-inside: avoid; }
+    code { background: #f1f3f5; padding: 0.12em 0.24em; border-radius: 3px; }
+    table { border-collapse: collapse; width: 100%; margin: 0.6em 0 1em 0; font-size: 9.5pt; }
+    th, td { border: 1px solid #cfcfcf; padding: 5px 6px; vertical-align: top; }
+    th { background: #f5f7fb; text-align: left; }
+    blockquote { border-left: 3px solid #bbb; padding-left: 10px; color: #444; }
+    hr { border: none; border-top: 1px solid #ddd; margin: 1em 0; }
+    img { max-width: 100%; }
+    .page-break { page-break-before: always; }
+  </style>
+</head>
+<body>
+<h1 id="master-learning-handbook-cybersecurity-threat-intelligence-graphrag">📘 MASTER LEARNING HANDBOOK: Cybersecurity Threat Intelligence GraphRAG</h1>
+<blockquote>
+<p>Evidence policy: this handbook is strictly grounded in repository files and local on-disk artifacts. No runtime claims are inferred beyond what is explicitly present in code, configs, scripts, notebooks, and saved outputs.</p>
+</blockquote>
+<hr />
+<h2 id="module-1-theoretical-foundations-architecture">🌐 Module 1: Theoretical Foundations &amp; Architecture</h2>
+<h3 id="11-cs-theory-definitions-with-concrete-implementation-anchors">1.1 CS Theory &amp; Definitions (with concrete implementation anchors)</h3>
+<table>
+<thead>
+<tr>
+<th>Concept</th>
+<th>Definition</th>
+<th>Exact Repository Implementation</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Object-Oriented Programming (OOP)</td>
+<td>Organizing behavior and state into classes/objects.</td>
+<td><code>ThreatKnowledgeGraph</code> in <code>src/graph_builder.py</code>, <code>GraphRAGRetriever</code> in <code>src/retrieval.py</code>, <code>ThreatIntelAssistant</code> in <code>src/agentic_rag.py</code>, <code>PineconeRetriever</code> in <code>src/pinecone_retriever.py</code>, <code>ChromaRetriever</code> in <code>src/chroma_retriever.py</code>.</td>
+</tr>
+<tr>
+<td>Functional decomposition</td>
+<td>Breaking logic into deterministic functions with explicit I/O.</td>
+<td>Metrics functions in <code>src/evaluator.py</code> (<code>precision_at_k</code>, <code>recall_at_k</code>, <code>ndcg_at_k</code>, <code>bleu_score</code>, etc.), utility extractors in <code>src/utils.py</code> (<code>extract_cves_from_text</code>, <code>flatten_kill_chain_phases</code>, etc.).</td>
+</tr>
+<tr>
+<td>Directed graph model</td>
+<td>Graph where edges have direction (<code>u -&gt; v</code>) and semantics.</td>
+<td><code>self.graph = nx.DiGraph()</code> in <code>src/graph_builder.py</code>; relationship edges are inserted via <code>_add_relationship_edge</code>.</td>
+</tr>
+<tr>
+<td>Graph community detection</td>
+<td>Partitioning a graph into dense subgraphs for global signals.</td>
+<td><code>louvain_communities(...)</code> in <code>ThreatKnowledgeGraph.detect_communities</code> (<code>src/graph_builder.py</code>).</td>
+</tr>
+<tr>
+<td>Retrieval-Augmented Generation (RAG)</td>
+<td>Retrieve evidence first, then condition generation on that context.</td>
+<td><code>GraphRAGRetriever.build_context_text(...)</code> -&gt; <code>OllamaGenerator.generate(...)</code> path in <code>src/section_runners.py</code> and <code>src/retrieval.py</code>.</td>
+</tr>
+<tr>
+<td>GraphRAG (local + global)</td>
+<td>RAG that combines local neighborhood expansion and global corpus/community summaries.</td>
+<td><code>search_local</code>, <code>search_global</code>, <code>search_hybrid</code> in <code>src/retrieval.py</code>; <code>community_summaries</code> and <code>local_subgraph</code> in <code>src/graph_builder.py</code>.</td>
+</tr>
+<tr>
+<td>Agentic workflow / finite-state control</td>
+<td>Explicit state machine with conditional transitions and retries.</td>
+<td><code>StateGraph(RAGState)</code> in <code>src/agentic_rag.py</code>; nodes include <code>retrieval_grader</code>, <code>retry_retrieval</code>, <code>hallucination_detection</code>, <code>retry_generation</code>.</td>
+</tr>
+<tr>
+<td>Typed state contract</td>
+<td>Shared state schema for deterministic graph-node communication.</td>
+<td><code>class RAGState(TypedDict)</code> in <code>src/agentic_rag.py</code> with keys like <code>query</code>, <code>strategy</code>, <code>attempt</code>, <code>retrieval_quality</code>, <code>judge</code>.</td>
+</tr>
+<tr>
+<td>Dense retrieval</td>
+<td>Semantic nearest-neighbor search in embedding space.</td>
+<td>Embeddings from <code>OllamaEmbedder</code> (<code>src/embeddings.py</code>) + vector query through <code>ChromaRetriever.query</code> / <code>PineconeRetriever.query</code>.</td>
+</tr>
+<tr>
+<td>Sparse retrieval (BM25)</td>
+<td>Lexical relevance scoring with term frequency and inverse document frequency.</td>
+<td><code>BM25SparseRetriever</code> in <code>src/sparse_retriever_bm25.py</code> (<code>k1=1.5</code>, <code>b=0.75</code>).</td>
+</tr>
+<tr>
+<td>Rank fusion</td>
+<td>Combining ranked lists from multiple retrievers.</td>
+<td><code>reciprocal_rank_fusion(...)</code> and <code>linear_score_fusion(...)</code> in <code>src/dense_sparse_fusion.py</code>.</td>
+</tr>
+<tr>
+<td>RRF (Reciprocal Rank Fusion)</td>
+<td>Score each item by <code>1/(k+rank)</code> and sum across retrievers.</td>
+<td><code>rrf_k=60</code> default in <code>reciprocal_rank_fusion</code> (<code>src/dense_sparse_fusion.py</code>).</td>
+</tr>
+<tr>
+<td>OCR pipeline</td>
+<td>Convert image text into machine-readable text to expand retrievable context.</td>
+<td><code>GLMOCRClient.extract_text</code> in <code>src/ocr_glm.py</code>, cache at <code>outputs/multimodal/glm_ocr_cache.json</code>.</td>
+</tr>
+<tr>
+<td>Multimodal RAG</td>
+<td>Retrieval + reasoning over text plus non-text assets (images/tables).</td>
+<td><code>MultimodalThreatIntelAssistant</code> (<code>src/multimodal_rag_pipeline.py</code>) and <code>VisionMultimodalThreatIntelAssistant</code> (<code>src/vision_multimodal_rag_pipeline.py</code>).</td>
+</tr>
+<tr>
+<td>Fallback routing</td>
+<td>Retry with alternate model when primary model call fails.</td>
+<td><code>OllamaVisionGenerator.generate</code> tries <code>primary_model</code> then <code>fallback_model</code> in <code>src/llm.py</code>.</td>
+</tr>
+<tr>
+<td>LLM-as-a-Judge</td>
+<td>Model-generated scalar quality assessments under a rubric.</td>
+<td><code>GraniteLLMJudge.score(...)</code> returns <code>JudgeScores</code> with <code>groundedness</code>, <code>relevance</code>, <code>completeness</code>, <code>hallucination_risk</code>, <code>overall_quality</code> (<code>src/llm.py</code>).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-canonical-domain-model-in-this-project">1.2 Canonical domain model in this project</h3>
+<p>Exact STIX-to-canonical mapping in <code>src/utils.py</code> (<code>CANONICAL_STIX_TO_ENTITY</code>):</p>
+<ul>
+<li><code>intrusion-set -&gt; Threat Actor</code></li>
+<li><code>malware -&gt; Malware</code></li>
+<li><code>vulnerability -&gt; Vulnerability</code></li>
+<li><code>campaign -&gt; Campaign</code></li>
+<li><code>tool -&gt; Tool</code></li>
+<li><code>attack-pattern -&gt; Technique</code></li>
+<li><code>identity -&gt; Organization</code></li>
+</ul>
+<p>Graph-specific synthetic CVE nodes are created in <code>ThreatKnowledgeGraph._add_cve_nodes_and_edges</code> (<code>src/graph_builder.py</code>) with IDs like <code>cve::CVE-2024-12345</code>.</p>
+<h3 id="13-system-topology-ascii">1.3 System Topology (ASCII)</h3>
+<pre><code class="language-text">                           +-------------------------------+
+                           | data/raw/mitre-cti (STIX)     |
+                           +---------------+---------------+
+                                           |
+                                           v
++----------------------+       +---------------------------+
+| src/ingestion.py     | ----&gt; | src/chunking.py           |
+| MITRECTIIngestor     |       | chunk_stix_objects        |
++----------------------+       +-------------+-------------+
+                                              |
+                                              v
+                                   +------------------------+
+                                   | src/embeddings.py      |
+                                   | OllamaEmbedder         |
+                                   +-----------+------------+
+                                               |
+                      +------------------------+------------------------+
+                      |                                                 |
+                      v                                                 v
+          +----------------------------+                    +----------------------------+
+          | src/chroma_retriever.py    |                    | src/pinecone_retriever.py  |
+          | local vector backend       |                    | managed vector backend      |
+          +--------------+-------------+                    +--------------+-------------+
+                         |                                                 |
+                         +-------------------+-----------------------------+
+                                             v
+                                   +------------------------+
+                                   | src/retrieval.py       |
+                                   | GraphRAGRetriever      |
+                                   +-----------+------------+
+                                               |
+                          +--------------------+--------------------+
+                          |                                         |
+                          v                                         v
+         +----------------------------------+         +----------------------------------+
+         | src/agentic_rag.py               |         | src/hybrid_dense_sparse_pipeline |
+         | LangGraph state machine          |         | BM25 + fusion + graph expansion  |
+         +----------------------------------+         +----------------------------------+
+                          |                                         |
+                          +--------------------+--------------------+
+                                               v
+                                  +-------------------------+
+                                  | src/llm.py              |
+                                  | Generator + Judge       |
+                                  +-----------+-------------+
+                                              |
+                                +-------------+--------------------+
+                                |                                  |
+                                v                                  v
+               +--------------------------------+   +--------------------------------------+
+               | src/multimodal_rag_pipeline.py |   | src/vision_multimodal_rag_pipeline.py|
+               | OCR-enhanced multimodal RAG    |   | image-grounded vision multimodal RAG |
+               +--------------------------------+   +--------------------------------------+
+                                              |
+                                              v
+                                  +-------------------------+
+                                  | src/evaluator.py        |
+                                  | metric aggregation      |
+                                  +-----------+-------------+
+                                              |
+                                              v
+             +----------------------------------------------------------------+
+             | evaluations/*.json, evaluations/*.csv, outputs/*.png/*.csv    |
+             +----------------------------------------------------------------+
+</code></pre>
+<h3 id="14-technology-stack-with-exact-runtime-knobs">1.4 Technology stack with exact runtime knobs</h3>
+<h4 id="runtimeconfig-values-exact">Runtime/config values (exact)</h4>
+<p>From <code>.env.example</code> and <code>src/settings.py</code>:</p>
+<ul>
+<li><code>OLLAMA_BASE_URL=http://127.0.0.1:11434</code></li>
+<li><code>EMBEDDING_MODEL=qwen3-embedding:4b</code></li>
+<li><code>GENERATOR_MODEL=granite4.1:8b</code></li>
+<li><code>JUDGE_MODEL=granite4.1:8b</code></li>
+<li><code>OCR_MODEL=glm-ocr:latest</code></li>
+<li><code>VISION_MODEL_PRIMARY=qwen3.5:4b</code></li>
+<li><code>VISION_MODEL_FALLBACK=qwen3.5:9b</code></li>
+<li><code>OLLAMA_TIMEOUT_SECONDS=240</code></li>
+<li><code>OLLAMA_KEEP_ALIVE_GENERATION=30m</code></li>
+<li><code>OLLAMA_KEEP_ALIVE_EMBEDDING=0s</code></li>
+<li><code>GENERATION_MAX_TOKENS=512</code></li>
+<li><code>JUDGE_MAX_TOKENS=256</code></li>
+<li><code>VISION_MAX_TOKENS=512</code></li>
+<li><code>VISION_NUM_CTX=16384</code></li>
+<li><code>VISION_CONTEXT_MAX_CHARS=12000</code></li>
+<li><code>OCR_TIMEOUT_SECONDS=180</code></li>
+<li><code>OCR_CACHE_ENABLED=true</code></li>
+<li><code>ATTACK_DOMAINS=enterprise,mobile,ics</code></li>
+<li><code>RETRIEVAL_K=10</code></li>
+<li><code>DEFAULT_GRAPH_HOPS=2</code></li>
+<li><code>MAX_CONTEXT_ITEMS=18</code></li>
+<li><code>PINECONE_INDEX_NAME=cybersecurity-cti-graphrag</code></li>
+<li><code>PINECONE_NAMESPACE=threat-intel</code></li>
+<li><code>PINECONE_CLOUD=aws</code></li>
+<li><code>PINECONE_REGION=us-east-1</code></li>
+</ul>
+<h4 id="library-roles-from-pyprojecttoml-code">Library roles (from <code>pyproject.toml</code> + code)</h4>
+<table>
+<thead>
+<tr>
+<th>Library/Tool</th>
+<th>Exact role in this repo</th>
+<th>Parameterization visible in code</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>langgraph</code></td>
+<td>Agentic state graph orchestration</td>
+<td><code>StateGraph(RAGState)</code> in <code>src/agentic_rag.py</code>; conditional edges for retries/finalization.</td>
+</tr>
+<tr>
+<td><code>networkx</code> + <code>python-louvain</code></td>
+<td>Directed CTI graph + community detection</td>
+<td><code>nx.DiGraph()</code> and <code>louvain_communities(..., seed=SETTINGS.random_seed)</code> in <code>src/graph_builder.py</code>.</td>
+</tr>
+<tr>
+<td><code>chromadb</code></td>
+<td>Local persistent vector index</td>
+<td>Collection metadata <code>{"hnsw:space": "cosine"}</code> in <code>src/chroma_retriever.py</code>.</td>
+</tr>
+<tr>
+<td><code>pinecone</code></td>
+<td>Managed vector index</td>
+<td><code>ServerlessSpec(cloud=SETTINGS.pinecone_cloud, region=SETTINGS.pinecone_region)</code> in <code>src/pinecone_retriever.py</code>.</td>
+</tr>
+<tr>
+<td><code>httpx</code></td>
+<td>Ollama API client transport</td>
+<td><code>/api/embed</code>, <code>/api/generate</code>, <code>/api/chat</code> calls in <code>src/embeddings.py</code> and <code>src/llm.py</code>.</td>
+</tr>
+<tr>
+<td><code>ollama</code> CLI/API</td>
+<td>Embedding, generation, OCR, vision inference backend</td>
+<td>OCR uses <code>subprocess.run(["ollama", "run", model, prompt])</code> in <code>src/ocr_glm.py</code>.</td>
+</tr>
+<tr>
+<td><code>scikit-learn</code></td>
+<td>NDCG metric implementation</td>
+<td><code>ndcg_score</code> in <code>src/evaluator.py</code>.</td>
+</tr>
+<tr>
+<td><code>nltk</code>, <code>rouge-score</code>, <code>bert-score</code></td>
+<td>Generation metrics</td>
+<td>BLEU/METEOR/ROUGE/BERTScore functions in <code>src/evaluator.py</code>.</td>
+</tr>
+<tr>
+<td><code>matplotlib</code>, <code>seaborn</code>, <code>pandas</code></td>
+<td>Reporting plots and tabular outputs</td>
+<td>Used by notebooks and <code>scripts/run_full_pipeline.py</code>.</td>
+</tr>
+<tr>
+<td><code>pydantic</code>, <code>pydantic-settings</code></td>
+<td>Typed runtime config loading</td>
+<td><code>class Settings(BaseSettings)</code> in <code>src/settings.py</code> with <code>.env</code> support.</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="module-2-strict-repository-tour-mapping">📂 Module 2: Strict Repository Tour &amp; Mapping</h2>
+<h3 id="21-disk-snapshot-current-repository-state">2.1 Disk snapshot (current repository state)</h3>
+<p>From static filesystem scan:</p>
+<ul>
+<li>Total files on disk under repo root: <strong>95,164</strong></li>
+<li>Approximate size: <strong>7.1G</strong></li>
+<li>Largest trees by file count:</li>
+<li><code>.venv</code>: 58,180 files</li>
+<li><code>data</code>: 36,509 files</li>
+<li><code>.git</code>: 180 files</li>
+<li><code>chroma_db</code>: 116 files</li>
+<li>Git-tracked project files: <strong>124</strong> (<code>git ls-files</code> snapshot)</li>
+</ul>
+<h3 id="22-comprehensive-mapping-location-all-files-all-directories">2.2 Comprehensive mapping location (all files + all directories)</h3>
+<p>The full required table with columns:</p>
+<ul>
+<li><code>File/Directory Path</code></li>
+<li><code>Primary Responsibility</code></li>
+<li><code>Key Classes/Functions Exported</code></li>
+<li><code>Actual Configurations/Variables Defined</code></li>
+</ul>
+<p>is provided in:</p>
+<ul>
+<li><code>docs/MASTER_FILE_APPENDIX_ALL_ON_DISK.md</code></li>
+</ul>
+<p>This appendix includes <strong>every directory and every file currently on disk</strong>.</p>
+<h3 id="23-core-project-map-high-signal-subset">2.3 Core project map (high-signal subset)</h3>
+<table>
+<thead>
+<tr>
+<th>File/Directory Path</th>
+<th>Primary Responsibility</th>
+<th>Key Classes/Functions Exported</th>
+<th>Actual Configurations/Variables Defined</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>src/settings.py</code></td>
+<td>Central runtime settings contract</td>
+<td><code>Settings</code>, <code>SETTINGS</code></td>
+<td>model names, retrieval knobs, Pinecone defaults, chunking params</td>
+</tr>
+<tr>
+<td><code>src/utils.py</code></td>
+<td>Shared constants, paths, parsing</td>
+<td><code>ensure_dirs</code>, <code>validate_attack_domains</code>, <code>stix_object_to_text</code>, etc.</td>
+<td><code>CANONICAL_STIX_TO_ENTITY</code>, <code>SUPPORTED_STIX_TYPES</code>, regex patterns</td>
+</tr>
+<tr>
+<td><code>src/ingestion.py</code></td>
+<td>MITRE CTI clone/pull + load + dedupe</td>
+<td><code>MITRECTIIngestor</code>, <code>load_mitre_cti_bundle</code></td>
+<td>repo URL, domain path map usage, dedupe rules</td>
+</tr>
+<tr>
+<td><code>src/chunking.py</code></td>
+<td>STIX -&gt; chunk records transformation</td>
+<td><code>chunk_stix_objects</code>, <code>prepare_chunks_from_mitre</code></td>
+<td><code>chunk_size_chars</code>, <code>chunk_overlap_chars</code>, metadata schema</td>
+</tr>
+<tr>
+<td><code>src/graph_builder.py</code></td>
+<td>Threat graph build/query/persist</td>
+<td><code>ThreatKnowledgeGraph</code>, <code>CTIGraphBuilder</code></td>
+<td>CVE-node edge rule, community min size, graph stats schema</td>
+</tr>
+<tr>
+<td><code>src/retrieval.py</code></td>
+<td>Local/global/hybrid GraphRAG</td>
+<td><code>GraphRAGRetriever</code>, <code>retrieval_bundle_to_dict</code></td>
+<td>context template sections, top_k/hops/community parameters</td>
+</tr>
+<tr>
+<td><code>src/agentic_rag.py</code></td>
+<td>LangGraph state machine + corrective routing</td>
+<td><code>ThreatIntelAssistant</code>, <code>AgenticRAGPipeline</code>, <code>query_cti</code></td>
+<td>thresholds: retrieval <code>&lt;0.45</code>, judge gate (<code>overall&gt;=0.65</code>, <code>groundedness&gt;=0.60</code>, <code>hallucination&lt;=0.45</code>)</td>
+</tr>
+<tr>
+<td><code>src/sparse_retriever_bm25.py</code></td>
+<td>Lexical BM25 retrieval</td>
+<td><code>BM25SparseRetriever</code>, <code>SparseHit</code></td>
+<td>BM25 <code>k1=1.5</code>, <code>b=0.75</code>, token regex</td>
+</tr>
+<tr>
+<td><code>src/dense_sparse_fusion.py</code></td>
+<td>Dense+sparse fusion logic</td>
+<td><code>FusedHit</code>, <code>reciprocal_rank_fusion</code>, <code>linear_score_fusion</code></td>
+<td>RRF <code>rrf_k=60</code>, linear weighting defaults</td>
+</tr>
+<tr>
+<td><code>src/hybrid_dense_sparse_pipeline.py</code></td>
+<td>Hybrid runner and context composer</td>
+<td><code>HybridDenseSparseRetriever</code>, <code>HybridDenseSparseGraphRAGRunner</code></td>
+<td>fusion mode default <code>rrf</code>, retrieval payload schema</td>
+</tr>
+<tr>
+<td><code>src/multimodal_asset_builder.py</code></td>
+<td>Generate multimodal CTI assets</td>
+<td><code>MultimodalAsset</code>, asset builders</td>
+<td>output filenames in <code>outputs/multimodal/*</code></td>
+</tr>
+<tr>
+<td><code>src/ocr_glm.py</code></td>
+<td>OCR client with cache</td>
+<td><code>GLMOCRClient</code>, <code>OCRResult</code></td>
+<td>cache path <code>outputs/multimodal/glm_ocr_cache.json</code>, instruction text</td>
+</tr>
+<tr>
+<td><code>src/multimodal_retriever.py</code></td>
+<td>Dense+sparse multimodal asset retrieval</td>
+<td><code>MultimodalAssetRetriever</code>, <code>MultimodalHit</code></td>
+<td>fusion mode + dense multiplier</td>
+</tr>
+<tr>
+<td><code>src/multimodal_rag_pipeline.py</code></td>
+<td>OCR multimodal assistant</td>
+<td><code>MultimodalThreatIntelAssistant</code>, <code>MultimodalAnswer</code></td>
+<td>multimodal prompt contract + output keys</td>
+</tr>
+<tr>
+<td><code>src/vision_multimodal_rag_pipeline.py</code></td>
+<td>Vision multimodal assistant</td>
+<td><code>VisionMultimodalThreatIntelAssistant</code>, <code>VisionMultimodalAnswer</code></td>
+<td>context truncation by <code>VISION_CONTEXT_MAX_CHARS</code>, image suffix allow-list</td>
+</tr>
+<tr>
+<td><code>src/llm.py</code></td>
+<td>Generator/Judge/Vision model clients</td>
+<td><code>OllamaGenerator</code>, <code>GraniteLLMJudge</code>, <code>OllamaVisionGenerator</code></td>
+<td><code>/api/generate</code>, <code>/api/chat</code>, fallback model route</td>
+</tr>
+<tr>
+<td><code>src/evaluator.py</code></td>
+<td>Unified metric pipeline</td>
+<td><code>PipelineEvaluator</code> + metric helpers</td>
+<td>retrieval/gen/RAG/judge metric names and aggregation schema</td>
+</tr>
+<tr>
+<td><code>scripts/run_full_pipeline.py</code></td>
+<td>Sections 1-3 orchestration and artifact export</td>
+<td><code>main</code>, <code>_run_section</code></td>
+<td>hard fail if missing <code>PINECONE_API_KEY</code></td>
+</tr>
+<tr>
+<td><code>scripts/run_missing_techniques.py</code></td>
+<td>Sections 4-6 orchestration / placeholders</td>
+<td><code>main</code>, <code>_run_full</code>, <code>_write_placeholder_artifacts</code></td>
+<td>mode switch <code>full|placeholders</code></td>
+</tr>
+<tr>
+<td><code>data/processed/gold_qa.json</code></td>
+<td>Curated benchmark questions</td>
+<td>N/A</td>
+<td><code>metadata</code> + <code>queries</code> schema</td>
+</tr>
+<tr>
+<td><code>evaluations/full_section_comparison.csv</code></td>
+<td>Cross-section metrics (1-3)</td>
+<td>N/A</td>
+<td>metric columns including latency</td>
+</tr>
+<tr>
+<td><code>evaluations/missing_techniques_comparison.csv</code></td>
+<td>Cross-section metrics (4-6)</td>
+<td>N/A</td>
+<td>metric columns including latency</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="module-3-line-by-line-code-output-breakdown">🔍 Module 3: Line-by-Line Code &amp; Output Breakdown</h2>
+<h3 id="31-flow-a-data-ingestion-chunking-graph">3.1 Flow A: Data ingestion -&gt; chunking -&gt; graph</h3>
+<h4 id="a1-ingestion-and-domain-merge">A.1 Ingestion and domain merge</h4>
+<p>In <code>src/ingestion.py</code>, <code>MITRECTIIngestor</code>:</p>
+<ul>
+<li>Validates requested domains using <code>validate_attack_domains(...)</code>.</li>
+<li>Ensures domain bundle paths exist via <code>ensure_domain_paths(...)</code>.</li>
+<li>Loads each domain and annotates objects with:</li>
+<li><code>_source_domains</code></li>
+<li><code>_source_domain</code></li>
+<li>Deduplicates by <code>id</code> in <code>deduplicate_objects(...)</code>:</li>
+<li>Merges domain provenance</li>
+<li>Keeps longer <code>description</code></li>
+<li>Merges <code>external_references</code> by <code>(source_name, external_id, url)</code>.</li>
+</ul>
+<h4 id="a2-chunk-schema-exact-keys">A.2 Chunk schema (exact keys)</h4>
+<p>In <code>src/chunking.py</code>, non-relationship chunk objects are built as:</p>
+<pre><code class="language-python">{
+  &quot;id&quot;: f&quot;{stix_id}::chunk::{idx}&quot;,
+  &quot;source_stix_id&quot;: stix_id,
+  &quot;text&quot;: chunk_value,
+  &quot;name&quot;: name,
+  &quot;type&quot;: stix_type,
+  &quot;entity_type&quot;: entity_type,
+  &quot;metadata&quot;: {
+    &quot;stix_id&quot;: stix_id,
+    &quot;stix_type&quot;: stix_type,
+    &quot;entity_type&quot;: entity_type,
+    &quot;source_domain&quot;: source_domain_label,
+    &quot;source_domains&quot;: source_domains,
+    &quot;name&quot;: name,
+    &quot;chunk_index&quot;: idx,
+    &quot;chunk_count&quot;: len(windows),
+    &quot;attack_ids&quot;: attack_ids,
+    &quot;cves&quot;: cves,
+    &quot;kill_chain_phases&quot;: kill_chain,
+  },
+}
+</code></pre>
+<p>Relationship chunks (if enabled) use <code>id</code> suffix <code>::rel</code> and include <code>relationship_type</code>, <code>source_ref</code>, <code>target_ref</code> in metadata.</p>
+<h4 id="a3-graph-build-mechanics">A.3 Graph build mechanics</h4>
+<p>In <code>src/graph_builder.py</code>:</p>
+<ul>
+<li><code>build(objects)</code> first adds entity nodes, then relationship edges, then CVE synthetic nodes/edges.</li>
+<li>Node attributes include:</li>
+<li><code>id</code>, <code>name</code>, <code>label</code>, <code>type</code>, <code>node_type</code>, <code>entity_type</code></li>
+<li><code>description</code>, <code>external_ids</code>, <code>attack_ids</code>, <code>cves</code>, <code>kill_chain_phases</code></li>
+<li><code>platforms</code>, <code>sectors</code>, <code>source_domain</code>, <code>source_domains</code></li>
+<li>CVE synthetic node example pattern:</li>
+<li>Node ID: <code>cve::&lt;CVE-ID&gt;</code></li>
+<li>Edge relationship: <code>references-cve</code></li>
+<li>Community detection:</li>
+<li><code>detect_communities(min_size=SETTINGS.min_community_size)</code></li>
+<li>Uses Louvain on undirected projection.</li>
+</ul>
+<h3 id="32-flow-b-embeddings-and-vector-indexing">3.2 Flow B: Embeddings and vector indexing</h3>
+<h4 id="b1-embedding-api-contract">B.1 Embedding API contract</h4>
+<p>In <code>src/embeddings.py</code> (<code>OllamaEmbedder</code>):</p>
+<ul>
+<li>Endpoint: <code>POST /api/embed</code></li>
+<li>Payload keys:</li>
+<li><code>model</code></li>
+<li><code>input</code> (batch texts)</li>
+<li><code>keep_alive</code></li>
+<li><code>options</code> with <code>num_gpu</code></li>
+<li>Guardrails:</li>
+<li>Response size must equal batch size</li>
+<li>Retries on timeout/retriable HTTP status</li>
+<li>Recursive batch splitting on repeated failures.</li>
+</ul>
+<h4 id="b2-caching-behavior">B.2 Caching behavior</h4>
+<p>In <code>src/workflows.py::embed_chunks</code>:</p>
+<ul>
+<li>Cache path pattern:</li>
+<li><code>data/processed/embeddings_&lt;model&gt;_&lt;chunk_count&gt;_&lt;cache_key&gt;.json</code></li>
+<li>Cache payload keys:</li>
+<li><code>model</code></li>
+<li><code>dimension</code></li>
+<li><code>chunk_count</code></li>
+<li><code>embeddings</code></li>
+</ul>
+<p>Existing artifact snapshot (<code>data/processed/embeddings_qwen3-embedding_4b_3816_8f9cbc539900de64.json</code>):</p>
+<ul>
+<li><code>model</code>: <code>qwen3-embedding:4b</code></li>
+<li><code>dimension</code>: <code>2560</code></li>
+<li><code>chunk_count</code>: <code>3816</code></li>
+</ul>
+<h4 id="b3-vector-backend-adapters">B.3 Vector backend adapters</h4>
+<ul>
+<li><code>src/chroma_retriever.py</code></li>
+<li>persistent collection <code>cti_stix_chunks</code></li>
+<li>query returns list of dicts with keys:<ul>
+<li><code>id</code>, <code>text</code>, <code>score</code>, <code>distance</code>, <code>metadata</code></li>
+</ul>
+</li>
+<li><code>src/pinecone_retriever.py</code></li>
+<li>index default: <code>cybersecurity-cti-graphrag</code></li>
+<li>namespace default: <code>threat-intel</code></li>
+<li>query returns list of dicts with keys:<ul>
+<li><code>id</code>, <code>text</code>, <code>score</code>, <code>metadata</code></li>
+</ul>
+</li>
+</ul>
+<h3 id="33-flow-c-graphrag-retrieval-localglobalhybrid">3.3 Flow C: GraphRAG retrieval (local/global/hybrid)</h3>
+<p>In <code>src/retrieval.py</code>:</p>
+<ul>
+<li><code>search_local(query, top_k, graph_hops, where)</code></li>
+<li>embeds query</li>
+<li>vector query</li>
+<li>normalizes seed IDs via <code>_to_graph_node_id</code></li>
+<li>expands graph neighborhood via <code>graph.local_subgraph(...)</code></li>
+<li><code>search_global(query, top_communities)</code></li>
+<li>embeds community summaries once (<code>refresh_global_cache</code>)</li>
+<li>cosine ranks community embeddings</li>
+<li><code>search_hybrid(...)</code></li>
+<li>local + global merge.</li>
+</ul>
+<p>Context composer <code>build_context_text(...)</code> produces sections:</p>
+<ul>
+<li><code>## Vector Retrieval Evidence</code></li>
+<li><code>## Local Graph Neighborhood</code></li>
+<li><code>## Global Community Signals</code></li>
+</ul>
+<h3 id="34-flow-d-agentic-langgraph-control-loop">3.4 Flow D: Agentic LangGraph control loop</h3>
+<p>In <code>src/agentic_rag.py</code>:</p>
+<h4 id="d1-state-schema">D.1 State schema</h4>
+<p><code>RAGState</code> keys include:</p>
+<ul>
+<li><code>query</code>, <code>intent</code>, <code>strategy</code>, <code>attempt</code>, <code>max_attempts</code></li>
+<li><code>trace</code>, <code>retrieval</code>, <code>retrieval_quality</code>, <code>graph_context</code></li>
+<li><code>context_text</code>, <code>answer</code>, <code>judge</code>, <code>final_reason</code></li>
+</ul>
+<h4 id="d2-node-sequence">D.2 Node sequence</h4>
+<p><code>_build_workflow()</code> registers these nodes:</p>
+<ul>
+<li><code>query_analyzer</code></li>
+<li><code>retrieval</code></li>
+<li><code>retrieval_grader</code></li>
+<li><code>retry_retrieval</code></li>
+<li><code>graph_traversal</code></li>
+<li><code>context_expansion</code></li>
+<li><code>answer_generation</code></li>
+<li><code>hallucination_detection</code></li>
+<li><code>retry_generation</code></li>
+<li><code>final_response</code></li>
+</ul>
+<h4 id="d3-important-thresholds-and-gates">D.3 Important thresholds and gates</h4>
+<ul>
+<li>Retrieval-quality retry gate (<code>_route_after_retrieval_grader</code>):</li>
+<li>retry when <code>quality &lt; 0.45</code> and <code>attempt &lt; max_attempts</code>.</li>
+<li>Judge-based finalization gate (<code>_route_after_hallucination_detection</code>):</li>
+<li><code>overall_quality &gt;= judge_threshold</code> (default <code>0.65</code>)</li>
+<li><code>groundedness &gt;= groundedness_threshold</code> (default <code>0.60</code>)</li>
+<li><code>hallucination_risk &lt;= 0.45</code></li>
+<li>else retry unless attempts exhausted.</li>
+</ul>
+<h4 id="d4-intent-to-filter-mapping-exact">D.4 Intent-to-filter mapping (exact)</h4>
+<p><code>_intent_filter(...)</code>:</p>
+<ul>
+<li><code>cve_linkage -&gt; {"entity_type": "CVE"}</code></li>
+<li><code>threat_actor_relationship -&gt; {"entity_type": "Threat Actor"}</code></li>
+<li><code>campaign_analysis -&gt; {"entity_type": "Campaign"}</code></li>
+<li><code>vulnerability -&gt; {"entity_type": "Vulnerability"}</code></li>
+<li><code>mitre_mapping -&gt; {"entity_type": "Technique"}</code></li>
+</ul>
+<h3 id="35-flow-e-hybrid-densesparse-fusion">3.5 Flow E: Hybrid dense+sparse + fusion</h3>
+<p>In <code>src/hybrid_dense_sparse_pipeline.py</code>:</p>
+<ul>
+<li>Local retrieval collects:</li>
+<li>dense hits from vector store (<code>2*top_k</code> candidates)</li>
+<li>sparse hits from BM25 (<code>2*top_k</code> candidates)</li>
+<li>Fusion mode:</li>
+<li>default <code>rrf</code> (<code>fusion_mode="rrf"</code>)</li>
+<li>Graph expansion uses fused seeds normalized to source STIX IDs.</li>
+</ul>
+<p><code>HybridRetrievalBundle.to_dict()</code> schema:</p>
+<ul>
+<li><code>strategy</code></li>
+<li><code>dense_hits</code></li>
+<li><code>sparse_hits</code></li>
+<li><code>fused_hits</code></li>
+<li><code>graph_context</code></li>
+<li><code>global_context</code></li>
+</ul>
+<h3 id="36-flow-f-multimodal-ocr-pipeline">3.6 Flow F: Multimodal OCR pipeline</h3>
+<p>In <code>src/multimodal_asset_builder.py</code>:</p>
+<p>Generated assets include:</p>
+<ul>
+<li><code>multimodal_threat_actor_relationship_graph.png</code></li>
+<li><code>multimodal_campaign_relationship_distribution.png</code></li>
+<li><code>multimodal_cve_linkage_table.csv</code></li>
+<li><code>multimodal_cve_linkage_frequency.png</code></li>
+<li><code>multimodal_mitre_attack_coverage.png</code></li>
+</ul>
+<p><code>MultimodalAsset.retrieval_record()</code> includes metadata keys:</p>
+<ul>
+<li><code>asset_id</code>, <code>modality</code>, <code>title</code>, <code>file_path</code>, <code>tags</code>, <code>linked_node_ids</code></li>
+<li><code>ocr_text</code>, <code>ocr_status</code>, <code>ocr_error</code></li>
+</ul>
+<p>OCR in <code>src/ocr_glm.py</code>:</p>
+<ul>
+<li>command: <code>ollama run &lt;model&gt; &lt;prompt&gt;</code></li>
+<li>model default: <code>glm-ocr:latest</code></li>
+<li>cache key uses model + absolute path + file hash + instruction.</li>
+</ul>
+<h3 id="37-flow-g-vision-multimodal-pipeline">3.7 Flow G: Vision multimodal pipeline</h3>
+<p>In <code>src/vision_multimodal_rag_pipeline.py</code>:</p>
+<ul>
+<li>Retrieves text context + multimodal hits.</li>
+<li>Collects image paths with suffix allow-list:</li>
+<li><code>.png</code>, <code>.jpg</code>, <code>.jpeg</code>, <code>.webp</code>, <code>.bmp</code>, <code>.gif</code></li>
+<li>Truncates context if length exceeds <code>SETTINGS.vision_context_max_chars</code> (<code>12000</code>).</li>
+<li>Calls vision generator; returns:</li>
+<li><code>vision_model_used</code></li>
+<li><code>vision_fallback_used</code></li>
+</ul>
+<p>From <code>src/llm.py::OllamaVisionGenerator.generate</code>:</p>
+<ul>
+<li>model order: <code>[primary_model, fallback_model]</code> when different.</li>
+</ul>
+<h3 id="38-evaluation-and-artifact-schemas">3.8 Evaluation and artifact schemas</h3>
+<p>In <code>src/evaluator.py</code>:</p>
+<ul>
+<li>Per-query result keys include retrieval + generation + RAG + judge metrics.</li>
+<li>Aggregate metrics structure:</li>
+</ul>
+<pre><code class="language-json">&quot;aggregate&quot;: {
+  &quot;metric_name&quot;: {
+    &quot;mean&quot;: &lt;float&gt;,
+    &quot;std&quot;: &lt;float&gt;,
+    &quot;min&quot;: &lt;float&gt;,
+    &quot;max&quot;: &lt;float&gt;,
+    &quot;n&quot;: &lt;int&gt;
+  }
+}
+</code></pre>
+<ul>
+<li>Dataset evaluation output root keys:</li>
+<li><code>per_query</code></li>
+<li><code>aggregate</code></li>
+</ul>
+<p>Section scripts additionally add <code>runtime</code>:</p>
+<ul>
+<li><code>section</code>, <code>n_queries</code>, <code>mean_latency_seconds</code>, <code>p95_latency_seconds</code>, <code>max_latency_seconds</code></li>
+</ul>
+<h3 id="39-real-inputoutput-examples-from-repository-artifacts">3.9 Real input/output examples from repository artifacts</h3>
+<h4 id="gold-qa-input-schema-dataprocessedgold_qajson">Gold QA input schema (<code>data/processed/gold_qa.json</code>)</h4>
+<ul>
+<li>Root keys: <code>metadata</code>, <code>queries</code></li>
+<li><code>metadata.attack_domains</code>: <code>enterprise</code>, <code>mobile</code>, <code>ics</code></li>
+<li><code>metadata.num_queries</code>: <code>12</code></li>
+</ul>
+<p>Example <code>queries[0]</code> keys:</p>
+<ul>
+<li><code>query_id</code></li>
+<li><code>question</code></li>
+<li><code>reference_answer</code></li>
+<li><code>relevant_ids</code></li>
+<li><code>tags</code></li>
+</ul>
+<h4 id="section-runtime-outputs">Section runtime outputs</h4>
+<p>From <code>evaluations/section*_*.json</code>:</p>
+<ul>
+<li>Section 1 mean/p95 latency: <code>31.7310 / 36.6440</code></li>
+<li>Section 2 mean/p95 latency: <code>30.4533 / 35.7353</code></li>
+<li>Section 3 mean/p95 latency: <code>44.4047 / 71.0914</code></li>
+<li>Section 4 mean/p95 latency: <code>31.0190 / 34.7050</code></li>
+<li>Section 5 OCR mean/p95 latency: <code>29.4522 / 33.8802</code></li>
+<li>Section 6 vision mean/p95 latency: <code>125.0721 / 138.3819</code></li>
+</ul>
+<p>Agentic trace artifact (<code>outputs/section3_agentic_routing_trace.csv</code>) current snapshot:</p>
+<ul>
+<li>rows: <code>12</code></li>
+<li>strategy counts: <code>hybrid=10</code>, <code>global=2</code></li>
+<li>attempts counts: <code>1 =&gt; 1 query</code>, <code>3 =&gt; 11 queries</code></li>
+<li>mean retrieval quality: <code>0.8113759879177077</code></li>
+</ul>
+<hr />
+<h2 id="module-4-step-by-step-setup-development-guide">🛠️ Module 4: Step-by-Step Setup &amp; Development Guide</h2>
+<blockquote>
+<p>This section describes setup and conceptual boot sequence from repository scripts/configs. It does not claim execution in this handbook process.</p>
+</blockquote>
+<h3 id="41-clean-machine-prerequisites-from-project-files">4.1 Clean-machine prerequisites (from project files)</h3>
+<ul>
+<li>Python version: <code>&gt;=3.12</code> (<code>pyproject.toml</code>)</li>
+<li>Package manager/workflow: <code>uv</code> + <code>uv.lock</code></li>
+<li>Runtime dependencies: listed in <code>[project.dependencies]</code> in <code>pyproject.toml</code></li>
+<li>Dev dependencies: <code>pytest</code>, <code>ruff</code> in <code>[project.optional-dependencies].dev</code></li>
+</ul>
+<h3 id="42-environment-configuration-contract">4.2 Environment configuration contract</h3>
+<p>Copy env template and set required keys:</p>
+<pre><code class="language-bash">cp .env.example .env
+</code></pre>
+<p>Mandatory/important keys:</p>
+<ul>
+<li>Ollama endpoint and models (<code>OLLAMA_BASE_URL</code>, <code>EMBEDDING_MODEL</code>, <code>GENERATOR_MODEL</code>, etc.)</li>
+<li>Pinecone key for Section 2 (<code>PINECONE_API_KEY</code>)</li>
+<li>Retrieval/evaluation knobs (<code>RETRIEVAL_K</code>, <code>DEFAULT_GRAPH_HOPS</code>, <code>MAX_CONTEXT_ITEMS</code>)</li>
+</ul>
+<h3 id="43-conceptual-boot-sequence-baseline-sections-1-3">4.3 Conceptual boot sequence (baseline sections 1-3)</h3>
+<p>From <code>scripts/run_full_pipeline.py</code>:</p>
+<ol>
+<li><code>ensure_dirs()</code></li>
+<li><code>prepare_graph_and_chunks(...)</code></li>
+<li><code>embed_chunks(...)</code></li>
+<li><code>index_chunks(..., backend="chroma")</code></li>
+<li><code>index_chunks(..., backend="pinecone")</code></li>
+<li><code>generate_and_save_gold_qa()</code> + <code>load_gold_qa(...)</code></li>
+<li>Run section runners:
+   - <code>ChromaGraphRAGRunner</code>
+   - <code>PineconeGraphRAGRunner</code>
+   - <code>AgenticGraphRAGRunner</code></li>
+<li><code>PipelineEvaluator.evaluate_dataset(...)</code></li>
+<li>Save JSON/CSV figures under <code>evaluations/</code> and <code>outputs/</code></li>
+</ol>
+<h3 id="44-conceptual-boot-sequence-additive-sections-4-6">4.4 Conceptual boot sequence (additive sections 4-6)</h3>
+<p>From <code>scripts/run_missing_techniques.py</code> (<code>--mode full</code>):</p>
+<ol>
+<li>Prepare graph + chunks + dense index (Chroma)</li>
+<li>Run Section 4:
+   - <code>HybridDenseSparseGraphRAGRunner.from_chunks(...)</code></li>
+<li>Run Section 5:
+   - <code>MultimodalThreatIntelAssistant(..., enable_ocr=True)</code></li>
+<li>Run Section 6:
+   - <code>VisionMultimodalThreatIntelAssistant(..., enable_ocr=True)</code></li>
+<li>Evaluate and save:
+   - <code>section4_hybrid_dense_sparse_graphrag.json</code>
+   - <code>section5_multimodal_graphrag_ocr.json</code>
+   - <code>section6_multimodal_vision_qwen35.json</code>
+   - <code>missing_techniques_comparison.csv/json</code></li>
+</ol>
+<h3 id="45-notebook-driven-development-path">4.5 Notebook-driven development path</h3>
+<p>Shell wrappers:</p>
+<ul>
+<li><code>scripts/execute_notebooks.sh</code> runs NB01-NB05 via <code>jupyter nbconvert --execute</code></li>
+<li><code>scripts/execute_missing_techniques_notebooks.sh</code> runs NB06-NB09</li>
+</ul>
+<p>Notebook order:</p>
+<ol>
+<li><code>NB01_data_exploration</code></li>
+<li><code>NB02_chunking_and_embeddings</code></li>
+<li><code>NB03_graph_construction</code></li>
+<li><code>NB04_vector_store_and_retrieval</code></li>
+<li><code>NB05_full_pipeline_evaluation</code></li>
+<li><code>NB06_hybrid_dense_sparse_rag</code></li>
+<li><code>NB07_multimodal_threat_intelligence_rag</code></li>
+<li><code>NB08_vision_multimodal_rag_qwen35</code></li>
+<li><code>NB09_unsloth_peft_trl_decision_guide</code></li>
+</ol>
+<hr />
+<h2 id="module-5-tech-interview-hiring-preparation">💼 Module 5: Tech Interview &amp; Hiring Preparation</h2>
+<h3 id="51-five-core-technical-interview-questions">5.1 Five core technical interview questions</h3>
+<ol>
+<li>Why did this repository split retrieval into <code>search_local</code>, <code>search_global</code>, and <code>search_hybrid</code> instead of one retrieval mode?</li>
+<li>In <code>ThreatIntelAssistant</code> (<code>src/agentic_rag.py</code>), why are retrieval quality thresholds and judge thresholds separated, and what failure modes does this prevent?</li>
+<li>What is the architecture rationale for keeping <code>ChromaRetriever</code> and <code>PineconeRetriever</code> behind a shared query shape consumed by <code>GraphRAGRetriever</code>?</li>
+<li>Why does Section 4 use BM25 + RRF rather than replacing dense retrieval entirely with sparse retrieval?</li>
+<li>Why does the vision pipeline (<code>src/vision_multimodal_rag_pipeline.py</code>) include both OCR-enriched metadata and direct image-grounded generation?</li>
+</ol>
+<h3 id="52-three-hard-engineering-scenarios">5.2 Three hard engineering scenarios</h3>
+<ol>
+<li><strong>Scenario A: Pinecone latency spikes and Section 2 SLO misses</strong>
+   - How would you optimize retrieval path while preserving behavior parity with Section 1?</li>
+<li><strong>Scenario B: Agentic quality improves but p95 latency is unacceptable</strong>
+   - How do you redesign retry policy in <code>src/agentic_rag.py</code> without collapsing answer quality?</li>
+<li><strong>Scenario C: Multimodal vision quality is not improving while cost/latency is very high</strong>
+   - How would you route queries between Section 5 OCR and Section 6 vision using existing signals?</li>
+</ol>
+<h3 id="53-detailed-model-answers">5.3 Detailed model answers</h3>
+<h4 id="q1-model-answer">Q1 model answer</h4>
+<p>The separation maps directly to two information scales in threat intelligence:</p>
+<ul>
+<li><code>search_local</code>: evidence near retrieved entity seeds (entity-level explainability).</li>
+<li><code>search_global</code>: corpus-level community summaries (theme-level context).</li>
+<li><code>search_hybrid</code>: practical merge for analyst questions that need both.</li>
+</ul>
+<p>This decomposition also improves debuggability because each strategy has isolated payload sections (<code>vector_hits</code>, <code>graph_context</code>, <code>global_context</code>) and can be evaluated independently.</p>
+<h4 id="q2-model-answer">Q2 model answer</h4>
+<p>Retrieval quality and answer quality are distinct error surfaces:</p>
+<ul>
+<li>Retrieval grader (<code>retrieval_quality</code>) estimates evidence adequacy before generation.</li>
+<li>Judge gate validates generated answer grounding/completeness/hallucination after generation.</li>
+</ul>
+<p>Separating them prevents two major bugs:</p>
+<ul>
+<li>generating on obviously weak evidence repeatedly;</li>
+<li>accepting fluent but weakly grounded answers.</li>
+</ul>
+<p>This is why retry routing occurs both after retrieval grading and after hallucination detection.</p>
+<h4 id="q3-model-answer">Q3 model answer</h4>
+<p><code>GraphRAGRetriever</code> depends on a minimal vector-store protocol (<code>query(...)</code>) rather than backend-specific APIs. That allows:</p>
+<ul>
+<li>backend swap (<code>ChromaRetriever</code> vs <code>PineconeRetriever</code>) with no retrieval logic rewrite;</li>
+<li>fair section-level benchmark comparison (algorithm fixed, infra changed);</li>
+<li>lower coupling and easier maintenance.</li>
+</ul>
+<p>This is visible in section runners where only constructor differs, not answer logic.</p>
+<h4 id="q4-model-answer">Q4 model answer</h4>
+<p>Cyber threat Q&amp;A contains both semantic variation and exact identifiers (<code>CVE-*</code>, <code>Txxxx</code>). Dense-only underweights rare exact tokens; sparse-only misses paraphrased intent. RRF fusion keeps both retrieval signals alive without brittle handcrafted keyword routing.</p>
+<p>In this repository, hybrid is also graph-aware, so fused seeds are expanded structurally before generation.</p>
+<h4 id="q5-model-answer">Q5 model answer</h4>
+<p>OCR metadata and vision reasoning solve different multimodal gaps:</p>
+<ul>
+<li>OCR makes image text indexable in standard retrieval.</li>
+<li>Vision model reasons over layout/visual semantics unavailable in OCR text alone.</li>
+</ul>
+<p>Keeping both avoids all-or-nothing multimodal design and supports policy routing based on latency/quality constraints.</p>
+<h4 id="scenario-a-model-answer">Scenario A model answer</h4>
+<p>Optimization plan grounded in existing architecture:</p>
+<ol>
+<li>Keep <code>GraphRAGRetriever</code> unchanged; optimize backend operations in <code>PineconeRetriever</code> only.</li>
+<li>Reduce request payload size where possible (<code>metadata.text</code> truncation already exists at 30k chars).</li>
+<li>Apply query-level filtering (<code>where</code>) when intent classifier yields precise entity types.</li>
+<li>Add a conditional fallback path: if Pinecone response exceeds timeout budget, route to Chroma for degraded-but-available service.</li>
+<li>Validate parity by comparing same gold queries and metrics from <code>PipelineEvaluator</code>.</li>
+</ol>
+<h4 id="scenario-b-model-answer">Scenario B model answer</h4>
+<p>Targeted retry-policy adjustments:</p>
+<ol>
+<li>Lower max retries for low-value intents while preserving higher retries for high-risk intents.</li>
+<li>Tighten retrieval retry condition only when retrieval quality is clearly low (keep current gate but add margin around 0.45).</li>
+<li>Add early-stop on judge if <code>overall_quality</code> and <code>groundedness</code> exceed stronger thresholds on first pass.</li>
+<li>Keep <code>trace</code> and <code>attempts</code> outputs for observability to avoid silent quality regressions.</li>
+</ol>
+<h4 id="scenario-c-model-answer">Scenario C model answer</h4>
+<p>Implement dynamic multimodal routing using available features:</p>
+<ol>
+<li>Use intent and query lexical triggers (<code>cve</code>, <code>diagram</code>, <code>chart</code>, <code>map</code>, <code>image</code>) to pre-score vision need.</li>
+<li>Run OCR multimodal first (Section 5). If judge confidence is low and relevant image assets exist, escalate to Section 6.</li>
+<li>Track <code>vision_fallback_used</code>, latency, and judge deltas per query class to validate that escalation actually helps.</li>
+<li>Keep Section 5 as default and Section 6 as targeted escalation until measured uplift justifies always-on vision.</li>
+</ol>
+<hr />
+<h2 id="appendix-pointers">Appendix pointers</h2>
+<ul>
+<li>Full all-on-disk mapping table: <code>docs/MASTER_FILE_APPENDIX_ALL_ON_DISK.md</code></li>
+<li>Existing project docs for cross-check:</li>
+<li><code>docs/HANDBOOK.md</code></li>
+<li><code>docs/tutorials/*.md</code></li>
+<li><code>README.md</code></li>
+</ul>
+</body>
+</html>

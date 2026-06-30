@@ -1,0 +1,79 @@
+{
+    "type": "bundle",
+    "id": "bundle--0cf6a205-3b6d-4d8a-8b8f-cadb52ae84fc",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--7d2231b0-d62e-4d5f-bc26-99e7f14ec741",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0697#AN1812",
+                    "external_id": "AN1812"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.379Z",
+            "name": "Analytic 1812",
+            "description": "A defender correlates an application being granted accessibility service control with subsequent consumption of high-volume accessibility events, interaction with sensitive UI elements or text-entry fields, optional overlay/window presentation over other applications, and near-term local buffering or outbound network transmission, indicating abuse of accessibility features for input capture, credential theft, or automated interaction.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "Android"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--56c2b384-77f8-461f-a71a-76f7888ebfb6",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "Application remains backgrounded while accessibility service continues to receive events or perform actions across other foreground apps"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "Accessibility framework usage patterns such as event subscription, performAction invocation, node traversal, text change observation, or overlay/window presentation correlated to app identity"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "AllowedAccessibilityApps",
+                    "description": "Allow-list of sanctioned accessibility-enabled apps in the environment, such as screen readers or approved assistive tools."
+                },
+                {
+                    "field": "AccessibilityEventRateThreshold",
+                    "description": "Threshold for event volume or sustained event consumption indicating broad UI monitoring rather than limited assistive use."
+                },
+                {
+                    "field": "SensitiveFieldCorrelationRequired",
+                    "description": "Determines whether detection should require correlation to text-entry fields, login screens, or password/credential UI contexts."
+                },
+                {
+                    "field": "OverlayCorrelationWindow",
+                    "description": "Time window correlating accessibility activity with overlay/window presentation over other apps."
+                },
+                {
+                    "field": "AccessibilityToNetworkWindow",
+                    "description": "Time window linking accessibility event capture or text change activity to outbound network communication."
+                },
+                {
+                    "field": "BackgroundServiceAllowed",
+                    "description": "Tuning for whether background accessibility service activity is expected for approved assistive tools."
+                },
+                {
+                    "field": "UplinkBytesThreshold",
+                    "description": "Minimum outbound byte volume or burst count considered suspicious after accessibility event capture."
+                }
+            ]
+        }
+    ]
+}

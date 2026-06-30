@@ -1,0 +1,83 @@
+{
+    "type": "bundle",
+    "id": "bundle--81e25d4a-9fc5-4493-b6dd-bf722bf1046e",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--f2c74903-6770-4f55-9a11-edcf6e00938e",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0607#AN1657",
+                    "external_id": "AN1657"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.383Z",
+            "name": "Analytic 1657",
+            "description": "The defender correlates app-driven shell-launch behavior with subsequent execution of Unix shell processes or shell-script activity under the same app context, especially when execution occurs from background state, without recent user interaction, or is followed by file-system, privilege-escalation, or network effects inconsistent with the app's declared role. The analytic prioritizes Android-observable control-plane effects: Runtime or ProcessBuilder invocation, spawn of sh/toybox/toolbox/su or equivalent shell process, script-file staging or redirected output, and post-execution network or local artifact creation.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "Android"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "Application invokes Runtime.exec, ProcessBuilder, JNI-backed command launcher, or equivalent command-execution bridge immediately before shell or command process creation"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--685f917a-e95e-4ba0-ade1-c7d354dae6e0",
+                    "name": "MobileEDR:telemetry",
+                    "channel": "Application spawns Unix shell process or superuser binary such as sh, su, toybox, toolbox, or shell-like child process with parameters during execution phase"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "TimeWindow",
+                    "description": "Correlation window between shell-launch method use, Unix shell process creation, and follow-on file or network effects"
+                },
+                {
+                    "field": "AllowedAppList",
+                    "description": "Apps legitimately expected to run shells, such as approved terminal apps, enterprise support tools, device management agents, or developer tooling"
+                },
+                {
+                    "field": "AllowedProcessPatterns",
+                    "description": "Expected shell binaries, parent-child process chains, and helper-process patterns for approved apps"
+                },
+                {
+                    "field": "ForegroundStateRequired",
+                    "description": "Whether Unix shell execution should occur only during active user-driven workflows"
+                },
+                {
+                    "field": "CommandArgumentRiskPatterns",
+                    "description": "Environment-specific list of suspicious shell arguments, pipes, redirection, chaining operators, or privilege-escalation references"
+                },
+                {
+                    "field": "SensitivePathPatterns",
+                    "description": "Environment-specific list of high-value file paths or system locations touched after shell execution"
+                },
+                {
+                    "field": "PostExecutionWriteThreshold",
+                    "description": "Minimum number or size of artifacts created after shell execution to increase confidence"
+                },
+                {
+                    "field": "UplinkBytesThreshold",
+                    "description": "Minimum outbound volume after shell execution to treat network behavior as meaningful"
+                }
+            ]
+        }
+    ]
+}

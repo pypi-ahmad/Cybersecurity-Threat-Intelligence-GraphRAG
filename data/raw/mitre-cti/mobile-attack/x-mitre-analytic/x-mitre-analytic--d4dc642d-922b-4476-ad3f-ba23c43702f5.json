@@ -1,0 +1,85 @@
+{
+    "type": "bundle",
+    "id": "bundle--cfd007df-7533-494d-b5f3-0548fa0249b2",
+    "spec_version": "2.0",
+    "objects": [
+        {
+            "type": "x-mitre-analytic",
+            "id": "x-mitre-analytic--d4dc642d-922b-4476-ad3f-ba23c43702f5",
+            "created": "2025-10-21T15:10:28.402Z",
+            "created_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "revoked": false,
+            "external_references": [
+                {
+                    "source_name": "mitre-attack",
+                    "url": "https://attack.mitre.org/detectionstrategies/DET0644#AN1722",
+                    "external_id": "AN1722"
+                }
+            ],
+            "object_marking_refs": [
+                "marking-definition--fa42a846-8d90-4e51-bc29-71d5b4802168"
+            ],
+            "modified": "2026-05-12T16:30:18.382Z",
+            "name": "Analytic 1722",
+            "description": "From the defender view: a sandboxed app handles a high-entropy executable blob, performs rapid decode/decrypt in memory (often with RW\u2192RX or execmem friction), optionally emits a transient .dex/.so into app-writable paths, then immediately loads/executes it (DexClassLoader/dlopen) or spawns a helper. We correlate: (1) opaque blob write/arrival \u2192 (2) decode/unpack or memory protection change \u2192 (3) new code artifact or byte[] class definition \u2192 (4) dynamic load/exec within a tight window.",
+            "x_mitre_modified_by_ref": "identity--c78cb6e5-0c4b-4611-8297-d1b8b55e40b5",
+            "x_mitre_deprecated": false,
+            "x_mitre_version": "1.1",
+            "x_mitre_attack_spec_version": "3.3.0",
+            "x_mitre_domains": [
+                "mobile-attack"
+            ],
+            "x_mitre_platforms": [
+                "Android"
+            ],
+            "x_mitre_log_source_references": [
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--2b3bfe19-d59a-460d-93bb-2f546adc2d2c",
+                    "name": "android:logcat",
+                    "channel": "Create/write of high-entropy files in /data/data/<pkg>/(files|cache)/ or /storage/emulated/0/<...> with .dex/.so/.jar/.tmp/.bin"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--c0a4a086-cc20-4e1e-b7cb-29d99dfa3fb1",
+                    "name": "android:logcat",
+                    "channel": "DexClassLoader/PathClassLoader loading from app-writable path OR reflective defineClass on byte[] payload"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--9bde2f9d-a695-4344-bfac-f2dce13d121e",
+                    "name": "android:logcat",
+                    "channel": "SELinux AVC for execmem/execute_no_trans/mprotect following recent writes by same UID"
+                },
+                {
+                    "x_mitre_data_component_ref": "x-mitre-data-component--3d20385b-24ef-40e1-9f56-f39750379077",
+                    "name": "android:logcat",
+                    "channel": "dlopen of a recently created .so OR short-lived child (/system/bin/sh,toybox,linker) spawned by app_process"
+                }
+            ],
+            "x_mitre_mutable_elements": [
+                {
+                    "field": "TimeWindowSeconds",
+                    "description": "Correlation window from write\u2192unpack\u2192load (e.g., 5\u201345s; device-dependent)."
+                },
+                {
+                    "field": "PayloadEntropyThreshold",
+                    "description": "Entropy to flag packed blobs (e.g., \u2265 7.2)."
+                },
+                {
+                    "field": "RWXPageMinKB",
+                    "description": "Minimum RWX allocation size to reduce noise (e.g., \u2265 32KB)."
+                },
+                {
+                    "field": "ExecPathRegex",
+                    "description": "Regex for suspicious .dex/.so/.jar/temp paths under app container."
+                },
+                {
+                    "field": "KnownGoodLoadersAllowlist",
+                    "description": "Legit libraries/bundles expected to load from writable paths (test/dev builds)."
+                },
+                {
+                    "field": "UserContext",
+                    "description": "Foreground/background, Work Profile, developer mode to scope alerts."
+                }
+            ]
+        }
+    ]
+}
