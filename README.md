@@ -214,3 +214,4 @@ bash scripts/execute_notebooks.sh
 - TRL docs: https://huggingface.co/docs/trl
 - Unsloth docs: https://docs.unsloth.ai/
 
+<p align="center">Made with ❤️ by Ahmad Mujtaba</p>
